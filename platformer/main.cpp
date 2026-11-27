@@ -8,36 +8,36 @@
 #include "Scene.h"
 #include "ECSEngine.h"
 
-#include "CameraSystem.h"
 #include "CollisionComponent.h"
+#include "InputComponent.h"
+#include "LocationComponent.h"
+#include "ScoreComponent.h"
+#include "SpawnComponent.h"
+#include "SpriteComponent.h"
+#include "MenuComponent.h"
+#include "ChartComponent.h"
+#include "JudgeComponent.h"
+
+#include "CameraSystem.h"
 #include "CollisionLateSystem.h"
 #include "CollisionSystem.h"
-
 #include "GravitySystem.h"
-#include "InputComponent.h"
 #include "InputSystem.h"
-#include "LocationComponent.h"
 #include "MathUtil.h"
 #include "MovementSystem.h"
-#include "ScoreComponent.h"
 #include "ScoreSystem.h"
-#include "SpawnComponent.h"
 #include "SpawnSystem.h"
-#include "SpriteComponent.h"
 #include "SpriteSystem.h"
-#include "MenuComponent.h"
 #include "MenuSystem.h"
-
-#include "ChartComponent.h"
 #include "ChartSystem.h"
-
+#include "JudgeSystem.h"
 
 std::string gResourcePath = "../../assets/";
 #define COMPONENTS                                                                             \
     ECSEngine::LocationComponent, ECSEngine::MovementComponent, ECSEngine::CollisionComponent, \
         ECSEngine::SpriteComponent, ECSEngine::SpawnComponent, ECSEngine::CameraComponent,     \
         ECSEngine::CameraFollower, ECSEngine::InputComponent, ECSEngine::GravityComponent,     \
-        ECSEngine::CameraShake, ECSEngine::ScoreComponent, ECSEngine::RespawnComponent, ECSEngine::MenuComponent, ECSEngine::ChartComponent, ECSEngine::ChartNote
+        ECSEngine::CameraShake, ECSEngine::ScoreComponent, ECSEngine::RespawnComponent, ECSEngine::MenuComponent, ECSEngine::ChartComponent, ECSEngine::ChartNote, ECSEngine::JudgeComponent
 using Engine = ECSEngine::ECSEngine<COMPONENTS>;
 
 #include "chart.cpp"
