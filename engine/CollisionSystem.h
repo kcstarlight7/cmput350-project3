@@ -61,7 +61,25 @@ public:
 
                         bool collide = ComputeCollision(curIDCollisionBox, otherIDCollisionBox);
                         if (collide) {
-                            
+                            if (entityManager.template HasComponent<JudgeComponent>(currentID) &&
+                                entityManager.template HasComponent<ChartNote>(otherID)) {
+                                JudgeComponent& curIDJudgeComp =
+                                    entityManager.template GetComponent<JudgeComponent>(currentID);
+
+                                if (!curIDJudgeComp.notes.contains(otherID)) {
+                                    curIDJudgeComp.notes.insert(otherID);
+                                }
+
+                                otherIDCollisionComp.collide = true;
+                            }
+                        } else if (entityManager.template HasComponent<JudgeComponent>(currentID) &&
+                                entityManager.template HasComponent<ChartNote>(otherID)) {
+                            JudgeComponent& curIDJudgeComp =
+                                entityManager.template GetComponent<JudgeComponent>(currentID);
+
+                            if (curIDJudgeComp.notes.contains(otherID)) {
+                                otherIDCollisionComp.collide = false;
+                            }
                         }
 
                         // draw red rect

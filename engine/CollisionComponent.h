@@ -18,6 +18,7 @@ struct CollisionComponent {
     uint8_t onRightWall : 1;
     Rect collisionBox;          // The bounding box for collision detection
     Rect previousCollisionBox;  // The previous bounding box for collision detection
+    bool collide = false;
 };
 
 }  // namespace ECSEngine

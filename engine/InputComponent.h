@@ -15,7 +15,7 @@ struct InputComponent {
     EntityID entity;
     std::bitset<sf::Keyboard::ScancodeCount> keydown;
     std::bitset<sf::Keyboard::ScancodeCount> lastKeydown;
-    int delay;
+    int delay = 0;
     int sleepFrame = 0;
 };
 

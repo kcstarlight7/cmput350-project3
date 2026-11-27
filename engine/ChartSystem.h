@@ -72,9 +72,9 @@ public:
                         noteMovement.velocity.y = 5.f;
 
                         CollisionComponent noteCollision;
-                        Rect noteBBox(Point2D(0.f, ((noteSprite.bounds.height * 5) / 2) +
+                        Rect noteBBox(Point2D(0.f, -((noteSprite.bounds.height * 5) / 2) +
                                                      noteSprite.bounds.height / 2),
-                                      noteSprite.bounds.width, noteSprite.bounds.height * 5);
+                                      noteSprite.bounds.width - 10, noteSprite.bounds.height * 5);
                         noteCollision.collisionBox = noteBBox;
 
                         EntityID note = entityManager.CreateEntity("note" + chartComp.cur);
@@ -82,6 +82,7 @@ public:
                         entityManager.template AddComponent<SpriteComponent>(note, noteSprite);
                         entityManager.template AddComponent<MovementComponent>(note, noteMovement);
                         entityManager.template AddComponent<CollisionComponent>(note, noteCollision);
+                        entityManager.template AddComponent<ChartNote>(note, nextNote);
 
                         engine->GetSpriteManager().ResizeAndGetColorSprite(
                             chartComp.noteTexID, Point2D(noteSprite.bounds.width, noteSprite.bounds.height));

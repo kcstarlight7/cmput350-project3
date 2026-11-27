@@ -65,6 +65,17 @@ public:
                     }
                 }
 
+                if (entityManager.template HasComponent<JudgeComponent>(currentID)) {
+                    JudgeComponent& judgeComp =
+                        entityManager.template GetComponent<JudgeComponent>(currentID);
+
+                    if (inputComp.keydown[judgeComp.key]) {
+                        judgeComp.keydown = true;
+                    } else {
+                        judgeComp.keydown = false;
+                    }
+                }
+
                 if (!inputComp.keydown.none()) {
                     inputComp.sleepFrame = inputComp.delay;
                 }

@@ -121,6 +121,7 @@ void chartScene(Engine& engine, std::string chartPath) {
     scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(noteSpawner, noteSpawnerSprite);
 
     // judgement bar creation
+    /*
     ECSEngine::EntityID judgeLine = scene->GetEntityManager().CreateEntity("judgeLine");
 
     ECSEngine::LocationComponent judgeLineLoc;
@@ -138,16 +139,108 @@ void chartScene(Engine& engine, std::string chartPath) {
     judgeLineCollision.collisionBox =
         ECSEngine::Rect(ECSEngine::Point2D(0, 0), windowSize.x * 0.6, 5);
 
-    scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(judgeLine,
-                                                                         judgeLineLoc);
-    scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(judgeLine, judgeLineSprite);
-    scene->GetEntityManager().AddComponent<ECSEngine::CollisionComponent>(judgeLine, judgeLineCollision);
+    ECSEngine::JudgeComponent judgeLineComp;
+    */
+    // the four judge lines
+
+    float judgeLineWidth = windowSize.x * 0.6;
+    
+    ECSEngine::SpriteComponent judgeLineSprite;
+    judgeLineSprite.worldSpace = true;
+    judgeLineSprite.bounds = ECSEngine::Rect(ECSEngine::Point2D(0, 0), judgeLineWidth / 4, 5.f);
+    judgeLineSprite.textureID =
+        scene->GetSpriteManager().RegisterSolidColorTexture(sf::Color::Yellow);
+    scene->GetSpriteManager().ResizeAndGetColorSprite(judgeLineSprite.textureID,
+                                                      ECSEngine::Point2D(judgeLineWidth / 4, 5.f));
+
+    ECSEngine::CollisionComponent judgeLineCollision;
+    judgeLineCollision.collisionBox =
+        ECSEngine::Rect(ECSEngine::Point2D(0, 0), judgeLineWidth / 4 - 10, 5.f);
+
+    ECSEngine::EntityID judgeLine1 = scene->GetEntityManager().CreateEntity("judgeLine1");
+    ECSEngine::LocationComponent judgeLine1Loc;
+
+    judgeLine1Loc.loc =
+        ECSEngine::Point2D((windowSize.x / 2) - (judgeLineWidth / 2), windowSize.y * 0.8f);
+
+    ECSEngine::JudgeComponent judgeLine1Comp;
+    judgeLine1Comp.key = ECSEngine::Key::D;
+
+    ECSEngine::InputComponent judgeLine1Input(judgeLine1);
+
+    scene->GetEntityManager().AddComponent<ECSEngine::InputComponent>(judgeLine1, judgeLine1Input);
+    scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(judgeLine1,
+                                                                         judgeLine1Loc);
+    scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(judgeLine1, judgeLineSprite);
+    scene->GetEntityManager().AddComponent<ECSEngine::CollisionComponent>(judgeLine1, judgeLineCollision);
+    scene->GetEntityManager().AddComponent<ECSEngine::JudgeComponent>(judgeLine1,
+                                                                          judgeLine1Comp);
+
+    ECSEngine::EntityID judgeLine2 = scene->GetEntityManager().CreateEntity("judgeLine2");
+    ECSEngine::LocationComponent judgeLine2Loc;
+
+    judgeLine2Loc.loc =
+        ECSEngine::Point2D((windowSize.x / 2) - (judgeLineWidth / 2) + (judgeLineWidth / 4), windowSize.y * 0.8f);
+
+    ECSEngine::JudgeComponent judgeLine2Comp;
+    judgeLine2Comp.key = ECSEngine::Key::F;
+
+    ECSEngine::InputComponent judgeLine2Input(judgeLine2);
+
+    scene->GetEntityManager().AddComponent<ECSEngine::InputComponent>(judgeLine2, judgeLine2Input);
+
+    scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(judgeLine2, judgeLine2Loc);
+    scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(judgeLine2, judgeLineSprite);
+    scene->GetEntityManager().AddComponent<ECSEngine::CollisionComponent>(judgeLine2,
+                                                                          judgeLineCollision);
+    scene->GetEntityManager().AddComponent<ECSEngine::JudgeComponent>(judgeLine2, judgeLine2Comp);
+
+    ECSEngine::EntityID judgeLine3 = scene->GetEntityManager().CreateEntity("judgeLine3");
+    ECSEngine::LocationComponent judgeLine3Loc;
+
+    judgeLine3Loc.loc =
+        ECSEngine::Point2D((windowSize.x / 2) - (judgeLineWidth / 2) + (judgeLineWidth / 4) * 2, windowSize.y * 0.8f);
+
+    ECSEngine::JudgeComponent judgeLine3Comp;
+    judgeLine3Comp.key = ECSEngine::Key::J;
+
+    ECSEngine::InputComponent judgeLine3Input(judgeLine3);
+
+    scene->GetEntityManager().AddComponent<ECSEngine::InputComponent>(judgeLine3, judgeLine3Input);
+    
+    scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(judgeLine3, judgeLine3Loc);
+    scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(judgeLine3, judgeLineSprite);
+    scene->GetEntityManager().AddComponent<ECSEngine::CollisionComponent>(judgeLine3,
+                                                                          judgeLineCollision);
+    scene->GetEntityManager().AddComponent<ECSEngine::JudgeComponent>(judgeLine3, judgeLine3Comp);
+
+    ECSEngine::EntityID judgeLine4 = scene->GetEntityManager().CreateEntity("judgeLine4");
+    ECSEngine::LocationComponent judgeLine4Loc;
+
+    judgeLine4Loc.loc =
+        ECSEngine::Point2D((windowSize.x / 2) - (judgeLineWidth / 2) + (judgeLineWidth / 4) * 3, windowSize.y * 0.8f);
+
+    ECSEngine::JudgeComponent judgeLine4Comp;
+    judgeLine4Comp.key = ECSEngine::Key::K;
+
+    ECSEngine::InputComponent judgeLine4Input(judgeLine4);
+
+    scene->GetEntityManager().AddComponent<ECSEngine::InputComponent>(judgeLine4, judgeLine4Input);
+
+    scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(judgeLine4, judgeLine4Loc);
+    scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(judgeLine4, judgeLineSprite);
+    scene->GetEntityManager().AddComponent<ECSEngine::CollisionComponent>(judgeLine4,
+                                                                          judgeLineCollision);
+    scene->GetEntityManager().AddComponent<ECSEngine::JudgeComponent>(judgeLine4, judgeLine4Comp);
 
 
+    scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::ChartSystem<COMPONENTS>>());
+    scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::InputSystem<COMPONENTS>>());
+    scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::CollisionSystem<COMPONENTS>>());
+    scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::JudgeSystem<COMPONENTS>>());
     scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
     scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::MovementSystem<COMPONENTS>>());
-    scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::ChartSystem<COMPONENTS>>());
-    scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::CollisionSystem<COMPONENTS>>());
+
 
     engine.AddScene(scene);
 }
