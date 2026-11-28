@@ -18,31 +18,55 @@ public:
             if (entityManager.template HasComponent<JudgeComponent>(currentID)) {
                 JudgeComponent& judgeComp =
                     entityManager.template GetComponent<JudgeComponent>(currentID);
-                std::vector<EntityID> notesToErase;
-                for (EntityID i : judgeComp.notes) {
-                    CollisionComponent& noteCollisionComp =
-                        entityManager.template GetComponent<CollisionComponent>(i);
+                std::vector<int> notesToErase;
+                for (int i = 0; i < judgeComp.notes.size(); i++) {
+                    ChartNote& note =
+                        entityManager.template GetComponent<ChartNote>(judgeComp.notes[i]);
 
-                    if (!noteCollisionComp.collide) {
+                    note.duration--;
+
+                    if (note.duration < 0) {
                         notesToErase.push_back(i);
                     }
+
                 }
 
-                for (EntityID i : notesToErase) {
-                    judgeComp.notes.erase(i);
-                    entityManager.RemoveEntity(i);
+
+                for (int i : notesToErase) {
+                    entityManager.RemoveEntity(judgeComp.notes.at(i));
+                    judgeComp.notes.erase(judgeComp.notes.begin() + i);
                 }
 
+                if (judgeComp.tapped && !judgeComp.keydown) {
+                    judgeComp.tapped = false;
+                }
                 // do judge keydown
 
-                if (judgeComp.keydown && judgeComp.notes.size()) {
+                if (judgeComp.keydown && judgeComp.notes.size() && !judgeComp.tapped) {
+                    judgeComp.tapped = true;
                     // calculate judgement
-                    EntityID targetNote = judgeComp.notes.extract(judgeComp.notes.begin()).value();
+                    EntityID targetNote = judgeComp.notes.front();
+
+                    ChartNote targetNoteComp =
+                        entityManager.template GetComponent<ChartNote>(targetNote);
+
+                    // do the thing
+                    if (targetNoteComp.duration < 12 && targetNoteComp.duration > 3) {
+                        std::cout << "cool!\n";
+                    } else {
+                        std::cout << "good\n";
+                    }
+
+                    judgeComp.notes.pop_front();
+                    entityManager.RemoveEntity(targetNote);
+                    std::cout << targetNote << "\n";
+                    
 
                     // erase note
                     
-                    entityManager.RemoveEntity(targetNote);
                 }
+
+
             }
         }
         

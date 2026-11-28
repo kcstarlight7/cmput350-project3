@@ -1,12 +1,13 @@
 #pragma once
 
-#include <set>
+#include <deque>
 
 namespace ECSEngine {
 
 struct JudgeComponent {
-    std::set<EntityID> notes;
+    std::deque<EntityID> notes;
     bool keydown = false;
+    bool tapped = false;
     unsigned int key;
 };
 

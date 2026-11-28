@@ -164,7 +164,7 @@ void chartScene(Engine& engine, std::string chartPath) {
         ECSEngine::Point2D((windowSize.x / 2) - (judgeLineWidth / 2), windowSize.y * 0.8f);
 
     ECSEngine::JudgeComponent judgeLine1Comp;
-    judgeLine1Comp.key = ECSEngine::Key::D;
+    judgeLine1Comp.key = ECSEngine::Key::Space;
 
     ECSEngine::InputComponent judgeLine1Input(judgeLine1);
 
@@ -233,13 +233,12 @@ void chartScene(Engine& engine, std::string chartPath) {
                                                                           judgeLineCollision);
     scene->GetEntityManager().AddComponent<ECSEngine::JudgeComponent>(judgeLine4, judgeLine4Comp);
 
-
+    scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::MovementSystem<COMPONENTS>>());
+    scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::CollisionSystem<COMPONENTS>>());
     scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::ChartSystem<COMPONENTS>>());
     scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::InputSystem<COMPONENTS>>());
-    scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::CollisionSystem<COMPONENTS>>());
     scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::JudgeSystem<COMPONENTS>>());
     scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
-    scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::MovementSystem<COMPONENTS>>());
 
 
     engine.AddScene(scene);

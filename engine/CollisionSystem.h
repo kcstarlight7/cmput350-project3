@@ -59,6 +59,7 @@ public:
                         Rect otherIDCollisionBox = otherIDCollisionComp.collisionBox;
                         otherIDCollisionBox.topLeft += otherIDLocationComp.loc;
 
+                        /*
                         bool collide = ComputeCollision(curIDCollisionBox, otherIDCollisionBox);
                         if (collide) {
                             if (entityManager.template HasComponent<JudgeComponent>(currentID) &&
@@ -77,13 +78,46 @@ public:
                             JudgeComponent& curIDJudgeComp =
                                 entityManager.template GetComponent<JudgeComponent>(currentID);
 
+;
+
+
                             if (curIDJudgeComp.notes.contains(otherID)) {
                                 otherIDCollisionComp.collide = false;
+                            }
+                        }*/
+
+                        if (entityManager.template HasComponent<JudgeComponent>(currentID) &&
+                            entityManager.template HasComponent<ChartNote>(otherID)) {
+                            // look <full judgement frames ahead>
+                            MovementComponent& otherIDMovementComp =
+                                entityManager.template GetComponent<MovementComponent>(otherID);
+
+                            ChartNote& otherIDChartNote =
+                                entityManager.template GetComponent<ChartNote>(otherID);
+
+                            otherIDCollisionBox.topLeft += otherIDMovementComp.velocity * 8; // * half judgement frame amount
+
+                            bool noteCollide =
+                                ComputeCollision(curIDCollisionBox, otherIDCollisionBox);
+
+                            if (noteCollide) {
+                                JudgeComponent& curIDJudgeComp =
+                                    entityManager.template GetComponent<JudgeComponent>(currentID);
+
+                                if (std::find(curIDJudgeComp.notes.begin(),
+                                                curIDJudgeComp.notes.end(),
+                                                otherID) == curIDJudgeComp.notes.end()) {
+                                    curIDJudgeComp.notes.push_back(otherID);
+                                }
+
+                                otherIDChartNote.duration = 16; // full judgement frame amount
+                                otherIDChartNote.collide = true;
                             }
                         }
 
                         // draw red rect
 
+                        /*
                         if (collide) {
                             Point2D curIDDrawLoc =
                                 windowManager.WorldToWindow(curIDLocationComp.loc);
@@ -97,7 +131,7 @@ public:
                                 Rect(otherIDDrawLoc, otherIDCollisionComp.collisionBox.width,
                                      otherIDCollisionComp.collisionBox.height),
                                 0, 255, 255, 255);
-                        }
+                        }*/
                     }
                 }
 

@@ -54,7 +54,7 @@ public:
                 ChartNote nextNote = chartComp.data[chartComp.cur];
                 // set sleep frame
                 // 60 fps, bpm, division
-                chartComp.sleepFrame = (int) ((60.f / (nextNote.bpm / 60.f) * nextNote.subdivision));
+                chartComp.sleepFrame = (int) ((60.f / ((nextNote.bpm / 60.f) * nextNote.subdivision)));
 
                 
                 for (int i = 0; i < 4; i++) {
@@ -69,7 +69,7 @@ public:
 
                         MovementComponent noteMovement;
                         noteMovement.velocity.x = 0;
-                        noteMovement.velocity.y = 5.f;
+                        noteMovement.velocity.y = 15.f;
 
                         CollisionComponent noteCollision;
                         Rect noteBBox(Point2D(0.f, -((noteSprite.bounds.height * 5) / 2) +
@@ -77,7 +77,7 @@ public:
                                       noteSprite.bounds.width - 10, noteSprite.bounds.height * 5);
                         noteCollision.collisionBox = noteBBox;
 
-                        EntityID note = entityManager.CreateEntity("note" + chartComp.cur);
+                        EntityID note = entityManager.CreateEntity("note" + i + '_' + chartComp.cur);
                         entityManager.template AddComponent<LocationComponent>(note, noteLoc);
                         entityManager.template AddComponent<SpriteComponent>(note, noteSprite);
                         entityManager.template AddComponent<MovementComponent>(note, noteMovement);
