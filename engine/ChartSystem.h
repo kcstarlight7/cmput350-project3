@@ -20,6 +20,8 @@ public:
         */
 
         auto& entityManager = engine->GetEntityManager();
+        WindowManager& windowManager = engine->GetWindowManager();
+        SpriteManager& spriteManager = engine->GetSpriteManager();
         for (auto iterator = entityManager.cbegin(); iterator != entityManager.cend(); ++iterator) {
             // loops through all entities
             auto currentID = iterator->GetID();
@@ -52,40 +54,57 @@ public:
                 // spawn notes
 
                 ChartNote nextNote = chartComp.data[chartComp.cur];
+                Point2D velocity(0.f, 10.f);
                 // set sleep frame
                 // 60 fps, bpm, division
                 chartComp.sleepFrame = (int) ((60.f / ((nextNote.bpm / 60.f) * nextNote.subdivision)));
 
+                // set note expiry timer
+                float windowHeight = windowManager.GetWindow()->getSize().y;
+                float judgementWindow = 24;
                 
                 for (int i = 0; i < 4; i++) {
                     if (nextNote.lane[i]) {
                         LocationComponent noteLoc;
+                        SpriteComponent noteSprite;
+                        MovementComponent noteMovement;
                         noteLoc.loc = tlNoteSpawnLoc[i];
 
-                        SpriteComponent noteSprite;
-                        noteSprite.textureID = chartComp.noteTexID;
-                        noteSprite.bounds = Rect(Point2D(0, 0), spriteComp.bounds.width / 4, 10.0f);
+                        if (nextNote.hold[i]) {
+                            noteSprite.textureID =
+                                spriteManager.RegisterSolidColorTexture(sf::Color::Magenta);
+                            
+                        } else {
+                            noteSprite.textureID =
+                                spriteManager.RegisterSolidColorTexture(sf::Color::Cyan);
+                            noteSprite.bounds =
+                                Rect(Point2D(0, 0), spriteComp.bounds.width / 4, 10.0f);
+                        }
+
                         noteSprite.worldSpace = true;
 
-                        MovementComponent noteMovement;
-                        noteMovement.velocity.x = 0;
-                        noteMovement.velocity.y = 15.f;
+                        noteMovement.velocity = velocity;
 
-                        CollisionComponent noteCollision;
-                        Rect noteBBox(Point2D(0.f, -((noteSprite.bounds.height * 5) / 2) +
-                                                     noteSprite.bounds.height / 2),
-                                      noteSprite.bounds.width - 10, noteSprite.bounds.height * 5);
-                        noteCollision.collisionBox = noteBBox;
+                        float judgeYCoord = entityManager
+                            .template GetComponent<LocationComponent>(chartComp.laneEntity[i])
+                            .loc.y;
+
+                        float travelFrames =
+                            std::ceil(((judgeYCoord - noteLoc.loc.y) / velocity.y) + (judgementWindow / 2));
+
+                        nextNote.duration = travelFrames;
 
                         EntityID note = entityManager.CreateEntity("note" + i + '_' + chartComp.cur);
                         entityManager.template AddComponent<LocationComponent>(note, noteLoc);
                         entityManager.template AddComponent<SpriteComponent>(note, noteSprite);
                         entityManager.template AddComponent<MovementComponent>(note, noteMovement);
-                        entityManager.template AddComponent<CollisionComponent>(note, noteCollision);
                         entityManager.template AddComponent<ChartNote>(note, nextNote);
 
                         engine->GetSpriteManager().ResizeAndGetColorSprite(
-                            chartComp.noteTexID, Point2D(noteSprite.bounds.width, noteSprite.bounds.height));
+                            noteSprite.textureID, Point2D(noteSprite.bounds.width, noteSprite.bounds.height));
+
+                        entityManager.template GetComponent<JudgeComponent>(chartComp.laneEntity[i])
+                            .notes.push_back(note);
                     }
                 }
 

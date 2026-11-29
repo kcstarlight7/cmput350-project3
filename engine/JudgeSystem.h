@@ -27,8 +27,8 @@ public:
 
                     if (note.duration < 0) {
                         notesToErase.push_back(i);
-                    }
-
+                    }                   
+                    
                 }
 
 
@@ -51,15 +51,18 @@ public:
                         entityManager.template GetComponent<ChartNote>(targetNote);
 
                     // do the thing
-                    if (targetNoteComp.duration < 12 && targetNoteComp.duration > 3) {
-                        std::cout << "cool!\n";
-                    } else {
-                        std::cout << "good\n";
+                    if (targetNoteComp.duration < 16) {
+                        if (targetNoteComp.duration < 12 && targetNoteComp.duration > 3) {
+                            std::cout << "cool!\n";
+                        } else {
+                            std::cout << "good\n";
+                        }
+                        judgeComp.notes.pop_front();
+                        entityManager.RemoveEntity(targetNote);
+                        std::cout << targetNote << "\n";
                     }
 
-                    judgeComp.notes.pop_front();
-                    entityManager.RemoveEntity(targetNote);
-                    std::cout << targetNote << "\n";
+
                     
 
                     // erase note

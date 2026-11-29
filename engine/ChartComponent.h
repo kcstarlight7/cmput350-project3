@@ -16,11 +16,12 @@ struct ChartNote {
     std::vector<float> holdLength;
 
     int duration = 0;
-    bool collide = 0;
+    bool collide = false;
 };
 
 struct ChartComponent {
     std::vector<ChartNote> data;
+    std::vector<EntityID> laneEntity;
     SpriteID noteTexID;
     int cur = 0;
 

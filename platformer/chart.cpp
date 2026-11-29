@@ -96,8 +96,8 @@ void chartScene(Engine& engine, std::string chartPath) {
 
         chartComp.data.push_back(note);
     }
-
-    chartComp.noteTexID = scene->GetSpriteManager().RegisterSolidColorTexture(sf::Color::Cyan);
+    // deprecated
+    //chartComp.noteTexID = scene->GetSpriteManager().RegisterSolidColorTexture(sf::Color::Cyan);
 
     sf::Vector2f windowSize(scene->GetWindowManager().GetWindowBounds().width,
                             scene->GetWindowManager().GetWindowBounds().height);
@@ -116,9 +116,7 @@ void chartScene(Engine& engine, std::string chartPath) {
     scene->GetSpriteManager().ResizeAndGetColorSprite(noteSpawnerSprite.textureID,
                                                       ECSEngine::Point2D(windowSize.x * 0.6, 20.f));
 
-    scene->GetEntityManager().AddComponent<ECSEngine::ChartComponent>(noteSpawner, chartComp);
-    scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(noteSpawner, noteSpawnerLoc);
-    scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(noteSpawner, noteSpawnerSprite);
+    
 
     // judgement bar creation
     /*
@@ -164,7 +162,7 @@ void chartScene(Engine& engine, std::string chartPath) {
         ECSEngine::Point2D((windowSize.x / 2) - (judgeLineWidth / 2), windowSize.y * 0.8f);
 
     ECSEngine::JudgeComponent judgeLine1Comp;
-    judgeLine1Comp.key = ECSEngine::Key::Space;
+    judgeLine1Comp.key = ECSEngine::Key::D;
 
     ECSEngine::InputComponent judgeLine1Input(judgeLine1);
 
@@ -232,6 +230,19 @@ void chartScene(Engine& engine, std::string chartPath) {
     scene->GetEntityManager().AddComponent<ECSEngine::CollisionComponent>(judgeLine4,
                                                                           judgeLineCollision);
     scene->GetEntityManager().AddComponent<ECSEngine::JudgeComponent>(judgeLine4, judgeLine4Comp);
+
+    // add 4 lanes to chartComp
+    chartComp.laneEntity.push_back(judgeLine1);
+    chartComp.laneEntity.push_back(judgeLine2);
+    chartComp.laneEntity.push_back(judgeLine3);
+    chartComp.laneEntity.push_back(judgeLine4);
+
+
+    scene->GetEntityManager().AddComponent<ECSEngine::ChartComponent>(noteSpawner, chartComp);
+    scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(noteSpawner,
+                                                                         noteSpawnerLoc);
+    scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(noteSpawner,
+                                                                       noteSpawnerSprite);
 
     scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::MovementSystem<COMPONENTS>>());
     scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::CollisionSystem<COMPONENTS>>());

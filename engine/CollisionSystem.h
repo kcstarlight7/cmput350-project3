@@ -85,7 +85,7 @@ public:
                                 otherIDCollisionComp.collide = false;
                             }
                         }*/
-
+                        /*
                         if (entityManager.template HasComponent<JudgeComponent>(currentID) &&
                             entityManager.template HasComponent<ChartNote>(otherID)) {
                             // look <full judgement frames ahead>
@@ -113,7 +113,7 @@ public:
                                 otherIDChartNote.duration = 16; // full judgement frame amount
                                 otherIDChartNote.collide = true;
                             }
-                        }
+                        }*/
 
                         // draw red rect
 
