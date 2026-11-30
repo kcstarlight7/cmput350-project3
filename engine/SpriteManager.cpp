@@ -29,7 +29,7 @@ SpriteID SpriteManager::RegisterTexture(const std::string& texturePath, const Re
         mRowMinY = mRowMaxY;
     }
     if (mRowMinY + height > max) {
-        throw std::runtime_error("Sprite sheet maximum Y reached!");
+        throw std::runtime_error("Sprite sheet maximum Y reached.");
     }
 
     // copies target area into image, then updates texture with image
