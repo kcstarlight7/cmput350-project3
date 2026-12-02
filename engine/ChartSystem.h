@@ -83,16 +83,15 @@ public:
 
                         noteSprite.worldSpace = true;
 
-                        noteMovement.velocity = velocity;
+                        float judgeYCoord =
+                            entityManager
+                                .template GetComponent<LocationComponent>(chartComp.laneEntity[i])
+                                .loc.y;
 
-                        float judgeYCoord = entityManager
-                            .template GetComponent<LocationComponent>(chartComp.laneEntity[i])
-                            .loc.y;
+                        noteMovement.velocity =
+                            Point2D(0.f, (judgeYCoord - noteLoc.loc.y) / chartComp.noteDuration);
 
-                        float travelFrames =
-                            std::ceil(((judgeYCoord - noteLoc.loc.y) / velocity.y) + (judgementWindow / 2));
-
-                        nextNote.duration = travelFrames;
+                        nextNote.duration = chartComp.noteDuration + chartComp.judgeFrames / 2;
 
                         EntityID note = entityManager.CreateEntity("note" + i + '_' + chartComp.cur);
                         entityManager.template AddComponent<LocationComponent>(note, noteLoc);

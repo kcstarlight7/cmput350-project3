@@ -24,6 +24,8 @@ struct ChartComponent {
     std::vector<EntityID> laneEntity;
     SpriteID noteTexID;
     int cur = 0;
+    float noteDuration = 60;  // frames
+    float judgeFrames = 16;
 
     int sleepFrame = 0;
 };
