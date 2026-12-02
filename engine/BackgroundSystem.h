@@ -24,7 +24,7 @@ public:
                         //loops stars, removes other entities
                         entityManager.template GetComponent<LocationComponent>(currentID).loc.y -=
                             engine->GetWindowManager().GetWindowBounds().height;
-                    } else {
+                    } else if (entityManager.GetEntityType(currentID) == "Planet") {
                         entityManager.RemoveEntity(currentID);
                     }
                 }
