@@ -13,16 +13,20 @@ public:
 	}
 
 	tSystemReturn Run(SceneView<Components...>* engine) override {
-        auto& entityManager = engine->GetEntityManager();
+        EntityManager<Components...>& entityManager = engine->GetEntityManager();
         for (auto iterator = entityManager.cbegin(); iterator != entityManager.cend(); ++iterator) {
             // loops through all entities
             auto currentID = iterator->GetID();
-            if ((entityManager.template HasComponent<MovementComponent>(currentID)) &&
-                (entityManager.GetEntityType(currentID) == "Star")) {
+            if (entityManager.template HasComponent<MovementComponent>(currentID)) {
                 if (entityManager.template GetComponent<LocationComponent>(currentID).loc.y >
                     engine->GetWindowManager().GetWindowBounds().height) {
-                    entityManager.template GetComponent<LocationComponent>(currentID).loc.y -=
-                        engine->GetWindowManager().GetWindowBounds().height;
+                    if (entityManager.GetEntityType(currentID) == "Star") {
+                        //loops stars, removes other entities
+                        entityManager.template GetComponent<LocationComponent>(currentID).loc.y -=
+                            engine->GetWindowManager().GetWindowBounds().height;
+                    } else {
+                        entityManager.RemoveEntity(currentID);
+                    }
                 }
             }
         }

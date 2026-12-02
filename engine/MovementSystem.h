@@ -20,6 +20,18 @@ public:
                     entityManager.template GetComponent<MovementComponent>(currentID).velocity;
                 Point2D& currentLoc =
                     entityManager.template GetComponent<LocationComponent>(currentID).loc;
+
+                if (entityManager.template HasComponent<CharacterComponent>(currentID)) {
+                    CharacterComponent& charaComp =
+                        entityManager.template GetComponent<CharacterComponent>(currentID);
+                    charaComp.curveProgress += 0.1;
+                    float scale = 2 / (3 - cos(2 * charaComp.curveProgress));
+                    currentLoc.x = charaComp.initialLoc.x + 30 * (scale * cos(charaComp.curveProgress));
+                    currentLoc.y = charaComp.initialLoc.y + 30 * (scale * sin(2*charaComp.curveProgress) / 2);
+                    //std::cout << currentLoc << std::endl;
+                    continue;
+                }
+
                 int frames = engine->GetWindowManager().framesPerSecond;
                 currentLoc += velocity;
             }

@@ -31,8 +31,9 @@ struct GravityComponent {
 };
 
 // location for respawning
-struct RespawnComponent {
-    Point2D loc;
+struct CharacterComponent {
+    Point2D initialLoc;
+    float curveProgress = 0;
 };
 
 }  // namespace ECSEngine
