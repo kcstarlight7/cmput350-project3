@@ -14,7 +14,9 @@ struct ChartNote {
     std::vector<bool> hold;
     std::vector<float> holdSubdivision;
     std::vector<float> holdLength;
+    int key = 0;
 
+    int holdDuration = 0;
     int duration = 0;
     bool collide = false;
 };

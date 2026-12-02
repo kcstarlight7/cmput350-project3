@@ -57,7 +57,7 @@ public:
                 Point2D velocity(0.f, 10.f);
                 // set sleep frame
                 // 60 fps, bpm, division
-                chartComp.sleepFrame = (int) ((60.f / ((nextNote.bpm / 60.f) * nextNote.subdivision)));
+                chartComp.sleepFrame = (int) ((60.f * ((60.f / nextNote.bpm) / nextNote.subdivision)));
 
                 // set note expiry timer
                 float windowHeight = windowManager.GetWindow()->getSize().y;
@@ -68,20 +68,6 @@ public:
                         LocationComponent noteLoc;
                         SpriteComponent noteSprite;
                         MovementComponent noteMovement;
-                        noteLoc.loc = tlNoteSpawnLoc[i];
-
-                        if (nextNote.hold[i]) {
-                            noteSprite.textureID =
-                                spriteManager.RegisterSolidColorTexture(sf::Color::Magenta);
-                            
-                        } else {
-                            noteSprite.textureID =
-                                spriteManager.RegisterSolidColorTexture(sf::Color::Cyan);
-                            noteSprite.bounds =
-                                Rect(Point2D(0, 0), spriteComp.bounds.width / 4, 10.0f);
-                        }
-
-                        noteSprite.worldSpace = true;
 
                         float judgeYCoord =
                             entityManager
@@ -92,6 +78,30 @@ public:
                             Point2D(0.f, (judgeYCoord - noteLoc.loc.y) / chartComp.noteDuration);
 
                         nextNote.duration = chartComp.noteDuration + chartComp.judgeFrames / 2;
+                        nextNote.key = i;
+
+                        if (nextNote.hold[i]) {
+                            noteSprite.textureID =
+                                spriteManager.RegisterSolidColorTexture(sf::Color::Magenta);
+
+                            float noteLength = (60.f / nextNote.bpm) / nextNote.holdSubdivision[i] * nextNote.holdLength[i] * (noteMovement.velocity.y * 60.f);
+                            nextNote.holdDuration = (nextNote.bpm / 60.f) /
+                                                    nextNote.holdSubdivision[i] *
+                                                    nextNote.holdLength[i] * 60.f;
+
+                            noteSprite.bounds =
+                                Rect(Point2D(0, 0), spriteComp.bounds.width / 4, noteLength);
+                        } else {
+                            noteSprite.textureID =
+                                spriteManager.RegisterSolidColorTexture(sf::Color::Cyan);
+                            noteSprite.bounds =
+                                Rect(Point2D(0, 0), spriteComp.bounds.width / 4, 10.0f);
+                        }
+
+                        noteSprite.worldSpace = true;
+
+                        noteLoc.loc = tlNoteSpawnLoc[i];
+                        noteLoc.loc.y = -noteSprite.bounds.height;
 
                         EntityID note = entityManager.CreateEntity("note" + i + '_' + chartComp.cur);
                         entityManager.template AddComponent<LocationComponent>(note, noteLoc);

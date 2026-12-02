@@ -18,27 +18,52 @@ public:
             if (entityManager.template HasComponent<JudgeComponent>(currentID)) {
                 JudgeComponent& judgeComp =
                     entityManager.template GetComponent<JudgeComponent>(currentID);
-                std::vector<int> notesToErase;
+                //std::vector<int> notesToErase;
                 for (int i = 0; i < judgeComp.notes.size(); i++) {
                     ChartNote& note =
                         entityManager.template GetComponent<ChartNote>(judgeComp.notes[i]);
 
                     note.duration--;
 
-                    if (note.duration < 0) {
-                        notesToErase.push_back(i);
-                    }                   
+                    //if (note.duration < 0) {
+                    //    notesToErase.push_back(i);
+                    //}                   
                     
                 }
 
-
+                /*
                 for (int i : notesToErase) {
                     entityManager.RemoveEntity(judgeComp.notes.at(i));
                     judgeComp.notes.erase(judgeComp.notes.begin() + i);
-                }
+                }*/ // TODO: delete oob notes
 
                 if (judgeComp.tapped && !judgeComp.keydown) {
                     judgeComp.tapped = false;
+
+                    //judgeComp.hold = false;
+                }
+
+                if (judgeComp.tapped && judgeComp.keydown) {
+                    if (judgeComp.hold) {
+                        entityManager.template GetComponent<ChartNote>(judgeComp.holdTarget)
+                            .holdDuration--;
+                        if (entityManager.template GetComponent<ChartNote>(judgeComp.holdTarget)
+                                .holdDuration < 0) {
+                            judgeComp.hold = false;
+                            judgeComp.notes.pop_front();
+                            entityManager.RemoveEntity(judgeComp.holdTarget);
+                            judgeComp.holdTarget = -1;
+                        }
+
+                        std::cout << "hold: cool!\n"; // grant current judgement
+                    }
+                } else if (judgeComp.tapped == false && judgeComp.hold) {
+                    judgeComp.hold = false;
+                    judgeComp.notes.pop_front();
+                    entityManager.RemoveEntity(judgeComp.holdTarget);
+                    judgeComp.holdTarget = -1;
+
+                    std::cout << "hold: good\n"; // grant miss
                 }
                 // do judge keydown
 
@@ -57,8 +82,13 @@ public:
                         } else {
                             std::cout << "good\n";
                         }
-                        judgeComp.notes.pop_front();
-                        entityManager.RemoveEntity(targetNote);
+                        if (targetNoteComp.hold[targetNoteComp.key] && !judgeComp.hold) {
+                            judgeComp.hold = true;
+                            judgeComp.holdTarget = targetNote;
+                        } else {
+                            judgeComp.notes.pop_front();
+                            entityManager.RemoveEntity(targetNote); 
+                        }
                         std::cout << targetNote << "\n";
                     }
 
