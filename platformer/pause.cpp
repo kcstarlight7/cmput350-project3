@@ -1,5 +1,8 @@
 void pauseScreen(Engine& engine, std::string resourcePath) { 
 	std::shared_ptr<ECSEngine::SceneView<COMPONENTS>> scene = engine.MakeScene();
+    //generateStars(*scene, scene->GetWindowManager().GetWindowBounds());
+    // ^ left in here so i remember how to use the stuff i wrote myself uwu
+    // ^ move to gameplay screen, along with the systems
     sf::Vector2f windowSize(scene->GetWindowManager().GetWindowBounds().width,
                             scene->GetWindowManager().GetWindowBounds().height);
     float factor = windowSize.x / 1920;
@@ -178,7 +181,8 @@ void pauseScreen(Engine& engine, std::string resourcePath) {
     scene->GetSystemManager().AddSystem(std::make_unique <ECSEngine::InputSystem<COMPONENTS>>());
     scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
     scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::MenuSystem<COMPONENTS>>());
-
+    //scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::MovementSystem<COMPONENTS>>());
+    //scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::BackgroundMovementSystem<COMPONENTS>>());
 
     engine.AddScene(scene);
 }

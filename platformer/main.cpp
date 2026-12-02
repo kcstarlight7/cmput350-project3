@@ -32,7 +32,6 @@
 #include "ChartComponent.h"
 #include "ChartSystem.h"
 
-
 std::string gResourcePath = "../../assets/";
 #define COMPONENTS                                                                             \
     ECSEngine::LocationComponent, ECSEngine::MovementComponent, ECSEngine::CollisionComponent, \
@@ -41,8 +40,10 @@ std::string gResourcePath = "../../assets/";
         ECSEngine::CameraShake, ECSEngine::ScoreComponent, ECSEngine::RespawnComponent, ECSEngine::MenuComponent, ECSEngine::ChartComponent, ECSEngine::ChartNote
 using Engine = ECSEngine::ECSEngine<COMPONENTS>;
 
+#include "stars.cpp"
 #include "chart.cpp"
 #include "menu.cpp"
+#include "BackgroundSystem.h"
 #include "pause.cpp"
 
 static void LoadMap(Engine& engine, const std::string& path, const std::string& file) {
