@@ -18,6 +18,7 @@
 #include "MenuComponent.h"
 #include "ChartComponent.h"
 #include "JudgeComponent.h"
+#include "PlanetComponent.h"
 
 #include "CameraSystem.h"
 #include "CollisionLateSystem.h"
@@ -38,10 +39,15 @@ std::string gResourcePath = "../../assets/";
     ECSEngine::LocationComponent, ECSEngine::MovementComponent, ECSEngine::CollisionComponent, \
         ECSEngine::SpriteComponent, ECSEngine::SpawnComponent, ECSEngine::CameraComponent,     \
         ECSEngine::CameraFollower, ECSEngine::InputComponent, ECSEngine::GravityComponent,     \
-        ECSEngine::CameraShake, ECSEngine::ScoreComponent, ECSEngine::RespawnComponent, ECSEngine::MenuComponent, ECSEngine::ChartComponent, ECSEngine::ChartNote, ECSEngine::JudgeComponent
+        ECSEngine::CameraShake, ECSEngine::ScoreComponent, ECSEngine::CharacterComponent,        \
+        ECSEngine::MenuComponent, ECSEngine::ChartComponent, ECSEngine::ChartNote,             \
+        ECSEngine::JudgeComponent, ECSEngine::PlanetComponent
 using Engine = ECSEngine::ECSEngine<COMPONENTS>;
 
+#include "PlanetSystem.h"
 #include "stars.cpp"
+#include "gameplay-background.cpp"
+#include "BackgroundSystem.h"
 #include "chart.cpp"
 #include "menu.cpp"
 #include "BackgroundSystem.h"
