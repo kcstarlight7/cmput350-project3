@@ -50,7 +50,6 @@ using Engine = ECSEngine::ECSEngine<COMPONENTS>;
 #include "BackgroundSystem.h"
 #include "chart.cpp"
 #include "menu.cpp"
-#include "BackgroundSystem.h"
 #include "pause.cpp"
 
 static void LoadMap(Engine& engine, const std::string& path, const std::string& file) {
