@@ -1,5 +1,6 @@
 #include "SpriteManager.h"
 #include <SFML/Graphics/Image.hpp>
+#include <stdexcept>
 
 namespace ECSEngine {
 
@@ -28,7 +29,7 @@ SpriteID SpriteManager::RegisterTexture(const std::string& texturePath, const Re
         mRowMinY = mRowMaxY;
     }
     if (mRowMinY + height > max) {
-        throw std::exception("Sprite sheet maximum Y reached!");
+        throw std::runtime_error("Sprite sheet maximum Y reached.");
     }
 
     // copies target area into image, then updates texture with image

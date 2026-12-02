@@ -5,6 +5,7 @@
 #include "EntityManager.h"
 #include "SpriteManager.h"
 #include "SoundManager.h"
+#include "ShaderManager.h"
 #include "Scene.h"
 #include "ECSEngine.h"
 
@@ -40,8 +41,10 @@ std::string gResourcePath = "../../assets/";
         ECSEngine::CameraShake, ECSEngine::ScoreComponent, ECSEngine::RespawnComponent, ECSEngine::MenuComponent, ECSEngine::ChartComponent, ECSEngine::ChartNote, ECSEngine::JudgeComponent
 using Engine = ECSEngine::ECSEngine<COMPONENTS>;
 
+#include "stars.cpp"
 #include "chart.cpp"
 #include "menu.cpp"
+#include "BackgroundSystem.h"
 #include "pause.cpp"
 
 static void LoadMap(Engine& engine, const std::string& path, const std::string& file) {

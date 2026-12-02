@@ -1,6 +1,9 @@
 #pragma once
 
 #include <unordered_map>
+#include <vector>
+#include <stdexcept>
+
 
 #include "MathUtil.h"
 #include <SFML/Graphics/Sprite.hpp>
