@@ -49,16 +49,16 @@ public:
             }
         }
 
+        sf::VertexArray vertices(sf::PrimitiveType::Triangles);
         for (int i = 0; i < layerCounts.size(); i++) {
             for (uint8_t j = 0; j < layerCounts[i]; j++) {
                 EntityID drawingID = spriteInLayers[i][j];
                 // DRAWING
-                sf::VertexArray vertices(sf::PrimitiveType::Triangles);
 
                 SpriteComponent& drawingSpriteComp =
                     entityManager.GetComponent<SpriteComponent>(drawingID);
                 sf::Sprite& drawingSprite = spriteManager.GetSprite(drawingSpriteComp.textureID);
-
+                sf::Color spriteColor = drawingSprite.getColor();
                 if (drawingSpriteComp.shaderExist) {
                     std::chrono::duration<float> duration(std::chrono::steady_clock::now() - drawingSpriteComp.timerStart);
                     float timeElapsed =
@@ -89,28 +89,31 @@ public:
 
                 topLeft.position = location;
                 topLeft.texCoords = texCoord;
-
+                topLeft.color = spriteColor;
                 vertices.append(topLeft);
                 topRight.position = sf::Vector2f(location.x + scaledSize.x, location.y);
                 topRight.texCoords = sf::Vector2f(texCoord.x + texSize.x, texCoord.y);
+                topRight.color = spriteColor;
                 vertices.append(topRight);
                 bottomLeft.position = sf::Vector2f(location.x, location.y + scaledSize.y);
                 bottomLeft.texCoords = sf::Vector2f(texCoord.x, texCoord.y + texSize.y);
+                bottomLeft.color = spriteColor;
                 vertices.append(bottomLeft);
                 vertices.append(topRight);
                 bottomRight.position =
                     sf::Vector2f(location.x + scaledSize.x, location.y + scaledSize.y);
                 bottomRight.texCoords =
                     sf::Vector2f(texCoord.x + texSize.x, texCoord.y + texSize.y);
+                bottomRight.color = spriteColor;
                 vertices.append(bottomRight);
                 vertices.append(bottomLeft);
 
-                windowManager.GetWindow()->draw(vertices, &spriteManager.GetTexture());
+                
             }
         }
-        
         //draw vertex array
-        
+        windowManager.GetWindow()->draw(vertices, &spriteManager.GetTexture());
+
         return kContinue;
     }
 };
