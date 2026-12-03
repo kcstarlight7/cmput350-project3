@@ -1,0 +1,165 @@
+#include "json.hpp"
+
+void songSelect(Engine& engine) { 
+    std::shared_ptr<ECSEngine::SceneView<COMPONENTS>> scene = engine.MakeScene();
+    sf::Vector2f windowSize(scene->GetWindowManager().GetWindowBounds().width,
+                            scene->GetWindowManager().GetWindowBounds().height);
+    float factor = windowSize.x / 1920;
+	std::filesystem::path chartsDir = gResourcePath + "charts";
+    std::vector<std::filesystem::path> allCharts;
+
+	for (const auto& folder : std::filesystem::recursive_directory_iterator(chartsDir)) {
+        if (folder.is_directory()) {
+            allCharts.push_back(folder.path());
+		}
+	}
+
+	for (const auto& folder : allCharts) {
+        std::ifstream dataFile(folder / "data.json");
+        nlohmann::json data = nlohmann::json::parse(dataFile);
+
+		ECSEngine::Song newSong;
+        newSong.title = data["song"]["title"];
+        newSong.artist = data["song"]["artist"];
+        newSong.previewStart = data["audio"]["preview-start"];
+        newSong.length = data["audio"]["length"];
+        newSong.hasCover = data["art"]["has-cover"];
+        if (newSong.hasCover) {
+            std::string coverString =
+                folder.string() + "/" + data["art"]["cover-file"].get<std::string>();
+            newSong.coverFile = scene->GetSpriteManager().RegisterTexture(coverString);
+        } else {
+            newSong.coverFile = scene->GetSpriteManager().RegisterTexture(gResourcePath + "default-cover.png");
+        }
+        sf::Vector2f size =
+            scene->GetSpriteManager().GetSprite(newSong.coverFile).getGlobalBounds().size;
+        scene->GetSpriteManager()
+            .GetSprite(newSong.coverFile)
+            .setScale({923.f / size.y * factor, 923.f / size.y * factor});
+        
+        
+        for (const auto& file : std::filesystem::directory_iterator(folder)) {
+            if (file.is_regular_file() && file.path().extension() == ".txt") {
+                if (file.path().stem() == "1") {
+                    newSong.chartFiles.insert({1, file.path()});
+                } else if (file.path().stem() == "2") {
+                    newSong.chartFiles.insert({2, file.path()});
+                } else if (file.path().stem() == "3") {
+                    newSong.chartFiles.insert({3, file.path()});
+                }
+            }
+        }
+
+        scene->GetSongManager().RegisterSong(newSong);
+	}
+
+    // actual ui uwu
+    uint8_t selected = 0;
+    ECSEngine::SongManager& songManager = scene->GetSongManager();
+    //generateStars(*scene, ECSEngine::Rect(ECSEngine::Point2D(0, 0), windowSize.x, windowSize.y));
+
+    ECSEngine::Song& displaying = songManager.GetSong(selected);
+
+    ECSEngine::EntityID centersongID = scene->GetEntityManager().CreateEntity("CenterSong");
+    ECSEngine::EntityID rightSongID = scene->GetEntityManager().CreateEntity("RightSong");
+    ECSEngine::EntityID leftSongID = scene->GetEntityManager().CreateEntity("LeftSong");
+
+
+    ECSEngine::LocationComponent centerLocComp;
+    centerLocComp.loc = {588 * factor, 75 * factor};
+    ECSEngine::SpriteComponent centerSpriteComp;
+    centerSpriteComp.textureID = displaying.coverFile;
+    centerSpriteComp.bounds = {{0, 0}, 0, 0};
+    centerSpriteComp.layer = 10;
+    centerSpriteComp.worldSpace = 0;
+    scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(centersongID,
+                                                                         centerLocComp);
+    scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(centersongID,
+                                                                       centerSpriteComp);
+    
+    sf::IntRect currentRect =
+        scene->GetSpriteManager().GetSprite(displaying.coverFile).getTextureRect();
+
+    int centerMargin = static_cast<int>(currentRect.size.x * 0.10f);
+
+    scene->GetSpriteManager()
+        .GetSprite(displaying.coverFile)
+        .setTextureRect(sf::IntRect({currentRect.position.x + centerMargin, currentRect.position.y},
+                                    {currentRect.size.x - (centerMargin * 2), currentRect.size.y}));
+
+    ECSEngine::SpriteID transparentID = scene->GetSpriteManager().RegisterSolidColorTexture(sf::Color::Transparent);
+    ECSEngine::SpriteComponent rightFrameSpriteComp;
+    ECSEngine::SpriteComponent leftFrameSpriteComp;
+    
+    rightFrameSpriteComp.textureID = transparentID;
+    rightFrameSpriteComp.bounds = {{0, 0}, 0, 0};
+    rightFrameSpriteComp.layer = 10;
+    rightFrameSpriteComp.worldSpace = 0;
+
+    leftFrameSpriteComp.textureID = transparentID;
+    leftFrameSpriteComp.bounds = {{0, 0}, 0, 0};
+    leftFrameSpriteComp.layer = 10;
+    leftFrameSpriteComp.worldSpace = 0;
+    ECSEngine::LocationComponent rightLocComp;
+    rightLocComp.loc = {1357 * factor, 75 * factor};
+    ECSEngine::LocationComponent leftLocComp;
+    leftLocComp.loc = {250 * factor, 75 * factor};
+    scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(rightSongID, rightLocComp);
+    scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(rightSongID,
+                                                                       rightFrameSpriteComp);
+    scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(leftSongID, leftLocComp);
+    scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(leftSongID,
+                                                                       leftFrameSpriteComp);
+
+    ECSEngine::SpriteID rightArrow =
+        scene->GetSpriteManager().RegisterTexture(gResourcePath + "arrow.png", {{0, 0}, 39, 39});
+    ECSEngine::SpriteID leftArrow = scene->GetSpriteManager().RegisterTexture(gResourcePath + "arrow.png", {{39, 0}, 39, 39});
+    ECSEngine::EntityID rightArrowEntity = scene->GetEntityManager().CreateEntity("RightArrow");
+    ECSEngine::EntityID leftArrowEntity = scene->GetEntityManager().CreateEntity("LeftArrow");
+    ECSEngine::SpriteComponent rightSpriteComp;
+    rightSpriteComp.textureID = rightArrow;
+    rightSpriteComp.bounds = {{0, 0}, 0, 0};
+    rightSpriteComp.layer = 15;
+    rightSpriteComp.worldSpace = false;
+    ECSEngine::LocationComponent rightArrowLocComp;
+    rightArrowLocComp.loc = {windowSize.x - (120 * factor), windowSize.y / 2 - (39 * factor)};
+    scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(rightArrowEntity,
+                                                                       rightSpriteComp);
+    scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(rightArrowEntity,
+                                                                         rightArrowLocComp);
+    ECSEngine::SpriteComponent leftSpriteComp;
+    leftSpriteComp.textureID = leftArrow;
+    leftSpriteComp.bounds = {{0, 0}, 0, 0};
+    leftSpriteComp.layer = 15;
+    leftSpriteComp.worldSpace = false;
+    ECSEngine::LocationComponent leftArrowLocComp;
+    leftArrowLocComp.loc = {0 + (40 * factor), windowSize.y / 2 - (39 * factor)};
+    scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(leftArrowEntity,
+                                                                       leftSpriteComp);
+    scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(leftArrowEntity,
+                                                                         leftArrowLocComp);
+
+    ECSEngine::SongSelectComponent songSelectComp;
+    songSelectComp.selected = 0;
+    songSelectComp.songSelectFrames[0] = leftSongID;
+    songSelectComp.songSelectFrames[1] = centersongID;
+    songSelectComp.songSelectFrames[2] = rightSongID;
+
+    scene->GetEntityManager().AddComponent<ECSEngine::SongSelectComponent>(leftArrowEntity,
+                                                                           songSelectComp);
+    ECSEngine::InputComponent inputComp(leftArrowEntity);
+    inputComp.sleepFrame = 15;
+    inputComp.delay = 15;
+    scene->GetEntityManager().AddComponent<ECSEngine::InputComponent>(leftArrowEntity, inputComp);
+
+
+    scene->GetSystemManager().AddSystem(
+        std::make_unique<ECSEngine::InputSystem<COMPONENTS>>());
+    scene->GetSystemManager().AddSystem(
+        std::make_unique<ECSEngine::SongSelectSystem<COMPONENTS>>());
+    scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
+    scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::MovementSystem<COMPONENTS>>());
+    scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::BackgroundMovementSystem<COMPONENTS>>());
+
+    engine.AddScene(scene);
+}
