@@ -237,9 +237,9 @@ void RenderGameUI(ECSEngine::SceneView<COMPONENTS>& scene) {
     scene.GetEntityManager().AddComponent<ECSEngine::ScoreComponent>(accuracyFrameEntity,
                                                                      accuracyComp);
 
-    sf::Text text(defaultFont);
-    text.setString("Press ESC to Pause...");
-    text.setCharacterSize(11 * factor);
-    text.setFillColor(sf::Color(175, 175, 175));
-    text.setPosition({1373 * factor, 1002 * factor});
+    //sf::Text text(defaultFont);
+    //text.setString("Press ESC to Pause...");
+    //text.setCharacterSize(11 * factor);
+    //text.setFillColor(sf::Color(175, 175, 175));
+    //text.setPosition({1373 * factor, 1002 * factor});
 }
