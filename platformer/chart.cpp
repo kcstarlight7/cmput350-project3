@@ -3,6 +3,7 @@
 void chartScene(Engine& engine, std::string chartPath) {
     std::shared_ptr<ECSEngine::SceneView<COMPONENTS>> scene = engine.MakeScene();
     AddGameplayBackground(*scene);
+    RenderGameUI(*scene);
     ECSEngine::ChartComponent chartComp;
     
     std::vector<std::filesystem::path> chartFolders;
@@ -253,6 +254,7 @@ void chartScene(Engine& engine, std::string chartPath) {
     scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
     scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::BackgroundMovementSystem<COMPONENTS>>());
     scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::PlanetSystem<COMPONENTS>>());
+    scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::ScoreSystem<COMPONENTS>>());
 
     engine.AddScene(scene);
 }

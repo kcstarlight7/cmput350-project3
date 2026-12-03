@@ -44,6 +44,7 @@ std::string gResourcePath = "../../assets/";
         ECSEngine::JudgeComponent, ECSEngine::PlanetComponent
 using Engine = ECSEngine::ECSEngine<COMPONENTS>;
 
+#include "gameplay-ui.cpp"
 #include "PlanetSystem.h"
 #include "stars.cpp"
 #include "gameplay-background.cpp"
