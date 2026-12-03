@@ -57,6 +57,7 @@ void AddGameplayBackground(ECSEngine::SceneView<COMPONENTS>& scene) {
     rightCharaComp.initialLoc =
         ECSEngine::Point2D(windowSize.x - (0.325 * windowSize.x / 2) - (142 * factor),
                            (windowSize.y / 2) + (72 * factor) - 8);
+    rightCharaComp.curveProgress = 0.5;
 
     scene.GetEntityManager().AddComponent<ECSEngine::MovementComponent>(charaRightEntity,
                                                                         rightMoveComp);
@@ -68,6 +69,20 @@ void AddGameplayBackground(ECSEngine::SceneView<COMPONENTS>& scene) {
                                                                          rightLocComp);
     //CHARACTERS DONE
 
-    //PLANETS
-
+    //ADD BLACK OVERLAY
+    ECSEngine::EntityID overlayEntity = scene.GetEntityManager().CreateEntity("BlackOverlay");
+    ECSEngine::SpriteID overlaySprite =
+        scene.GetSpriteManager().RegisterSolidColorTexture(sf::Color(0, 0, 0, (255.f * 0.6)));
+    scene.GetSpriteManager().ResizeAndGetColorSprite(overlaySprite, {windowSize.x, windowSize.y});
+    ECSEngine::SpriteComponent overlaySpriteComp;
+    overlaySpriteComp.textureID = overlaySprite;
+    overlaySpriteComp.bounds = ECSEngine::Rect(ECSEngine::Point2D(0, 0), 1, 1);
+    overlaySpriteComp.worldSpace = false;
+    overlaySpriteComp.layer = 8;
+    ECSEngine::LocationComponent overlayLocComp;
+    overlayLocComp.loc = {0, 0};
+    scene.GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(overlayEntity,
+                                                                      overlaySpriteComp);
+    scene.GetEntityManager().AddComponent<ECSEngine::LocationComponent>(overlayEntity,
+                                                                        overlayLocComp);
 }
