@@ -44,13 +44,26 @@ SpriteID SpriteManager::RegisterTexture(const std::string& texturePath, const Re
     //std::cout << sprite.getTextureRect().size.y << "\n";
     mSprites.push_back(sprite);
 
-    mColMinX = mColMinX + width;
-    mRowMaxY = std::max(mRowMaxY, mRowMaxY + height);
 
     SpriteID id = mSprites.size() - 1;
     mSpriteMap.insert(std::pair<std::string, SpriteID>(key, id));
+    mSpriteOriginalSize.insert(std::pair(id, sf::IntRect({mColMinX, mRowMinY}, {width, height})));
+
+    mColMinX = mColMinX + width;
+    mRowMaxY = std::max(mRowMaxY, mRowMaxY + height);
 
     return id;
+}
+
+SpriteID SpriteManager::RegisterTexture(const std::string& texturePath) {
+    sf::Image initialImage;
+    initialImage.loadFromFile(texturePath);
+    sf::Vector2u imgSize = initialImage.getSize();
+
+    int width = static_cast<int>(imgSize.x);
+    int height = static_cast<int>(imgSize.y);
+    
+    return RegisterTexture(texturePath, ECSEngine::Rect(ECSEngine::Point2D(0, 0), width, height));
 }
 
 sf::Sprite& SpriteManager::GetSprite(SpriteID id) { return mSprites[id]; }
@@ -87,6 +100,7 @@ SpriteID SpriteManager::RegisterSolidColorTexture(sf::Color color) {
 
     SpriteID id = mSprites.size() - 1;
     mSpriteMap.insert(std::pair<std::string, SpriteID>(key, id));
+    mSpriteOriginalSize.insert(std::pair(id, sf::IntRect({0, 0}, {1, 1})));
 
     return id;
 }

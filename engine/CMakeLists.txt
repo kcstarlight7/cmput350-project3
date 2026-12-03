@@ -37,6 +37,10 @@ set(ECS_COMPONENT_FILES
     ScoreComponent.h
     SpawnComponent.h
     SpriteComponent.h
+    ChartComponent.h
+    JudgeComponent.h
+    MenuComponent.h
+    PlanetComponent.h
 )
 
 set(ECS_SYSTEM_FILES
@@ -49,6 +53,10 @@ set(ECS_SYSTEM_FILES
     MovementSystem.h
     GravitySystem.h
     InputSystem.h
+    PlanetSystem.h
+    BackgroundSystem.h
+    JudgeSystem.h
+    MenuSystem.h
 )
 
 set(ECS_MANAGER_FILES
@@ -57,6 +65,8 @@ set(ECS_MANAGER_FILES
     SpriteManager.h SpriteManager.cpp
     SystemManager.h
     WindowManager.h WindowManager.cpp
+    SongManager.h SongManager.cpp
+    ShaderManager.h
 )
 
 add_library(ECS STATIC
