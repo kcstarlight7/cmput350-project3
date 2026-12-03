@@ -35,7 +35,6 @@
 #include "MenuSystem.h"
 #include "ChartSystem.h"
 #include "JudgeSystem.h"
-#include "SongSelectSystem.h"
 
 std::string gResourcePath = "../../assets/";
 #define COMPONENTS                                                                             \
@@ -47,6 +46,7 @@ std::string gResourcePath = "../../assets/";
         ECSEngine::JudgeComponent, ECSEngine::PlanetComponent, ECSEngine::SongSelectComponent
 using Engine = ECSEngine::ECSEngine<COMPONENTS>;
 
+#include "SongSelectSystem.h"
 #include "gameplay-ui.cpp"
 #include "PlanetSystem.h"
 #include "stars.cpp"
@@ -228,9 +228,9 @@ int main(int argc, char* argv[]) {
     std::shared_ptr<Engine> engine = std::make_shared<Engine>(1024, 576, "Test Engine");
     
     //startMenu(*engine, gResourcePath);
-    pauseScreen(*engine, gResourcePath);
+    //pauseScreen(*engine, gResourcePath);
     //chartScene(*engine, gResourcePath + "charts/test/chart.txt");
-    //songSelect(*engine);
+    songSelect(*engine);
 
     engine->Run();
     return 0;

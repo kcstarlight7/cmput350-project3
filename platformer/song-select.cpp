@@ -153,6 +153,19 @@ void songSelect(Engine& engine) {
     scene->GetEntityManager().AddComponent<ECSEngine::InputComponent>(leftArrowEntity, inputComp);
 
 
+    ECSEngine::EntityID centerFade = scene->GetEntityManager().CreateEntity("Fade");
+    ECSEngine::SpriteID fadeSprite =
+        scene->GetSpriteManager().RegisterTexture(gResourcePath + "album-cover-fade.png");
+    ECSEngine::SpriteComponent fadeSprComp;
+    fadeSprComp.textureID = fadeSprite;
+    fadeSprComp.bounds = {{0, 0}, 0, 0};
+    fadeSprComp.worldSpace = false;
+    fadeSprComp.layer = 11;
+    ECSEngine::LocationComponent fadeLocComp;
+    fadeLocComp.loc = {589 * factor, 551 * factor};
+    scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(centerFade, fadeSprComp);
+    scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(centerFade, fadeLocComp);
+
     scene->GetSystemManager().AddSystem(
         std::make_unique<ECSEngine::InputSystem<COMPONENTS>>());
     scene->GetSystemManager().AddSystem(
