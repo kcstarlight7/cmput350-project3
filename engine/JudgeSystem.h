@@ -18,24 +18,23 @@ public:
             if (entityManager.template HasComponent<JudgeComponent>(currentID)) {
                 JudgeComponent& judgeComp =
                     entityManager.template GetComponent<JudgeComponent>(currentID);
-                //std::vector<int> notesToErase;
+                std::vector<int> notesToErase;
                 for (int i = 0; i < judgeComp.notes.size(); i++) {
                     ChartNote& note =
                         entityManager.template GetComponent<ChartNote>(judgeComp.notes[i]);
 
                     note.duration--;
 
-                    //if (note.duration < 0) {
-                    //    notesToErase.push_back(i);
-                    //}                   
+                    if (note.duration + note.holdDuration < 0) {
+                        notesToErase.push_back(i);
+                    }                   
                     
                 }
 
-                /*
                 for (int i : notesToErase) {
                     entityManager.RemoveEntity(judgeComp.notes.at(i));
                     judgeComp.notes.erase(judgeComp.notes.begin() + i);
-                }*/ // TODO: delete oob notes
+                }
 
                 if (judgeComp.tapped && !judgeComp.keydown) {
                     judgeComp.tapped = false;
@@ -91,10 +90,6 @@ public:
                         }
                         std::cout << targetNote << "\n";
                     }
-
-
-                    
-
                     // erase note
                     
                 }

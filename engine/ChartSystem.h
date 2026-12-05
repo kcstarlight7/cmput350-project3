@@ -96,10 +96,10 @@ public:
                             noteSprite.textureID =
                                 spriteManager.RegisterSolidColorTexture(sf::Color::Magenta);
 
-                            float noteLength = (60.f / nextNote.bpm) / nextNote.holdSubdivision[i] * nextNote.holdLength[i] * (noteMovement.velocity.y * 60.f);
-                            nextNote.holdDuration = (nextNote.bpm / 60.f) /
-                                                    nextNote.holdSubdivision[i] *
-                                                    nextNote.holdLength[i] * 60.f;
+                            float noteLength = (60.f / (nextNote.bpm * nextNote.holdSubdivision[i]) * 4) * (noteMovement.velocity.y * 60.f) * nextNote.holdLength[i];
+                            nextNote.holdDuration =
+                                (60.f / (nextNote.bpm * nextNote.holdSubdivision[i]) * 4) *
+                                60.f * nextNote.holdLength[i];
 
                             noteSprite.bounds =
                                 Rect(Point2D(0, 0), spriteComp.bounds.width / 4, noteLength);
@@ -108,6 +108,7 @@ public:
                                 spriteManager.RegisterSolidColorTexture(sf::Color::Cyan);
                             noteSprite.bounds =
                                 Rect(Point2D(0, 0), spriteComp.bounds.width / 4, 10.0f);
+                            nextNote.holdDuration = 0;
                         }
 
                         noteSprite.worldSpace = true;
