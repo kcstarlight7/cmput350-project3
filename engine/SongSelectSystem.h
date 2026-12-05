@@ -90,6 +90,15 @@ public:
                 entityManager.GetComponent<SpriteComponent>(songSelectComp.songSelectFrames[2])
                     .textureID = spriteManager.RegisterSolidColorTexture(sf::Color::Transparent);
             }
+
+            //update song infos
+            TextComponent& titleTextComp =
+                entityManager.GetComponent<TextComponent>(songSelectComp.songInfos[0]);
+            titleTextComp.content = songManager.GetSong(songSelectComp.selected).title;
+            TextComponent& artistTextComp =
+                entityManager.GetComponent<TextComponent>(songSelectComp.songInfos[1]);
+            artistTextComp.content = songManager.GetSong(songSelectComp.selected).artist;
+
         }
 
         return kContinue;

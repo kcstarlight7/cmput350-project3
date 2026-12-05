@@ -56,7 +56,7 @@ void songSelect(Engine& engine) {
     // actual ui uwu
     uint8_t selected = 0;
     ECSEngine::SongManager& songManager = scene->GetSongManager();
-    //generateStars(*scene, ECSEngine::Rect(ECSEngine::Point2D(0, 0), windowSize.x, windowSize.y));
+    generateStars(*scene, ECSEngine::Rect(ECSEngine::Point2D(0, 0), windowSize.x, windowSize.y));
 
     ECSEngine::Song& displaying = songManager.GetSong(selected);
 
@@ -145,8 +145,7 @@ void songSelect(Engine& engine) {
     songSelectComp.songSelectFrames[1] = centersongID;
     songSelectComp.songSelectFrames[2] = rightSongID;
 
-    scene->GetEntityManager().AddComponent<ECSEngine::SongSelectComponent>(leftArrowEntity,
-                                                                           songSelectComp);
+    
     ECSEngine::InputComponent inputComp(leftArrowEntity);
     inputComp.sleepFrame = 15;
     inputComp.delay = 15;
@@ -156,6 +155,7 @@ void songSelect(Engine& engine) {
     ECSEngine::EntityID centerFade = scene->GetEntityManager().CreateEntity("Fade");
     ECSEngine::SpriteID fadeSprite =
         scene->GetSpriteManager().RegisterTexture(gResourcePath + "album-cover-fade.png");
+    scene->GetSpriteManager().GetSprite(fadeSprite).setScale({factor, factor});
     ECSEngine::SpriteComponent fadeSprComp;
     fadeSprComp.textureID = fadeSprite;
     fadeSprComp.bounds = {{0, 0}, 0, 0};
@@ -166,6 +166,33 @@ void songSelect(Engine& engine) {
     scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(centerFade, fadeSprComp);
     scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(centerFade, fadeLocComp);
 
+    //text drawing
+    ECSEngine::EntityID songTitleEntity = scene->GetEntityManager().CreateEntity("SongTitle");
+    ECSEngine::TextComponent titleText;
+    titleText.content = displaying.title;
+    titleText.align[2] = 1;
+    titleText.fontSize = 65*factor;
+    titleText.textColor = sf::Color::White;
+    ECSEngine::LocationComponent titleLoc;
+    titleLoc.loc = {1326 * factor, 858 * factor};
+    scene->GetEntityManager().AddComponent<ECSEngine::TextComponent>(songTitleEntity, titleText);
+    scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(songTitleEntity, titleLoc);
+    ECSEngine::EntityID songArtistEntity = scene->GetEntityManager().CreateEntity("SongArtist");
+    ECSEngine::TextComponent artistText;
+    artistText.content = displaying.artist;
+    artistText.align[2] = 1;
+    artistText.fontSize = 65 * factor;
+    artistText.textColor = sf::Color::White;
+    ECSEngine::LocationComponent artistLoc;
+    artistLoc.loc = {1326 * factor, 921 * factor};
+    scene->GetEntityManager().AddComponent<ECSEngine::TextComponent>(songArtistEntity, artistText);
+    scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(songArtistEntity, artistLoc);
+
+
+    songSelectComp.songInfos[0] = songTitleEntity;
+    songSelectComp.songInfos[1] = songArtistEntity;
+    scene->GetEntityManager().AddComponent<ECSEngine::SongSelectComponent>(leftArrowEntity,
+                                                                           songSelectComp);
     scene->GetSystemManager().AddSystem(
         std::make_unique<ECSEngine::InputSystem<COMPONENTS>>());
     scene->GetSystemManager().AddSystem(
@@ -173,6 +200,7 @@ void songSelect(Engine& engine) {
     scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
     scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::MovementSystem<COMPONENTS>>());
     scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::BackgroundMovementSystem<COMPONENTS>>());
+    scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::TextSystem<COMPONENTS>>());
 
     engine.AddScene(scene);
 }
