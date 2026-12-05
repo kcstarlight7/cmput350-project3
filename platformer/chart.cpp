@@ -13,7 +13,12 @@ void chartScene(Engine& engine, std::string chartPath) {
         chartFolders.push_back(entry.path());
     }
     */
-    std::ifstream chartFile(chartPath);
+
+    // load track
+    
+    scene->GetSoundManager().RegisterSound(chartPath + "track.mp3", "chartMusic");
+
+    std::ifstream chartFile(chartPath + "chart.txt");
     float bpm = 0;
     float bpmDivision = 0;
     while (getline(chartFile, token, ',')) {
@@ -246,12 +251,11 @@ void chartScene(Engine& engine, std::string chartPath) {
     scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(noteSpawner,
                                                                        noteSpawnerSprite);
 
-    scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::MovementSystem<COMPONENTS>>());
-    scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::CollisionSystem<COMPONENTS>>());
     scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::ChartSystem<COMPONENTS>>());
+    scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::MovementSystem<COMPONENTS>>());
+    scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
     scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::InputSystem<COMPONENTS>>());
     scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::JudgeSystem<COMPONENTS>>());
-    scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
     scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::BackgroundMovementSystem<COMPONENTS>>());
     scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::PlanetSystem<COMPONENTS>>());
     scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::ScoreSystem<COMPONENTS>>());
