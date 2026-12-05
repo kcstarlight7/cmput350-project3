@@ -54,7 +54,7 @@ public:
             for (uint8_t j = 0; j < layerCounts[i]; j++) {
                 EntityID drawingID = spriteInLayers[i][j];
                 // DRAWING
-
+               
                 SpriteComponent& drawingSpriteComp =
                     entityManager.GetComponent<SpriteComponent>(drawingID);
                 sf::Sprite& drawingSprite = spriteManager.GetSprite(drawingSpriteComp.textureID);
@@ -77,10 +77,18 @@ public:
                 sf::Vector2f location(
                     entityManager.GetComponent<LocationComponent>(drawingID).loc.x,
                     entityManager.GetComponent<LocationComponent>(drawingID).loc.y);
+                //std::cout << "id: " << drawingID << "\n"
+                //          << "tl: " << location.x << " " << location.y << std::endl;
                 // texcoords
 
                 sf::Vector2f texCoord(drawingSprite.getTextureRect().position);
+                //std::cout << texCoord.x << "\n";
+                //std::cout << texCoord.y << "\n";
+
                 sf::Vector2f texSize(drawingSprite.getTextureRect().size);
+                //std::cout << texSize.x << "\n";
+                //std::cout << texSize.y << "\n";
+
                 sf::Vector2f scaledSize(drawingSprite.getGlobalBounds().size);
 
                 sf::Vertex topRight;

@@ -65,6 +65,26 @@ public:
                     }
                 }
 
+                if (inputComp.keydown[Key::Left]) {
+                    if (entityManager.template HasComponent<SongSelectComponent>(currentID)) {
+                        SongSelectComponent& songSelect =
+                            entityManager.template GetComponent<SongSelectComponent>(currentID);
+                        if (songSelect.selected != 0) {
+                            songSelect.previousSelected = songSelect.selected;
+                            songSelect.selected -= 1;
+                        }
+                    }
+                }
+
+                if (inputComp.keydown[Key::Right]) {
+                    if (entityManager.template HasComponent<SongSelectComponent>(currentID)) {
+                        SongSelectComponent& songSelect =
+                            entityManager.template GetComponent<SongSelectComponent>(currentID);
+                        songSelect.previousSelected = songSelect.selected;
+                        songSelect.selected += 1;
+                    }
+                }
+
                 if (entityManager.template HasComponent<JudgeComponent>(currentID)) {
                     JudgeComponent& judgeComp =
                         entityManager.template GetComponent<JudgeComponent>(currentID);

@@ -6,6 +6,7 @@
 #include "SpriteManager.h"
 #include "SoundManager.h"
 #include "ShaderManager.h"
+#include "SongManager.h"
 #include "Scene.h"
 #include "ECSEngine.h"
 
@@ -19,6 +20,7 @@
 #include "ChartComponent.h"
 #include "JudgeComponent.h"
 #include "PlanetComponent.h"
+#include "SongSelectComponent.h"
 
 #include "CameraSystem.h"
 #include "CollisionLateSystem.h"
@@ -41,9 +43,10 @@ std::string gResourcePath = "../../assets/";
         ECSEngine::CameraFollower, ECSEngine::InputComponent, ECSEngine::GravityComponent,     \
         ECSEngine::CameraShake, ECSEngine::ScoreComponent, ECSEngine::CharacterComponent,        \
         ECSEngine::MenuComponent, ECSEngine::ChartComponent, ECSEngine::ChartNote,             \
-        ECSEngine::JudgeComponent, ECSEngine::PlanetComponent
+        ECSEngine::JudgeComponent, ECSEngine::PlanetComponent, ECSEngine::SongSelectComponent
 using Engine = ECSEngine::ECSEngine<COMPONENTS>;
 
+#include "SongSelectSystem.h"
 #include "gameplay-ui.cpp"
 #include "PlanetSystem.h"
 #include "stars.cpp"
@@ -52,6 +55,7 @@ using Engine = ECSEngine::ECSEngine<COMPONENTS>;
 #include "chart.cpp"
 #include "menu.cpp"
 #include "pause.cpp"
+#include "song-select.cpp"
 
 static void LoadMap(Engine& engine, const std::string& path, const std::string& file) {
     std::filesystem::path fullPath = std::filesystem::path(gResourcePath) / file;
@@ -224,8 +228,9 @@ int main(int argc, char* argv[]) {
     std::shared_ptr<Engine> engine = std::make_shared<Engine>(1024, 576, "Test Engine");
     
     //startMenu(*engine, gResourcePath);
-    pauseScreen(*engine, gResourcePath);
+    //pauseScreen(*engine, gResourcePath);
     //chartScene(*engine, gResourcePath + "charts/test/chart.txt");
+    songSelect(*engine);
 
     engine->Run();
     return 0;

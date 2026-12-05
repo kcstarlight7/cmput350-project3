@@ -26,7 +26,7 @@ public:
     std::shared_ptr<SceneView<Components...>> GetScene() override { return mScenes.back(); }
 
     std::shared_ptr<SceneView<Components...>> MakeScene() override {
-        auto ptr = new ECSScene<Components...>(mWindowManager);
+        auto ptr = new ECSScene<Components...>(mWindowManager, mSongManager);
         return std::shared_ptr<ECSScene<Components...>>(ptr);
     }
 
@@ -41,6 +41,7 @@ private:
     bool ProcessEvents(SceneView<Components...>& scene);
     std::vector<std::shared_ptr<SceneView<Components...>>> mScenes;
     WindowManager mWindowManager;
+    SongManager mSongManager;
 };
 
 template <typename... Components>

@@ -1,0 +1,39 @@
+#pragma once
+
+#include <cstdint>
+#include <filesystem>
+#include <string>
+#include <unordered_map>
+#include "SpriteComponent.h"
+
+namespace ECSEngine {
+
+using SongID = size_t;
+    
+struct Song {
+public:
+    std::string title;
+    std::string artist;
+    int length;
+    int previewStart = 0;
+    uint8_t hasCover = 0;
+    SpriteID coverFile;
+    std::filesystem::path songFile;
+    std::unordered_map<int, std::filesystem::path> chartFiles;
+};
+
+class SongManager {
+public: 
+	SongManager() = default;
+    ~SongManager() = default;
+    void RegisterSong(const Song song);
+    Song& GetSong(SongID song);
+    std::unordered_map<SongID, Song>& GetSongList() { return mSongs; };
+    int GetListSize() { return mSongs.size(); };
+
+private:
+    std::unordered_map<SongID, Song> mSongs;
+
+};
+
+}
