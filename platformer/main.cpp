@@ -1,5 +1,7 @@
 #include <fstream>
 
+std::string gResourcePath = "../../assets/";
+
 #include "WindowManager.h"
 #include "SystemManager.h" 
 #include "EntityManager.h"
@@ -21,6 +23,7 @@
 #include "JudgeComponent.h"
 #include "PlanetComponent.h"
 #include "SongSelectComponent.h"
+#include "TextComponent.h"
 
 #include "CameraSystem.h"
 #include "CollisionLateSystem.h"
@@ -35,15 +38,16 @@
 #include "MenuSystem.h"
 #include "ChartSystem.h"
 #include "JudgeSystem.h"
+#include "TextSystem.h"
 
-std::string gResourcePath = "../../assets/";
 #define COMPONENTS                                                                             \
     ECSEngine::LocationComponent, ECSEngine::MovementComponent, ECSEngine::CollisionComponent, \
         ECSEngine::SpriteComponent, ECSEngine::SpawnComponent, ECSEngine::CameraComponent,     \
         ECSEngine::CameraFollower, ECSEngine::InputComponent, ECSEngine::GravityComponent,     \
-        ECSEngine::CameraShake, ECSEngine::ScoreComponent, ECSEngine::CharacterComponent,        \
+        ECSEngine::CameraShake, ECSEngine::ScoreComponent, ECSEngine::CharacterComponent,      \
         ECSEngine::MenuComponent, ECSEngine::ChartComponent, ECSEngine::ChartNote,             \
-        ECSEngine::JudgeComponent, ECSEngine::PlanetComponent, ECSEngine::SongSelectComponent
+        ECSEngine::JudgeComponent, ECSEngine::PlanetComponent, ECSEngine::SongSelectComponent,  \
+        ECSEngine::TextComponent
 using Engine = ECSEngine::ECSEngine<COMPONENTS>;
 
 #include "SongSelectSystem.h"

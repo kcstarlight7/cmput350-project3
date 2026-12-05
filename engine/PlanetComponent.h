@@ -2,7 +2,7 @@
 
 namespace ECSEngine {
 
-	class PlanetComponent {
+	struct PlanetComponent {
 	public: 
 		int timeSinceSpawn = 0;
 	};
