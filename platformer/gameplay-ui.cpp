@@ -234,13 +234,21 @@ ECSEngine::EntityID RenderGameUI(ECSEngine::SceneView<COMPONENTS>& scene) {
     accuracyComp.comboEntity = comboEntity;
     accuracyComp.comboSprite = comboSprite;
 
+    ECSEngine::EntityID comboDisplayEntity = scene.GetEntityManager().CreateEntity("ComboDisplay");
+    ECSEngine::LocationComponent comboDisplayLoc;
+    comboDisplayLoc.loc = {960 * factor, 600 * factor};
+    ECSEngine::TextComponent comboText;
+    comboText.align[1] = 1;
+    comboText.fontSize = 80 * factor;
+    comboText.textColor = sf::Color(155, 220, 216);
+    comboText.content = "";
+    scene.GetEntityManager().AddComponent(comboDisplayEntity, comboDisplayLoc);
+    scene.GetEntityManager().AddComponent(comboDisplayEntity, comboText);
+
+    accuracyComp.comboDisplayEntity = comboDisplayEntity;
+
     scene.GetEntityManager().AddComponent<ECSEngine::ScoreComponent>(accuracyFrameEntity,
                                                                      accuracyComp);
 
     return accuracyFrameEntity;
-    //sf::Text text(defaultFont);
-    //text.setString("Press ESC to Pause...");
-    //text.setCharacterSize(11 * factor);
-    //text.setFillColor(sf::Color(175, 175, 175));
-    //text.setPosition({1373 * factor, 1002 * factor});
 }

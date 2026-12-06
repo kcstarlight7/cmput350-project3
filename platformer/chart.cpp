@@ -109,6 +109,23 @@ void chartScene(ECSEngine::SceneView<COMPONENTS>& scene, std::string chartPath) 
     sf::Vector2f windowSize(scene.GetWindowManager().GetWindowBounds().width,
                             scene.GetWindowManager().GetWindowBounds().height);
 
+    //playfield
+    ECSEngine::EntityID playfield = scene.GetEntityManager().CreateEntity("Playfield");
+    ECSEngine::SpriteID playfieldSprite =
+        scene.GetSpriteManager().RegisterTexture(gResourcePath + "playfield.png");
+    scene.GetSpriteManager()
+        .GetSprite(playfieldSprite)
+        .setScale({windowSize.x / 1920, windowSize.x / 1920});
+    ECSEngine::SpriteComponent playfieldSprComp;
+    playfieldSprComp.bounds = {{0, 0}, 0, 0};
+    playfieldSprComp.layer = 9;
+    playfieldSprComp.textureID = playfieldSprite;
+    playfieldSprComp.worldSpace = false;
+    ECSEngine::LocationComponent fieldLocComp;
+    fieldLocComp.loc = {646.f * (windowSize.x / 1920.f), 0.f};
+    scene.GetEntityManager().AddComponent(playfield, playfieldSprComp);
+    scene.GetEntityManager().AddComponent(playfield, fieldLocComp);
+
     // spawner creation
     
     float judgeLineWidth = windowSize.x * 0.33;
@@ -240,5 +257,5 @@ void chartScene(ECSEngine::SceneView<COMPONENTS>& scene, std::string chartPath) 
     scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::BackgroundMovementSystem<COMPONENTS>>());
     scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::PlanetSystem<COMPONENTS>>());
     scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::ScoreSystem<COMPONENTS>>());
-
+    scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::TextSystem<COMPONENTS>>());
 }
