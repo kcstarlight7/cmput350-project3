@@ -6,7 +6,6 @@ namespace ECSEngine {
 
 SpriteID SpriteManager::RegisterTexture(const std::string& texturePath, const Rect& sourceRect) {
     // load and copy the sprite into a single internal sprite sheet / texture
-    unsigned int max = mTexture.getMaximumSize(); // use maximum size gpu can handle?
 
     int x = static_cast<int>(sourceRect.topLeft.x);
     int y = static_cast<int>(sourceRect.topLeft.y);
@@ -22,14 +21,16 @@ SpriteID SpriteManager::RegisterTexture(const std::string& texturePath, const Re
         mRowMinY = 0;
         mRowMaxY = 0;
         mColMinX = 0;
-        mTexture.resize(sf::Vector2u(max, max));
-    }
-    if (mColMinX + width > max) { // if x would exceed texture bound, go to next "line"
-        mColMinX = 0;
-        mRowMinY = mRowMaxY;
-    }
-    if (mRowMinY + height > max) {
-        throw std::runtime_error("Sprite sheet maximum Y reached.");
+        mTexture.resize(sf::Vector2u(width, height));
+    } else {
+        // create new texture
+        sf::Texture newTexture;
+        // update: mColMinX + width, mRowMinY + height or mRowMaxY
+        sf::Vector2u newSize = {static_cast<unsigned int>(mColMinX + width), 
+            static_cast<unsigned int>(std::max(mRowMinY + height, mRowMaxY))};
+        newTexture.resize(newSize);
+        newTexture.update(mTexture, sf::Vector2u(0, 0));
+        mTexture = newTexture;
     }
 
     // copies target area into image, then updates texture with image
@@ -44,13 +45,12 @@ SpriteID SpriteManager::RegisterTexture(const std::string& texturePath, const Re
     //std::cout << sprite.getTextureRect().size.y << "\n";
     mSprites.push_back(sprite);
 
-
     SpriteID id = mSprites.size() - 1;
     mSpriteMap.insert(std::pair<std::string, SpriteID>(key, id));
     mSpriteOriginalSize.insert(std::pair(id, sf::IntRect({mColMinX, mRowMinY}, {width, height})));
 
     mColMinX = mColMinX + width;
-    mRowMaxY = std::max(mRowMaxY, mRowMaxY + height);
+    mRowMaxY = std::max(mRowMaxY, mRowMinY + height);
 
     return id;
 }
@@ -69,7 +69,6 @@ SpriteID SpriteManager::RegisterTexture(const std::string& texturePath) {
 sf::Sprite& SpriteManager::GetSprite(SpriteID id) { return mSprites[id]; }
 
 SpriteID SpriteManager::RegisterSolidColorTexture(sf::Color color) {
-    unsigned int max = mTexture.getMaximumSize();
     std::string key = "r" + std::to_string(color.r) + "_" + "g" + std::to_string(color.g) + "_" +
                       "b" + std::to_string(color.b) + "_" + "a" + std::to_string(color.a);
     auto it = mSpriteMap.find(key);
@@ -80,15 +79,18 @@ SpriteID SpriteManager::RegisterSolidColorTexture(sf::Color color) {
         mRowMinY = 0;
         mRowMaxY = 0;
         mColMinX = 0;
-        mTexture.resize(sf::Vector2u(max, max));
+        mTexture.resize(sf::Vector2u(1, 1));
+    } else {
+        // create new texture
+        sf::Texture newTexture;
+        // update: mColMinX + width, mRowMinY + height or mRowMaxY
+        sf::Vector2u newSize = {static_cast<unsigned int>(mColMinX + 1),
+                                static_cast<unsigned int>(std::max(mRowMinY + 1, mRowMaxY))};
+        newTexture.resize(newSize);
+        newTexture.update(mTexture, sf::Vector2u(0, 0));
+        mTexture = newTexture;
     }
-    if (mColMinX + 1 > max) {
-        mColMinX = 0;
-        mRowMinY = mRowMaxY;
-    }
-    if (mRowMinY + 1 > max) {
-        throw std::exception("Sprite sheet maximum Y reached!");
-    }
+
     sf::Image image({1, 1}, color);
     mTexture.update(image, sf::Vector2u(mColMinX, mRowMinY));
     sf::Sprite sprite(mTexture);
