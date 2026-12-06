@@ -90,16 +90,22 @@ void songSelect(ECSEngine::SceneView<COMPONENTS>& scene) {
     ECSEngine::SpriteID transparentID = scene.GetSpriteManager().RegisterSolidColorTexture(sf::Color::Transparent);
     ECSEngine::SpriteComponent rightFrameSpriteComp;
     ECSEngine::SpriteComponent leftFrameSpriteComp;
+    scene.GetShaderManager().RegisterShader("song.frag", "UnselectedSong");
     
     rightFrameSpriteComp.textureID = transparentID;
     rightFrameSpriteComp.bounds = {{0, 0}, 0, 0};
     rightFrameSpriteComp.layer = 10;
     rightFrameSpriteComp.worldSpace = 0;
+    rightFrameSpriteComp.shaderExist = 1;
+    rightFrameSpriteComp.shaderName = "UnselectedSong";
 
     leftFrameSpriteComp.textureID = transparentID;
     leftFrameSpriteComp.bounds = {{0, 0}, 0, 0};
     leftFrameSpriteComp.layer = 10;
     leftFrameSpriteComp.worldSpace = 0;
+    leftFrameSpriteComp.shaderExist = 1;
+    leftFrameSpriteComp.shaderName = "UnselectedSong";
+
     ECSEngine::LocationComponent rightLocComp;
     rightLocComp.loc = {1357 * factor, 75 * factor};
     ECSEngine::LocationComponent leftLocComp;
