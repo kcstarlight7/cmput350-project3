@@ -13,6 +13,7 @@ struct JudgeComponent {
     int holdDuration;
     int holdJudgeSleep = 0;
     EntityID holdTarget = -1;
+    EntityID holdTargetDummies[2];
     EntityID scoreEntityID = -1;
 
     int judgeCool = 0;
