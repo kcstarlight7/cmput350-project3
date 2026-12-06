@@ -60,6 +60,9 @@ public:
                 sf::Sprite& drawingSprite = spriteManager.GetSprite(drawingSpriteComp.textureID);
                 sf::Color spriteColor = drawingSprite.getColor();
                 if (drawingSpriteComp.shaderExist) {
+                    LocationComponent& locComp =
+                        entityManager.GetComponent<LocationComponent>(drawingID);
+                    drawingSprite.setPosition({locComp.loc.x, locComp.loc.y});
                     std::chrono::duration<float> duration(std::chrono::steady_clock::now() - drawingSpriteComp.timerStart);
                     float timeElapsed =
                         std::chrono::duration_cast<std::chrono::milliseconds>(duration).count();
@@ -68,6 +71,8 @@ public:
                         ->setUniform("resolution", sf::Vector2f(windowManager.GetWindowBounds().width, windowManager.GetWindowBounds().height));
                     shaderManager.GetShader(drawingSpriteComp.shaderName)
                         ->setUniform("time", timeElapsed);
+                    shaderManager.GetShader(drawingSpriteComp.shaderName)->setUniform("preBlurTexture", sf::Shader::CurrentTexture);
+
                     windowManager.GetWindow()->draw(drawingSprite, shaderManager.GetShader(drawingSpriteComp.shaderName));
                     continue;
                 }
