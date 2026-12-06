@@ -4,6 +4,7 @@
 
 #include "MathUtil.h"
 #include "SpriteManager.h"
+#include "Entity.h"
 
 namespace ECSEngine {
 
@@ -22,6 +23,9 @@ public:
     SpriteID percentTexture;
     EntityID comboEntity;
     SpriteID comboSprite;
+    int cools = 0;
+    int goods = 0;
+    int misses = 0;
 
 private:
 };
