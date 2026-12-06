@@ -58,7 +58,7 @@ void resultScreen(ECSEngine::SceneView<COMPONENTS>& scene) {
     //Clear grade
     ECSEngine::EntityID clearGrade = scene.GetEntityManager().CreateEntity("ClearGradeText");
     ECSEngine::LocationComponent clearGradeLoc;
-    if (playerResult.score == 101) {
+    if (playerResult.score == 100) {
         //paafekuto
         ECSEngine::SpriteID perfectSprite = scene.GetSpriteManager().RegisterTexture(
             gResourcePath + "result.png", {{0, 269}, 521, 95});
