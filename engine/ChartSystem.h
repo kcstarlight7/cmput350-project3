@@ -111,6 +111,8 @@ public:
                             nextNote.holdDuration = 0;
                         }
 
+                        nextNote.totalDuration = nextNote.duration + nextNote.holdDuration;
+
                         noteSprite.worldSpace = true;
 
                         noteLoc.loc = tlNoteSpawnLoc[i];

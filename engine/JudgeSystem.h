@@ -34,8 +34,9 @@ public:
                         entityManager.template GetComponent<ChartNote>(judgeComp.notes[i]);
 
                     note.duration--;
+                    note.totalDuration--;
 
-                    if (note.duration + note.holdDuration < 0) {
+                    if (note.totalDuration < 0 ) {
                         notesToErase.push_back(i);
                     }                   
                     

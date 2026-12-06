@@ -18,6 +18,7 @@ struct ChartNote {
 
     int holdDuration = 0;
     int duration = 0;
+    int totalDuration = -1;
     bool collide = false;
 };
 
