@@ -248,9 +248,13 @@ void resultScreen(ECSEngine::SceneView<COMPONENTS>& scene) {
     continueLocComp.loc = {windowSize.x / 2, 1018 * factor};
     scene.GetEntityManager().AddComponent(continuePrompt, continueText);
     scene.GetEntityManager().AddComponent(continuePrompt, continueLocComp);
+    ECSEngine::InputComponent inputComp(continuePrompt);
+    inputComp.sleepFrame = 15;
+    inputComp.delay = 15;
+    scene.GetEntityManager().AddComponent(continuePrompt, inputComp);
 
 
-
+    scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::InputSystem<COMPONENTS>>());
     scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
     scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::MovementSystem<COMPONENTS>>());
     scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::BackgroundMovementSystem<COMPONENTS>>());
