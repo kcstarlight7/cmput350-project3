@@ -11,7 +11,13 @@ struct JudgeComponent {
 
     bool hold = false;
     int holdDuration;
+    int holdJudgeSleep = 0;
     EntityID holdTarget = -1;
+    EntityID scoreEntityID = -1;
+
+    int judgeCool = 0;
+    int judgeGood = 0;
+    int judgeMiss = 0;
     
     unsigned int key;
 };

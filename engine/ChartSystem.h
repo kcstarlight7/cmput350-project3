@@ -22,6 +22,7 @@ public:
         auto& entityManager = engine->GetEntityManager();
         WindowManager& windowManager = engine->GetWindowManager();
         SpriteManager& spriteManager = engine->GetSpriteManager();
+        SoundManager& soundManager = engine->GetSoundManager();
         for (auto iterator = entityManager.cbegin(); iterator != entityManager.cend(); ++iterator) {
             // loops through all entities
             auto currentID = iterator->GetID();
@@ -31,6 +32,16 @@ public:
                 ChartComponent& chartComp =
                     entityManager.template GetComponent<ChartComponent>(currentID);
 
+                if (chartComp.musicDelay > 0) {
+                    chartComp.musicDelay--;
+                } else if (chartComp.musicDelay == 0 && soundManager.GetSound("chartMusic").getStatus() != sf::Sound::Status::Playing) {
+                    soundManager.GetSound("chartMusic").play();
+                }
+
+                if (chartComp.musicDelay == -1) {
+                    chartComp.musicDelay = chartComp.noteDuration - 1;
+                }
+
                 if (chartComp.sleepFrame) {
                     chartComp.sleepFrame--;
                     return kContinue;
@@ -39,7 +50,6 @@ public:
                 if (chartComp.cur == chartComp.data.size()) {
                     return kExit;
                 }
-
                 
                 LocationComponent& locComp =
                     entityManager.template GetComponent<LocationComponent>(currentID);
@@ -57,11 +67,13 @@ public:
                 Point2D velocity(0.f, 10.f);
                 // set sleep frame
                 // 60 fps, bpm, division
-                chartComp.sleepFrame = (int) ((60.f * ((60.f / nextNote.bpm) / nextNote.subdivision)));
+                chartComp.sleepFrame = (int)((60.f * ((60.f / (nextNote.bpm * nextNote.subdivision)) * 4)));
 
                 // set note expiry timer
                 float windowHeight = windowManager.GetWindow()->getSize().y;
                 float judgementWindow = 24;
+
+
                 
                 for (int i = 0; i < 4; i++) {
                     if (nextNote.lane[i]) {
@@ -84,10 +96,10 @@ public:
                             noteSprite.textureID =
                                 spriteManager.RegisterSolidColorTexture(sf::Color::Magenta);
 
-                            float noteLength = (60.f / nextNote.bpm) / nextNote.holdSubdivision[i] * nextNote.holdLength[i] * (noteMovement.velocity.y * 60.f);
-                            nextNote.holdDuration = (nextNote.bpm / 60.f) /
-                                                    nextNote.holdSubdivision[i] *
-                                                    nextNote.holdLength[i] * 60.f;
+                            float noteLength = (60.f / (nextNote.bpm * nextNote.holdSubdivision[i]) * 4) * (noteMovement.velocity.y * 60.f) * nextNote.holdLength[i];
+                            nextNote.holdDuration =
+                                (60.f / (nextNote.bpm * nextNote.holdSubdivision[i]) * 4) *
+                                60.f * nextNote.holdLength[i];
 
                             noteSprite.bounds =
                                 Rect(Point2D(0, 0), spriteComp.bounds.width / 4, noteLength);
@@ -96,6 +108,7 @@ public:
                                 spriteManager.RegisterSolidColorTexture(sf::Color::Cyan);
                             noteSprite.bounds =
                                 Rect(Point2D(0, 0), spriteComp.bounds.width / 4, 10.0f);
+                            nextNote.holdDuration = 0;
                         }
 
                         noteSprite.worldSpace = true;

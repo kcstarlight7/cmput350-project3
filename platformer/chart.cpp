@@ -3,7 +3,7 @@
 void chartScene(ECSEngine::SceneView<COMPONENTS>& scene, std::string chartPath) {
     //std::shared_ptr<ECSEngine::SceneView<COMPONENTS>> scene = engine.MakeScene();
     AddGameplayBackground(scene);
-    RenderGameUI(scene);
+    ECSEngine::EntityID scoreEntity = RenderGameUI(scene);
     ECSEngine::ChartComponent chartComp;
     
     std::vector<std::filesystem::path> chartFolders;
@@ -13,7 +13,12 @@ void chartScene(ECSEngine::SceneView<COMPONENTS>& scene, std::string chartPath) 
         chartFolders.push_back(entry.path());
     }
     */
-    std::ifstream chartFile(chartPath);
+
+    // load track
+    
+    scene->GetSoundManager().RegisterSound(chartPath + "track.mp3", "chartMusic");
+
+    std::ifstream chartFile(chartPath + "chart.txt");
     float bpm = 0;
     float bpmDivision = 0;
     while (getline(chartFile, token, ',')) {
@@ -105,46 +110,23 @@ void chartScene(ECSEngine::SceneView<COMPONENTS>& scene, std::string chartPath) 
                             scene.GetWindowManager().GetWindowBounds().height);
 
     // spawner creation
+    
+    float judgeLineWidth = windowSize.x * 0.33;
+
+    
     ECSEngine::EntityID noteSpawner = scene.GetEntityManager().CreateEntity("noteSpawner");
 
     ECSEngine::LocationComponent noteSpawnerLoc;
-    noteSpawnerLoc.loc = ECSEngine::Point2D((windowSize.x / 2) - ((windowSize.x * 0.6) / 2), 0);
+    noteSpawnerLoc.loc = ECSEngine::Point2D((windowSize.x / 2) - (judgeLineWidth / 2), 0.f);
 
     ECSEngine::SpriteComponent noteSpawnerSprite;
     noteSpawnerSprite.worldSpace = true;
-    noteSpawnerSprite.bounds = ECSEngine::Rect(ECSEngine::Point2D(0, 0), windowSize.x * 0.6, 20);
+    noteSpawnerSprite.bounds = ECSEngine::Rect(ECSEngine::Point2D(0, 0), judgeLineWidth, 20.f);
     noteSpawnerSprite.textureID =
         scene.GetSpriteManager().RegisterSolidColorTexture(sf::Color::Blue);
     scene.GetSpriteManager().ResizeAndGetColorSprite(noteSpawnerSprite.textureID,
-                                                      ECSEngine::Point2D(windowSize.x * 0.6, 20.f));
+                                                      ECSEngine::Point2D(judgeLineWidth, 20.f));
 
-    
-
-    // judgement bar creation
-    /*
-    ECSEngine::EntityID judgeLine = scene.GetEntityManager().CreateEntity("judgeLine");
-
-    ECSEngine::LocationComponent judgeLineLoc;
-    judgeLineLoc.loc = ECSEngine::Point2D((windowSize.x / 2) - ((windowSize.x * 0.6) / 2), windowSize.y * 0.8f);
-
-    ECSEngine::SpriteComponent judgeLineSprite;
-    judgeLineSprite.worldSpace = true;
-    judgeLineSprite.bounds = ECSEngine::Rect(ECSEngine::Point2D(0, 0), windowSize.x * 0.6, 5);
-    judgeLineSprite.textureID =
-        scene.GetSpriteManager().RegisterSolidColorTexture(sf::Color::Yellow);
-    scene.GetSpriteManager().ResizeAndGetColorSprite(judgeLineSprite.textureID,
-                                                      ECSEngine::Point2D(windowSize.x * 0.6, 5));
-
-    ECSEngine::CollisionComponent judgeLineCollision;
-    judgeLineCollision.collisionBox =
-        ECSEngine::Rect(ECSEngine::Point2D(0, 0), windowSize.x * 0.6, 5);
-
-    ECSEngine::JudgeComponent judgeLineComp;
-    */
-    // the four judge lines
-
-    float judgeLineWidth = windowSize.x * 0.6;
-    
     ECSEngine::SpriteComponent judgeLineSprite;
     judgeLineSprite.worldSpace = true;
     judgeLineSprite.bounds = ECSEngine::Rect(ECSEngine::Point2D(0, 0), judgeLineWidth / 4, 5.f);
@@ -165,6 +147,7 @@ void chartScene(ECSEngine::SceneView<COMPONENTS>& scene, std::string chartPath) 
 
     ECSEngine::JudgeComponent judgeLine1Comp;
     judgeLine1Comp.key = ECSEngine::Key::D;
+    judgeLine1Comp.scoreEntityID = scoreEntity;
 
     ECSEngine::InputComponent judgeLine1Input(judgeLine1);
 
@@ -184,6 +167,7 @@ void chartScene(ECSEngine::SceneView<COMPONENTS>& scene, std::string chartPath) 
 
     ECSEngine::JudgeComponent judgeLine2Comp;
     judgeLine2Comp.key = ECSEngine::Key::F;
+    judgeLine2Comp.scoreEntityID = scoreEntity;
 
     ECSEngine::InputComponent judgeLine2Input(judgeLine2);
 
@@ -203,6 +187,7 @@ void chartScene(ECSEngine::SceneView<COMPONENTS>& scene, std::string chartPath) 
 
     ECSEngine::JudgeComponent judgeLine3Comp;
     judgeLine3Comp.key = ECSEngine::Key::J;
+    judgeLine3Comp.scoreEntityID = scoreEntity;
 
     ECSEngine::InputComponent judgeLine3Input(judgeLine3);
 
@@ -222,6 +207,7 @@ void chartScene(ECSEngine::SceneView<COMPONENTS>& scene, std::string chartPath) 
 
     ECSEngine::JudgeComponent judgeLine4Comp;
     judgeLine4Comp.key = ECSEngine::Key::K;
+    judgeLine4Comp.scoreEntityID = scoreEntity;
 
     ECSEngine::InputComponent judgeLine4Input(judgeLine4);
 
@@ -246,12 +232,11 @@ void chartScene(ECSEngine::SceneView<COMPONENTS>& scene, std::string chartPath) 
     scene.GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(noteSpawner,
                                                                        noteSpawnerSprite);
 
-    scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::MovementSystem<COMPONENTS>>());
-    scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::CollisionSystem<COMPONENTS>>());
     scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::ChartSystem<COMPONENTS>>());
+    scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::MovementSystem<COMPONENTS>>());
+    scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
     scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::InputSystem<COMPONENTS>>());
     scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::JudgeSystem<COMPONENTS>>());
-    scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
     scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::BackgroundMovementSystem<COMPONENTS>>());
     scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::PlanetSystem<COMPONENTS>>());
     scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::ScoreSystem<COMPONENTS>>());

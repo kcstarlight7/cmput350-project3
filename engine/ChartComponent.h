@@ -30,6 +30,7 @@ struct ChartComponent {
     float judgeFrames = 16;
 
     int sleepFrame = 0;
+    int musicDelay = -1;
 };
 
 }  // namespace ECSEngine

@@ -1,4 +1,4 @@
-void RenderGameUI(ECSEngine::SceneView<COMPONENTS>& scene) {
+ECSEngine::EntityID RenderGameUI(ECSEngine::SceneView<COMPONENTS>& scene) {
     //sf::Font defaultFont;
     //if (!defaultFont.openFromFile(gResourcePath + "Cutepunch.ttf")) {
     //    fprintf(stderr, "WARNING: Font did not load.\n");
@@ -237,6 +237,7 @@ void RenderGameUI(ECSEngine::SceneView<COMPONENTS>& scene) {
     scene.GetEntityManager().AddComponent<ECSEngine::ScoreComponent>(accuracyFrameEntity,
                                                                      accuracyComp);
 
+    return accuracyFrameEntity;
     //sf::Text text(defaultFont);
     //text.setString("Press ESC to Pause...");
     //text.setCharacterSize(11 * factor);
