@@ -11,6 +11,13 @@ public:
     }
 
     tSystemReturn Run(SceneView<Components...>* engine) override {
+        int judgeCool = 0;
+        int judgeGood = 0;
+        int judgeMiss = 0;
+
+        EntityID scoreEntity;
+
+
         auto& entityManager = engine->GetEntityManager();
         for (auto iterator = entityManager.cbegin(); iterator != entityManager.cend(); ++iterator) {
             // loops through all entities
@@ -18,6 +25,9 @@ public:
             if (entityManager.template HasComponent<JudgeComponent>(currentID)) {
                 JudgeComponent& judgeComp =
                     entityManager.template GetComponent<JudgeComponent>(currentID);
+                scoreEntity = judgeComp.scoreEntityID;
+                ScoreComponent& scoreComp =
+                    entityManager.template GetComponent<ScoreComponent>(scoreEntity);
                 std::vector<int> notesToErase;
                 for (int i = 0; i < judgeComp.notes.size(); i++) {
                     ChartNote& note =
@@ -34,6 +44,8 @@ public:
                 for (int i : notesToErase) {
                     entityManager.RemoveEntity(judgeComp.notes.at(i));
                     judgeComp.notes.erase(judgeComp.notes.begin() + i);
+                    judgeComp.judgeMiss++;
+                    scoreComp.combo = 0;
                 }
 
                 if (judgeComp.tapped && !judgeComp.keydown) {
@@ -53,8 +65,13 @@ public:
                             entityManager.RemoveEntity(judgeComp.holdTarget);
                             judgeComp.holdTarget = -1;
                         }
-
-                        std::cout << "hold: cool!\n"; // grant current judgement
+                        if (judgeComp.holdJudgeSleep) {
+                            judgeComp.holdJudgeSleep--;
+                        } else {
+                            judgeComp.judgeCool++;
+                            scoreComp.combo++;
+                            judgeComp.holdJudgeSleep = 8;
+                        }
                     }
                 } else if (judgeComp.tapped == false && judgeComp.hold) {
                     judgeComp.hold = false;
@@ -62,7 +79,8 @@ public:
                     entityManager.RemoveEntity(judgeComp.holdTarget);
                     judgeComp.holdTarget = -1;
 
-                    std::cout << "hold: good\n"; // grant miss
+                    judgeComp.judgeMiss++;
+                    scoreComp.combo = 0;
                 }
                 // do judge keydown
 
@@ -77,10 +95,13 @@ public:
                     // do the thing
                     if (targetNoteComp.duration < 16) {
                         if (targetNoteComp.duration < 12 && targetNoteComp.duration > 3) {
-                            std::cout << "cool!\n";
-                        } else {
-                            std::cout << "good\n";
+                            judgeComp.judgeCool++;
+                            scoreComp.combo++;
+                        } else if (targetNoteComp.duration < 16 && targetNoteComp.duration >= 0) {
+                            judgeComp.judgeGood++;
+                            scoreComp.combo++;
                         }
+
                         if (targetNoteComp.hold[targetNoteComp.key] && !judgeComp.hold) {
                             judgeComp.hold = true;
                             judgeComp.holdTarget = targetNote;
@@ -90,13 +111,23 @@ public:
                         }
                         std::cout << targetNote << "\n";
                     }
-                    // erase note
+                    
                     
                 }
 
+                judgeCool += judgeComp.judgeCool;
+                judgeGood += judgeComp.judgeGood;
+                judgeMiss += judgeComp.judgeMiss;
 
             }
         }
+
+        ScoreComponent& scoreComp =
+            entityManager.template GetComponent<ScoreComponent>(scoreEntity);
+
+        scoreComp.score = (float)(judgeCool * 100 + judgeGood * 50 + judgeMiss * 0) /
+                          (float)(judgeCool + judgeGood + judgeMiss);
+
         
         return kContinue;
     }

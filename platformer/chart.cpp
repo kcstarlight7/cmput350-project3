@@ -3,7 +3,7 @@
 void chartScene(Engine& engine, std::string chartPath) {
     std::shared_ptr<ECSEngine::SceneView<COMPONENTS>> scene = engine.MakeScene();
     AddGameplayBackground(*scene);
-    RenderGameUI(*scene);
+    ECSEngine::EntityID scoreEntity = RenderGameUI(*scene);
     ECSEngine::ChartComponent chartComp;
     
     std::vector<std::filesystem::path> chartFolders;
@@ -147,6 +147,7 @@ void chartScene(Engine& engine, std::string chartPath) {
 
     ECSEngine::JudgeComponent judgeLine1Comp;
     judgeLine1Comp.key = ECSEngine::Key::D;
+    judgeLine1Comp.scoreEntityID = scoreEntity;
 
     ECSEngine::InputComponent judgeLine1Input(judgeLine1);
 
@@ -166,6 +167,7 @@ void chartScene(Engine& engine, std::string chartPath) {
 
     ECSEngine::JudgeComponent judgeLine2Comp;
     judgeLine2Comp.key = ECSEngine::Key::F;
+    judgeLine2Comp.scoreEntityID = scoreEntity;
 
     ECSEngine::InputComponent judgeLine2Input(judgeLine2);
 
@@ -185,6 +187,7 @@ void chartScene(Engine& engine, std::string chartPath) {
 
     ECSEngine::JudgeComponent judgeLine3Comp;
     judgeLine3Comp.key = ECSEngine::Key::J;
+    judgeLine3Comp.scoreEntityID = scoreEntity;
 
     ECSEngine::InputComponent judgeLine3Input(judgeLine3);
 
@@ -204,6 +207,7 @@ void chartScene(Engine& engine, std::string chartPath) {
 
     ECSEngine::JudgeComponent judgeLine4Comp;
     judgeLine4Comp.key = ECSEngine::Key::K;
+    judgeLine4Comp.scoreEntityID = scoreEntity;
 
     ECSEngine::InputComponent judgeLine4Input(judgeLine4);
 
