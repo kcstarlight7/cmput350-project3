@@ -16,7 +16,7 @@ void chartScene(ECSEngine::SceneView<COMPONENTS>& scene, std::string chartPath) 
 
     // load track
     
-    scene->GetSoundManager().RegisterSound(chartPath + "track.mp3", "chartMusic");
+    scene.GetSoundManager().RegisterSound(chartPath + "track.mp3", "chartMusic");
 
     std::ifstream chartFile(chartPath + "chart.txt");
     float bpm = 0;
