@@ -56,7 +56,7 @@ set(ECS_SYSTEM_FILES
     PlanetSystem.h
     BackgroundSystem.h
     JudgeSystem.h
-    MenuSystem.h
+    "MainMenuSystem.h"
 )
 
 set(ECS_MANAGER_FILES

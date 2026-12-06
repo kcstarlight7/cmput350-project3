@@ -4,6 +4,7 @@
 #include <filesystem>
 #include <string>
 #include <unordered_map>
+#include <utility>
 #include "SpriteComponent.h"
 
 namespace ECSEngine {
@@ -30,9 +31,13 @@ public:
     Song& GetSong(SongID song);
     std::unordered_map<SongID, Song>& GetSongList() { return mSongs; };
     int GetListSize() { return mSongs.size(); };
+    void SelectSong(SongID song) { selectedSong = song; }
+    void SelectSong(uint8_t diff) { selectedDiff = diff; }
 
 private:
     std::unordered_map<SongID, Song> mSongs;
+    SongID selectedSong;
+    uint8_t selectedDiff;
 
 };
 
