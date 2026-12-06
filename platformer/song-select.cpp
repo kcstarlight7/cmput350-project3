@@ -1,9 +1,9 @@
 #include "json.hpp"
 
-void songSelect(Engine& engine) { 
-    std::shared_ptr<ECSEngine::SceneView<COMPONENTS>> scene = engine.MakeScene();
-    sf::Vector2f windowSize(scene->GetWindowManager().GetWindowBounds().width,
-                            scene->GetWindowManager().GetWindowBounds().height);
+void songSelect(ECSEngine::SceneView<COMPONENTS>& scene) { 
+    //std::shared_ptr<ECSEngine::SceneView<COMPONENTS>> scene = engine.MakeScene();
+    sf::Vector2f windowSize(scene.GetWindowManager().GetWindowBounds().width,
+                            scene.GetWindowManager().GetWindowBounds().height);
     float factor = windowSize.x / 1920;
 	std::filesystem::path chartsDir = gResourcePath + "charts";
     std::vector<std::filesystem::path> allCharts;
@@ -27,13 +27,13 @@ void songSelect(Engine& engine) {
         if (newSong.hasCover) {
             std::string coverString =
                 folder.string() + "/" + data["art"]["cover-file"].get<std::string>();
-            newSong.coverFile = scene->GetSpriteManager().RegisterTexture(coverString);
+            newSong.coverFile = scene.GetSpriteManager().RegisterTexture(coverString);
         } else {
-            newSong.coverFile = scene->GetSpriteManager().RegisterTexture(gResourcePath + "default-cover.png");
+            newSong.coverFile = scene.GetSpriteManager().RegisterTexture(gResourcePath + "default-cover.png");
         }
         sf::Vector2f size =
-            scene->GetSpriteManager().GetSprite(newSong.coverFile).getGlobalBounds().size;
-        scene->GetSpriteManager()
+            scene.GetSpriteManager().GetSprite(newSong.coverFile).getGlobalBounds().size;
+        scene.GetSpriteManager()
             .GetSprite(newSong.coverFile)
             .setScale({923.f / size.y * factor, 923.f / size.y * factor});
         
@@ -50,19 +50,19 @@ void songSelect(Engine& engine) {
             }
         }
 
-        scene->GetSongManager().RegisterSong(newSong);
+        scene.GetSongManager().RegisterSong(newSong);
 	}
 
     // actual ui uwu
     uint8_t selected = 0;
-    ECSEngine::SongManager& songManager = scene->GetSongManager();
-    generateStars(*scene, ECSEngine::Rect(ECSEngine::Point2D(0, 0), windowSize.x, windowSize.y));
+    ECSEngine::SongManager& songManager = scene.GetSongManager();
+    generateStars(scene, ECSEngine::Rect(ECSEngine::Point2D(0, 0), windowSize.x, windowSize.y));
 
     ECSEngine::Song& displaying = songManager.GetSong(selected);
 
-    ECSEngine::EntityID centersongID = scene->GetEntityManager().CreateEntity("CenterSong");
-    ECSEngine::EntityID rightSongID = scene->GetEntityManager().CreateEntity("RightSong");
-    ECSEngine::EntityID leftSongID = scene->GetEntityManager().CreateEntity("LeftSong");
+    ECSEngine::EntityID centersongID = scene.GetEntityManager().CreateEntity("CenterSong");
+    ECSEngine::EntityID rightSongID = scene.GetEntityManager().CreateEntity("RightSong");
+    ECSEngine::EntityID leftSongID = scene.GetEntityManager().CreateEntity("LeftSong");
 
 
     ECSEngine::LocationComponent centerLocComp;
@@ -72,22 +72,22 @@ void songSelect(Engine& engine) {
     centerSpriteComp.bounds = {{0, 0}, 0, 0};
     centerSpriteComp.layer = 10;
     centerSpriteComp.worldSpace = 0;
-    scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(centersongID,
+    scene.GetEntityManager().AddComponent<ECSEngine::LocationComponent>(centersongID,
                                                                          centerLocComp);
-    scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(centersongID,
+    scene.GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(centersongID,
                                                                        centerSpriteComp);
     
     sf::IntRect currentRect =
-        scene->GetSpriteManager().GetSprite(displaying.coverFile).getTextureRect();
+        scene.GetSpriteManager().GetSprite(displaying.coverFile).getTextureRect();
 
     int centerMargin = static_cast<int>(currentRect.size.x * 0.10f);
 
-    scene->GetSpriteManager()
+    scene.GetSpriteManager()
         .GetSprite(displaying.coverFile)
         .setTextureRect(sf::IntRect({currentRect.position.x + centerMargin, currentRect.position.y},
                                     {currentRect.size.x - (centerMargin * 2), currentRect.size.y}));
 
-    ECSEngine::SpriteID transparentID = scene->GetSpriteManager().RegisterSolidColorTexture(sf::Color::Transparent);
+    ECSEngine::SpriteID transparentID = scene.GetSpriteManager().RegisterSolidColorTexture(sf::Color::Transparent);
     ECSEngine::SpriteComponent rightFrameSpriteComp;
     ECSEngine::SpriteComponent leftFrameSpriteComp;
     
@@ -104,18 +104,18 @@ void songSelect(Engine& engine) {
     rightLocComp.loc = {1357 * factor, 75 * factor};
     ECSEngine::LocationComponent leftLocComp;
     leftLocComp.loc = {250 * factor, 75 * factor};
-    scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(rightSongID, rightLocComp);
-    scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(rightSongID,
+    scene.GetEntityManager().AddComponent<ECSEngine::LocationComponent>(rightSongID, rightLocComp);
+    scene.GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(rightSongID,
                                                                        rightFrameSpriteComp);
-    scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(leftSongID, leftLocComp);
-    scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(leftSongID,
+    scene.GetEntityManager().AddComponent<ECSEngine::LocationComponent>(leftSongID, leftLocComp);
+    scene.GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(leftSongID,
                                                                        leftFrameSpriteComp);
 
     ECSEngine::SpriteID rightArrow =
-        scene->GetSpriteManager().RegisterTexture(gResourcePath + "arrow.png", {{0, 0}, 39, 39});
-    ECSEngine::SpriteID leftArrow = scene->GetSpriteManager().RegisterTexture(gResourcePath + "arrow.png", {{39, 0}, 39, 39});
-    ECSEngine::EntityID rightArrowEntity = scene->GetEntityManager().CreateEntity("RightArrow");
-    ECSEngine::EntityID leftArrowEntity = scene->GetEntityManager().CreateEntity("LeftArrow");
+        scene.GetSpriteManager().RegisterTexture(gResourcePath + "arrow.png", {{0, 0}, 39, 39});
+    ECSEngine::SpriteID leftArrow = scene.GetSpriteManager().RegisterTexture(gResourcePath + "arrow.png", {{39, 0}, 39, 39});
+    ECSEngine::EntityID rightArrowEntity = scene.GetEntityManager().CreateEntity("RightArrow");
+    ECSEngine::EntityID leftArrowEntity = scene.GetEntityManager().CreateEntity("LeftArrow");
     ECSEngine::SpriteComponent rightSpriteComp;
     rightSpriteComp.textureID = rightArrow;
     rightSpriteComp.bounds = {{0, 0}, 0, 0};
@@ -123,9 +123,9 @@ void songSelect(Engine& engine) {
     rightSpriteComp.worldSpace = false;
     ECSEngine::LocationComponent rightArrowLocComp;
     rightArrowLocComp.loc = {windowSize.x - (120 * factor), windowSize.y / 2 - (39 * factor)};
-    scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(rightArrowEntity,
+    scene.GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(rightArrowEntity,
                                                                        rightSpriteComp);
-    scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(rightArrowEntity,
+    scene.GetEntityManager().AddComponent<ECSEngine::LocationComponent>(rightArrowEntity,
                                                                          rightArrowLocComp);
     ECSEngine::SpriteComponent leftSpriteComp;
     leftSpriteComp.textureID = leftArrow;
@@ -134,9 +134,9 @@ void songSelect(Engine& engine) {
     leftSpriteComp.worldSpace = false;
     ECSEngine::LocationComponent leftArrowLocComp;
     leftArrowLocComp.loc = {0 + (40 * factor), windowSize.y / 2 - (39 * factor)};
-    scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(leftArrowEntity,
+    scene.GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(leftArrowEntity,
                                                                        leftSpriteComp);
-    scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(leftArrowEntity,
+    scene.GetEntityManager().AddComponent<ECSEngine::LocationComponent>(leftArrowEntity,
                                                                          leftArrowLocComp);
 
     ECSEngine::SongSelectComponent songSelectComp;
@@ -149,13 +149,13 @@ void songSelect(Engine& engine) {
     ECSEngine::InputComponent inputComp(leftArrowEntity);
     inputComp.sleepFrame = 15;
     inputComp.delay = 15;
-    scene->GetEntityManager().AddComponent<ECSEngine::InputComponent>(leftArrowEntity, inputComp);
+    scene.GetEntityManager().AddComponent<ECSEngine::InputComponent>(leftArrowEntity, inputComp);
 
 
-    ECSEngine::EntityID centerFade = scene->GetEntityManager().CreateEntity("Fade");
+    ECSEngine::EntityID centerFade = scene.GetEntityManager().CreateEntity("Fade");
     ECSEngine::SpriteID fadeSprite =
-        scene->GetSpriteManager().RegisterTexture(gResourcePath + "album-cover-fade.png");
-    scene->GetSpriteManager().GetSprite(fadeSprite).setScale({factor, factor});
+        scene.GetSpriteManager().RegisterTexture(gResourcePath + "album-cover-fade.png");
+    scene.GetSpriteManager().GetSprite(fadeSprite).setScale({factor, factor});
     ECSEngine::SpriteComponent fadeSprComp;
     fadeSprComp.textureID = fadeSprite;
     fadeSprComp.bounds = {{0, 0}, 0, 0};
@@ -163,11 +163,11 @@ void songSelect(Engine& engine) {
     fadeSprComp.layer = 11;
     ECSEngine::LocationComponent fadeLocComp;
     fadeLocComp.loc = {589 * factor, 551 * factor};
-    scene->GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(centerFade, fadeSprComp);
-    scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(centerFade, fadeLocComp);
+    scene.GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(centerFade, fadeSprComp);
+    scene.GetEntityManager().AddComponent<ECSEngine::LocationComponent>(centerFade, fadeLocComp);
 
     //text drawing
-    ECSEngine::EntityID songTitleEntity = scene->GetEntityManager().CreateEntity("SongTitle");
+    ECSEngine::EntityID songTitleEntity = scene.GetEntityManager().CreateEntity("SongTitle");
     ECSEngine::TextComponent titleText;
     titleText.content = displaying.title;
     titleText.align[2] = 1;
@@ -175,9 +175,9 @@ void songSelect(Engine& engine) {
     titleText.textColor = sf::Color::White;
     ECSEngine::LocationComponent titleLoc;
     titleLoc.loc = {1326 * factor, 858 * factor};
-    scene->GetEntityManager().AddComponent<ECSEngine::TextComponent>(songTitleEntity, titleText);
-    scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(songTitleEntity, titleLoc);
-    ECSEngine::EntityID songArtistEntity = scene->GetEntityManager().CreateEntity("SongArtist");
+    scene.GetEntityManager().AddComponent<ECSEngine::TextComponent>(songTitleEntity, titleText);
+    scene.GetEntityManager().AddComponent<ECSEngine::LocationComponent>(songTitleEntity, titleLoc);
+    ECSEngine::EntityID songArtistEntity = scene.GetEntityManager().CreateEntity("SongArtist");
     ECSEngine::TextComponent artistText;
     artistText.content = displaying.artist;
     artistText.align[2] = 1;
@@ -185,22 +185,19 @@ void songSelect(Engine& engine) {
     artistText.textColor = sf::Color::White;
     ECSEngine::LocationComponent artistLoc;
     artistLoc.loc = {1326 * factor, 921 * factor};
-    scene->GetEntityManager().AddComponent<ECSEngine::TextComponent>(songArtistEntity, artistText);
-    scene->GetEntityManager().AddComponent<ECSEngine::LocationComponent>(songArtistEntity, artistLoc);
+    scene.GetEntityManager().AddComponent<ECSEngine::TextComponent>(songArtistEntity, artistText);
+    scene.GetEntityManager().AddComponent<ECSEngine::LocationComponent>(songArtistEntity, artistLoc);
 
 
     songSelectComp.songInfos[0] = songTitleEntity;
     songSelectComp.songInfos[1] = songArtistEntity;
-    scene->GetEntityManager().AddComponent<ECSEngine::SongSelectComponent>(leftArrowEntity,
+    scene.GetEntityManager().AddComponent<ECSEngine::SongSelectComponent>(leftArrowEntity,
                                                                            songSelectComp);
-    scene->GetSystemManager().AddSystem(
-        std::make_unique<ECSEngine::InputSystem<COMPONENTS>>());
-    scene->GetSystemManager().AddSystem(
-        std::make_unique<ECSEngine::SongSelectSystem<COMPONENTS>>());
-    scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
-    scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::MovementSystem<COMPONENTS>>());
-    scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::BackgroundMovementSystem<COMPONENTS>>());
-    scene->GetSystemManager().AddSystem(std::make_unique<ECSEngine::TextSystem<COMPONENTS>>());
+    scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::InputSystem<COMPONENTS>>());
+    scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::SongSelectSystem<COMPONENTS>>());
+    scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
+    scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::MovementSystem<COMPONENTS>>());
+    scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::BackgroundMovementSystem<COMPONENTS>>());
+    scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::TextSystem<COMPONENTS>>());
 
-    engine.AddScene(scene);
 }

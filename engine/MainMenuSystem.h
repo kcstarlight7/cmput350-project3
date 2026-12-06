@@ -3,10 +3,10 @@
 namespace ECSEngine {
 
 	template <typename... Components>
-	class MenuSystem : public System<Components...> {
+	class MainMenuSystem : public System<Components...> {
     public:
         const std::string& GetName() const override {
-            static std::string name("MenuSystem");
+            static std::string name("MainMenuSystem");
             return name;
         }
 
@@ -19,7 +19,6 @@ namespace ECSEngine {
                     //SPRITE/APPEARANCE UPDATE
                     MenuComponent& menuComp = entityManager.GetComponent<MenuComponent>(currentID);
                     float factor = engine->GetWindowManager().GetWindowBounds().width / 1920;
-                    float adjustment = engine->GetWindowManager().GetWindowBounds().height * 0.026;
 
                     //approach requires sprite origin to be set in center when added
 
@@ -29,12 +28,13 @@ namespace ECSEngine {
                         SpriteComponent& spriteComp =
                             entityManager.GetComponent<SpriteComponent>(menuComp.buttonEntities[i]);
                         LocationComponent& locComp =
-                            entityManager.GetComponent<LocationComponent>(
-                                menuComp.buttonEntities[i]);
+                            entityManager.GetComponent<LocationComponent>(menuComp.buttonEntities[i]);
                         if ((menuComp.lastSelected - 1) == i) {
+                            // currently selected button
                             spriteComp.textureID = menuComp.buttons[1];
                             locComp.loc.y =
-                                ((menuComp.startTopLeft.y + menuComp.spacingPx * i)) * factor - adjustment; 
+                                ((menuComp.startTopLeft.y + menuComp.spacingPx * i)) * factor - menuComp.adjustment; 
+                            // change button y loc to startTopLeft.y + spacing*(button order) - adjustment for text lift
                         } else {
                             spriteComp.textureID = menuComp.buttons[0];
                             locComp.loc.y =

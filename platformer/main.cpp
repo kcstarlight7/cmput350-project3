@@ -10,7 +10,6 @@ std::string gResourcePath = "../../assets/";
 #include "ShaderManager.h"
 #include "SongManager.h"
 #include "Scene.h"
-#include "ECSEngine.h"
 
 #include "CollisionComponent.h"
 #include "InputComponent.h"
@@ -24,6 +23,7 @@ std::string gResourcePath = "../../assets/";
 #include "PlanetComponent.h"
 #include "SongSelectComponent.h"
 #include "TextComponent.h"
+#include "DifficultyComponent.h"
 
 #include "CameraSystem.h"
 #include "CollisionLateSystem.h"
@@ -35,10 +35,11 @@ std::string gResourcePath = "../../assets/";
 #include "ScoreSystem.h"
 #include "SpawnSystem.h"
 #include "SpriteSystem.h"
-#include "MenuSystem.h"
+#include "MainMenuSystem.h"
 #include "ChartSystem.h"
 #include "JudgeSystem.h"
 #include "TextSystem.h"
+#include "DifficultySystem.h"
 
 #define COMPONENTS                                                                             \
     ECSEngine::LocationComponent, ECSEngine::MovementComponent, ECSEngine::CollisionComponent, \
@@ -47,8 +48,7 @@ std::string gResourcePath = "../../assets/";
         ECSEngine::CameraShake, ECSEngine::ScoreComponent, ECSEngine::CharacterComponent,      \
         ECSEngine::MenuComponent, ECSEngine::ChartComponent, ECSEngine::ChartNote,             \
         ECSEngine::JudgeComponent, ECSEngine::PlanetComponent, ECSEngine::SongSelectComponent,  \
-        ECSEngine::TextComponent
-using Engine = ECSEngine::ECSEngine<COMPONENTS>;
+        ECSEngine::TextComponent, ECSEngine::DifficultyComponent
 
 #include "SongSelectSystem.h"
 #include "gameplay-ui.cpp"
@@ -59,7 +59,11 @@ using Engine = ECSEngine::ECSEngine<COMPONENTS>;
 #include "chart.cpp"
 #include "menu.cpp"
 #include "pause.cpp"
+#include "difficulty-select.cpp"
 #include "song-select.cpp"
+
+#include "ECSEngine.h"
+using Engine = ECSEngine::ECSEngine<COMPONENTS>;
 
 static void LoadMap(Engine& engine, const std::string& path, const std::string& file) {
     std::filesystem::path fullPath = std::filesystem::path(gResourcePath) / file;
@@ -231,10 +235,13 @@ int main(int argc, char* argv[]) {
     //Engine engine(1024, 768, "Test Engine");
     std::shared_ptr<Engine> engine = std::make_shared<Engine>(1024, 576, "Test Engine");
     
-    //startMenu(*engine, gResourcePath);
-    //pauseScreen(*engine, gResourcePath);
+    //startMenu(engine);
+    //pauseScreen(engine);
     //chartScene(*engine, gResourcePath + "charts/test/chart.txt");
-    songSelect(*engine);
+    auto scene = engine->MakeScene();
+    songSelect(*scene);
+    engine->AddScene(scene);
+    //difficultySelect(*scene);
 
     engine->Run();
     return 0;

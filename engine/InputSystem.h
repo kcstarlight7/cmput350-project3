@@ -74,6 +74,15 @@ public:
                             songSelect.selected -= 1;
                         }
                     }
+                    if (entityManager.template HasComponent<DifficultyComponent>(currentID)) {
+                        DifficultyComponent& diffSelect =
+                            entityManager.template GetComponent<DifficultyComponent>(currentID);
+                        if (diffSelect.selected > 1) {
+                            diffSelect.selected--;
+                        } else {
+                            diffSelect.selected = 1;
+                }
+                    }
                 }
 
                 if (inputComp.keydown[Key::Right]) {
@@ -82,6 +91,29 @@ public:
                             entityManager.template GetComponent<SongSelectComponent>(currentID);
                         songSelect.previousSelected = songSelect.selected;
                         songSelect.selected += 1;
+                    }
+                    if (entityManager.template HasComponent<DifficultyComponent>(currentID)) {
+                        DifficultyComponent& diffSelect =
+                            entityManager.template GetComponent<DifficultyComponent>(currentID);
+                        if (diffSelect.selected == 0) {
+                            diffSelect.selected = diffSelect.buttonEntities.size();
+                        }
+                        if (diffSelect.selected != (diffSelect.buttonEntities.size())) {
+                            diffSelect.selected++;
+                        }
+                    }
+                }
+
+                if (inputComp.keydown[Key::Enter]) {
+                    if (entityManager.template HasComponent<SongSelectComponent>(currentID)) {
+                        SongSelectComponent& songSelect =
+                            entityManager.template GetComponent<SongSelectComponent>(currentID);
+                        engine->GetSongManager().SelectSong(songSelect.selected);
+                    }
+                    if (entityManager.template HasComponent<DifficultyComponent>(currentID)) {
+                        DifficultyComponent& diffSelect =
+                            entityManager.template GetComponent<DifficultyComponent>(currentID);
+                        engine->GetSongManager().SelectSong(diffSelect.selected);
                     }
                 }
 
