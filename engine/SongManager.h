@@ -6,6 +6,7 @@
 #include <unordered_map>
 #include <utility>
 #include "SpriteComponent.h"
+#include "ScoreComponent.h"
 
 namespace ECSEngine {
 
@@ -33,11 +34,15 @@ public:
     int GetListSize() { return mSongs.size(); };
     void SelectSong(SongID song) { selectedSong = song; }
     void SelectSong(uint8_t diff) { selectedDiff = diff; }
+    SongID& GetSelectedSong() { return selectedSong; }
+    void RegisterResult(ScoreComponent score) { playerResult = score; }
+    ScoreComponent& GetResult() { return playerResult; }
 
 private:
     std::unordered_map<SongID, Song> mSongs;
     SongID selectedSong;
     uint8_t selectedDiff;
+    ScoreComponent playerResult;
 
 };
 
