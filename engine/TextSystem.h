@@ -26,6 +26,11 @@ public:
 
 				text.setFillColor(textComp.textColor);
 
+                if (textComp.outlineThickness != 0) {
+                    text.setOutlineThickness(textComp.outlineThickness);
+                    text.setOutlineColor(textComp.outlineColor);
+                }
+
 				sf::FloatRect bounds = text.getGlobalBounds();
 
 				if (textComp.align[1]) {
