@@ -4,7 +4,7 @@
 namespace ECSEngine {
 
 enum tSceneReturn {
-    kSceneContinue, kSceneDone
+    kSceneContinue, kSceneDone, kSceneSwitch, kSceneAdd
 };
 
 template <typename... Components>
@@ -17,7 +17,9 @@ public:
     virtual SoundManager& GetSoundManager() = 0;
     virtual ShaderManager& GetShaderManager() = 0;
     virtual SongManager& GetSongManager() = 0;
+    virtual std::string GetName() const = 0;
     virtual tSceneReturn DoOneFrame(EngineView<Components...>* engine) = 0;
+    std::unordered_map<std::string, std::string> mVarStorage;
 };
 
 
@@ -31,10 +33,26 @@ public:
     ShaderManager& GetShaderManager() override { return mShaderManager; }
     SongManager& GetSongManager() override { return mSongManager; }
     SystemManager<Components...>& GetSystemManager() override { return mSystemManager; }
+    std::string GetName() const override { return mName; }
     [[nodiscard]] tSceneReturn DoOneFrame(EngineView<Components...>* engine) override {
-        if (mSystemManager.Run(engine, this) == kExit) return kSceneDone;
-        return kSceneContinue;
+        tSystemReturn ret = mSystemManager.Run(engine, this);
+        
+        if (ret == tSystemReturn::kContinue) {
+            return tSceneReturn::kSceneContinue;
+        }
+        if (ret == tSystemReturn::kExit) {
+           return tSceneReturn::kSceneDone;
+        }
+        if (ret == tSystemReturn::kSysSceneAdd) {
+            return tSceneReturn::kSceneAdd;
+        }
+        if (ret == tSystemReturn::kSysSceneSwitch) {
+            return tSceneReturn::kSceneSwitch;
+        }
     }
+
+    std::unordered_map<std::string, std::string>
+        mVarStorage;  // updated by ecsengine to sync variables between scenes
 
 private:
     template <typename... Components>
@@ -48,6 +66,7 @@ private:
     SoundManager mSoundManager;
     ShaderManager mShaderManager;
     SongManager mSongManager;
+    std::string mName;
     
 };
 

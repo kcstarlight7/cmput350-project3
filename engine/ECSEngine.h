@@ -9,9 +9,10 @@ template <typename... Components>
 class EngineView {
 public:
     virtual std::shared_ptr<SceneView<Components...>> GetScene() = 0;
-    virtual std::shared_ptr<SceneView<Components...>> MakeScene() = 0;
+    virtual std::shared_ptr<SceneView<Components...>> MakeScene(const std::string& name) = 0;
     virtual void AddScene(std::shared_ptr<SceneView<Components...>> scene) = 0;
     virtual void PopScene() = 0;
+    virtual void SyncVarStorage(std::shared_ptr<SceneView<Components...>> scene) = 0;
 };
 
 template <typename... Components>
@@ -25,23 +26,43 @@ public:
 
     std::shared_ptr<SceneView<Components...>> GetScene() override { return mScenes.back(); }
 
-    std::shared_ptr<SceneView<Components...>> MakeScene() override {
+    std::shared_ptr<SceneView<Components...>> MakeScene(const std::string& name) override {
         auto ptr = new ECSScene<Components...>(mWindowManager, mSongManager);
+        ptr->mName = name;
         return std::shared_ptr<ECSScene<Components...>>(ptr);
     }
 
     void AddScene(std::shared_ptr<SceneView<Components...>> scene) override {
-        mScenes.push_back(scene);
+        //mScenes.push_back(scene);
+        mSceneStorage.push_back(scene);
     }
 
     void PopScene() { mScenes.pop_back(); }
+
+    void SyncVarStorage(std::shared_ptr<SceneView<Components...>> scene) override {
+        // iterate through varStorage and update mVarStorage
+        for (auto& [key, value] : scene->mVarStorage) {
+            // if key exists in mVarStorage, update value, else add new key-value pair
+            if (mVarStorage.find(key) != mVarStorage.end()) {
+                mVarStorage[key] = value;
+            } else {
+                mVarStorage.emplace(key, value);
+            }
+        }
+
+        // update the scene's varStorage with the updated mVarStorage
+        scene->mVarStorage = mVarStorage;
+    }
     
 
 private: 
     bool ProcessEvents(SceneView<Components...>& scene);
     std::vector<std::shared_ptr<SceneView<Components...>>> mScenes;
+    std::vector<std::shared_ptr<SceneView<Components...>>> mSceneStorage;
     WindowManager mWindowManager;
     SongManager mSongManager;
+
+    std::unordered_map<std::string, std::string> mVarStorage;
 };
 
 template <typename... Components>
@@ -54,8 +75,64 @@ ECSEngine<Components...>::~ECSEngine() {}
 
 template <typename... Components>
 void ECSEngine<Components...>::Run() {
+    // pop a scene from storage and add it to mScenes
+    mScenes.push_back(mSceneStorage.back());
     while (true) {
+        if (mScenes.empty()) {
+            return;
+        }
         mWindowManager.GetWindow()->clear();
+
+        for (int i = mScenes.size() - 1; i >= 0; i--) {
+            auto scene = mScenes[i];
+            if (!ProcessEvents(*scene)) {
+                return;
+            }
+            tSceneReturn status = scene->DoOneFrame(this);
+            SyncVarStorage(scene);
+            if (status == kSceneContinue) {
+                continue;
+            } else if (status == kSceneDone) {
+                // remove scene at index i from mScenes
+                mScenes.erase(mScenes.begin() + i);
+            } else if (status == kSceneSwitch) {
+                // Switch to a different scene
+                if (mVarStorage.contains("kSwitchTarget")) {
+                    std::string targetSceneName = mVarStorage["kSwitchTarget"];
+                    // add scene with name targetSceneName to mScenes from mSceneStorage
+                    auto it = std::find_if(
+                        mSceneStorage.begin(), mSceneStorage.end(),
+                        [&targetSceneName](const std::shared_ptr<SceneView<Components...>>& scene) {
+                            return scene->GetName() == targetSceneName;
+                        });
+                    if (it != mSceneStorage.end()) {
+                        mScenes.push_back(*it);
+                        mScenes.erase(mScenes.begin() + i);
+                    }
+                }
+
+                // remove kSwitchTarget from mVarStorage
+                mVarStorage.erase("kSwitchTarget");
+            } else if (status == kSceneAdd) {
+                // Add a new scene from mSceneStorage to mScenes with kAddTarget
+                if (mVarStorage.contains("kAddTarget")) {
+                    std::string targetSceneName = mVarStorage["kAddTarget"];
+                    // add scene with name targetSceneName to mScenes from mSceneStorage
+                    auto it = std::find_if(
+                        mSceneStorage.begin(), mSceneStorage.end(),
+                        [&targetSceneName](const std::shared_ptr<SceneView<Components...>>& scene) {
+                            return scene->GetName() == targetSceneName;
+                        });
+                    if (it != mSceneStorage.end()) {
+                        mScenes.push_back(*it);
+                    }
+                }
+
+                // remove kAddTarget from mVarStorage
+                mVarStorage.erase("kAddTarget");
+            }
+        }
+        /*
         // continually runs the top scene When all scenes are complete, it returns.
         std::shared_ptr<SceneView<Components...>> scene = GetScene();
         if (!scene) {
@@ -65,15 +142,10 @@ void ECSEngine<Components...>::Run() {
             return;
         }
         tSceneReturn status = scene->DoOneFrame(this);
+        */
+        //SyncVarStorage(&scene->mVarStorage);
         mWindowManager.GetWindow()->display();
-        if (status == kSceneContinue) {
-            continue;
-        } else {
-            PopScene();
-            break;
-        }
     }
-    
 }
 
 template <typename... Components>
