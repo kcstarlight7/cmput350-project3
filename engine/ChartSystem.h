@@ -83,7 +83,7 @@ public:
                 
                 // spawn notes
 
-                ChartNote nextNote = chartComp.data[chartComp.cur];
+                ChartNote& nextNote = chartComp.data[chartComp.cur];
                 Point2D velocity(0.f, 10.f);
                 // set sleep frame
                 // 60 fps, bpm, division
@@ -178,8 +178,8 @@ public:
                             entityManager.AddComponent(dummyStart, noteMovement);
                             entityManager.AddComponent(dummyEnd, noteMovement);
 
-                            judgeComp.holdTargetDummies[0] = dummyStart;
-                            judgeComp.holdTargetDummies[1] = dummyEnd;
+                            nextNote.holdTargetDummies[0] = dummyStart;
+                            nextNote.holdTargetDummies[1] = dummyEnd;
 
                         } else {
                             //noteSprite.textureID =
