@@ -57,15 +57,28 @@ public:
     }
 
     void BuildGameplayScene() override { 
+        RemoveScene("Gameplay");
         auto gameplayScene = MakeScene("Gameplay");
         chartScene(*gameplayScene);
         AddScene(gameplayScene);
     }
 
     void BuildResultScene() override { 
+        RemoveScene("ResultScene");
         auto resultScene = MakeScene("ResultScene");
         resultScreen(*resultScene);
         AddScene(resultScene);
+    }
+
+    void RemoveScene(std::string sceneName) {
+        auto it = std::find_if(
+            mSceneStorage.begin(), mSceneStorage.end(),
+            [&sceneName](const std::shared_ptr<SceneView<Components...>>& scene) {
+                return scene->GetName() == sceneName;
+            });
+        if (it != mSceneStorage.end()) {
+            mSceneStorage.erase(it);
+        }
     }
     
 

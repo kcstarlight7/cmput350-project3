@@ -120,6 +120,7 @@ public:
                             engine->GetSongManager().SelectSong(diffSelect.selected);
                             engine->mVarStorage["kSwitchTarget"] = "Gameplay";
                             engine->mVarStorage["diff"] = std::to_string(diffSelect.selected);
+                            diffSelect.selected = 0;
                             return kSysSceneSwitch;
                         }
                     }
@@ -133,8 +134,10 @@ public:
                             }
                         }
                     }
-                    if (engine->GetName() == "ResultScreen") {
+                    if (engine->GetName() == "ResultScene") {
                         //exit back to song select uwu
+                        engine->mVarStorage["kSwitchTarget"] = "SongSelect";
+                        return kSysSceneSwitch;
                     }
                 }
 
