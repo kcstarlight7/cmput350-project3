@@ -23,9 +23,9 @@ void resultScreen(ECSEngine::SceneView<COMPONENTS>& scene) {
 
     //Song jacket
     ECSEngine::EntityID songJacket = scene.GetEntityManager().CreateEntity("SongJacket");
-    //ECSEngine::SpriteID songJkSprite = scene.GetSongManager().GetSong(scene.GetSongManager().GetSelectedSong()).coverFile;
-    ECSEngine::SpriteID songJkSprite = scene.GetSpriteManager().RegisterTexture(
-        gResourcePath + "/charts/worlds-eclipse/cover.png");
+    ECSEngine::SpriteID songJkSprite = scene.GetSongManager().GetSelectedSong().coverFile;
+    //ECSEngine::SpriteID songJkSprite = scene.GetSpriteManager().RegisterTexture(
+        //gResourcePath + "/charts/worlds-eclipse/cover.png");
     sf::Vector2f size = scene.GetSpriteManager().GetSprite(songJkSprite).getGlobalBounds().size;
     float jkFactor = 563.f / size.y * factor;
     scene.GetSpriteManager().GetSprite(songJkSprite).setScale({jkFactor, jkFactor});
@@ -120,8 +120,8 @@ void resultScreen(ECSEngine::SceneView<COMPONENTS>& scene) {
     //Song info display
     ECSEngine::EntityID titleEntity = scene.GetEntityManager().CreateEntity("SongTitle");
     ECSEngine::TextComponent titleText;
-    //titleText.content = scene.GetSongManager().GetSong(scene.GetSongManager().GetSelectedSong()).title;
-    titleText.content = "World's Eclipse";
+    titleText.content = scene.GetSongManager().GetSelectedSong().title;
+    //titleText.content = "World's Eclipse";
     titleText.align[1] = 1;
     titleText.fontSize = 63 * factor;
     titleText.textColor = sf::Color::White;
@@ -131,8 +131,8 @@ void resultScreen(ECSEngine::SceneView<COMPONENTS>& scene) {
     scene.GetEntityManager().AddComponent(titleEntity, titleLocComp);
     ECSEngine::EntityID artistEntity = scene.GetEntityManager().CreateEntity("SongArtist");
     ECSEngine::TextComponent artistText;
-    //artistText.content = scene.GetSongManager().GetSong(scene.GetSongManager().GetSelectedSong()).artist;
-    artistText.content = "D-D-Dice";
+    artistText.content = scene.GetSongManager().GetSelectedSong().artist;
+    //artistText.content = "D-D-Dice";
     artistText.align[1] = 1;
     artistText.fontSize = 63 * factor;
     artistText.textColor = sf::Color::White;
