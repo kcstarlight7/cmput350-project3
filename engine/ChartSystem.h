@@ -200,7 +200,7 @@ public:
                         nextNote.totalDuration = nextNote.duration + nextNote.holdDuration;
 
                         noteLoc.loc.y = -noteSprite.bounds.height;
-                        noteLoc.loc.y = xComp * noteMovement.velocity.y;
+                        noteLoc.loc.y += xComp * noteMovement.velocity.y;
                         
                         noteSprite.layer = 5;
                         noteSprite.worldSpace = false;

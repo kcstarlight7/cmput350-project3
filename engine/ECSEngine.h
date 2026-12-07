@@ -100,9 +100,17 @@ void ECSEngine<Components...>::Run() {
 
         for (int i = 0; i < mScenes.size(); i++) {
             auto scene = mScenes[i];
-            ClearInputs(*scene);  // clear inputs before processing events
-            if (i == mScenes.size() - 1 && !ProcessEvents(*scene)) {
-                return;
+            //ClearInputs(*scene);  // clear inputs before processing events
+            //if (i == mScenes.size() - 1 && !ProcessEvents(*scene)) {
+            //    return;
+            //}
+
+            if (i == mScenes.size() - 1) {
+                if (!ProcessEvents(*scene)) {
+                    return;
+                }
+            } else {
+                ClearInputs(*scene);
             }
             scene->mVarStorage = mVarStorage;  // sync var storage before running the scene
             tSceneReturn status = scene->DoOneFrame(this);
@@ -211,7 +219,7 @@ bool ECSEngine<Components...>::ProcessEvents(SceneView<Components...>& scene) {
                 entityManager.template GetComponent<InputComponent>(currentID);
 
             inpComp.lastKeydown = inpComp.keydown;
-            inpComp.keydown = keydowns;
+            inpComp.keydown |= keydowns;
             for (unsigned int i = 0; i < sf::Keyboard::ScancodeCount; i++) {
                 if (inpComp.keydown.test(i) == keyups.test(i)) {
                     inpComp.keydown.reset(i);
