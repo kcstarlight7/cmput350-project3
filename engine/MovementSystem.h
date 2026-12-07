@@ -11,6 +11,12 @@ public:
     }
 
     tSystemReturn Run(SceneView<Components...>* engine) override {
+        if (engine->mVarStorage.contains("pause")) {
+            if (engine->mVarStorage["pause"] == "true") {
+                return kContinue;
+            }
+        }
+
         auto& entityManager = engine->GetEntityManager();
         for (auto iterator = entityManager.cbegin(); iterator != entityManager.cend(); ++iterator) {
             // loops through all entities

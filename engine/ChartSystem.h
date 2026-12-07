@@ -32,10 +32,25 @@ public:
                 ChartComponent& chartComp =
                     entityManager.template GetComponent<ChartComponent>(currentID);
 
+                if (engine->mVarStorage.contains("pause")) {
+                    if (engine->mVarStorage["pause"] == "true") {
+                        if (soundManager.GetSound(chartComp.songID).getStatus() ==
+                            sf::Sound::Status::Playing) {
+                            soundManager.GetSound(chartComp.songID).pause();
+                        }
+                        return kContinue;
+                    } else if (engine->mVarStorage["pause"] == "false") {
+                        if (soundManager.GetSound(chartComp.songID).getStatus() ==
+                            sf::Sound::Status::Paused) {
+                            soundManager.GetSound(chartComp.songID).play();
+                        }
+                    }
+                }
+
                 if (chartComp.musicDelay > 0) {
                     chartComp.musicDelay--;
-                } else if (chartComp.musicDelay == 0 && soundManager.GetSound("chartMusic").getStatus() != sf::Sound::Status::Playing) {
-                    soundManager.GetSound("chartMusic").play();
+                } else if (chartComp.musicDelay == 0 && soundManager.GetSound(chartComp.songID).getStatus() != sf::Sound::Status::Playing) {
+                    soundManager.GetSound(chartComp.songID).play();
                 }
 
                 if (chartComp.musicDelay == -1) {
