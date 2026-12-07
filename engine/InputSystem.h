@@ -150,6 +150,9 @@ public:
                         //exit back to main menu
                         return kExit;
                     }
+                    if (sceneName == "DifficultySelect") {
+                        return kExit;
+                    }
                     if (engine->GetName() == "ResultScene") {
                         //exit back to song select
                         engine->mVarStorage["kSwitchTarget"] = "SongSelect";
