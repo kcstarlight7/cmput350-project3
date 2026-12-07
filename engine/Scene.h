@@ -57,14 +57,14 @@ public:
 private:
     template <typename... Components>
     friend class ECSEngine;
-    ECSScene(WindowManager& windowManager, SongManager& songManager)
-        : mWindowManager(windowManager), mSongManager(songManager) {}
+    ECSScene(WindowManager& windowManager, SongManager& songManager, SoundManager& soundManager)
+        : mWindowManager(windowManager), mSongManager(songManager), mSoundManager(soundManager) {}
     EntityManager<Components...> mEntityManager;
     SystemManager<Components...> mSystemManager;
 
     WindowManager& mWindowManager;
     SpriteManager mSpriteManager;
-    SoundManager mSoundManager;
+    SoundManager& mSoundManager;
     ShaderManager mShaderManager;
     SongManager& mSongManager;
     std::string mName;

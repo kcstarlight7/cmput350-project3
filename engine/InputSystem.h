@@ -119,8 +119,6 @@ public:
                         if (diffSelect.selected != 0) {
                             engine->GetSongManager().SelectSong(diffSelect.selected);
                             engine->mVarStorage["kSwitchTarget"] = "Gameplay";
-                            engine->mVarStorage["diff"] = std::to_string(diffSelect.selected);
-                            diffSelect.selected = 0;
                             return kSysSceneSwitch;
                         }
                     }
@@ -145,15 +143,17 @@ public:
                     std::string sceneName = engine->GetName();
                     if (sceneName == "SongSelect") {
                         //exit back to main menu
+                        engine->mVarStorage["kSwitchTarget"] = "Menu";
+                        return kSysSceneSwitch;
                     }
-                    if (sceneName == "Settings") {
+                    if (sceneName == "Menu") {
                         //exit back to main menu
+                        return kExit;
                     }
-                    if (sceneName == "Gameplay") {
-                        //pauses game
-                    }
-                    if (engine->GetName() == "ResultScreen") {
+                    if (engine->GetName() == "ResultScene") {
                         //exit back to song select
+                        engine->mVarStorage["kSwitchTarget"] = "SongSelect";
+                        return kSysSceneSwitch;
                     }
                 }
 
@@ -176,8 +176,33 @@ public:
 
                 if (engine->GetName() == "Pause") {
                     if (inputComp.keydown[Key::Enter]) {
-                        engine->mVarStorage["pause"] = "false";
-                        return kExit;
+                        MenuComponent& menuComp =
+                            entityManager.template GetComponent<MenuComponent>(currentID);
+                        if (menuComp.lastSelected == 1) {
+                            //resume
+                            engine->mVarStorage["pause"] = "false";
+                            menuComp.lastSelected = 0;
+                            return kExit;
+                        } else if (menuComp.lastSelected == 2) {
+                            //restart
+                            engine->mVarStorage["pause"] = "false";
+                            engine->mVarStorage["kSwitchTarget"] = "Gameplay";
+                            engine->GetSoundManager()
+                                .GetSound(engine->GetSongManager().GetSelectedSong().title)
+                                .stop();
+                            menuComp.lastSelected = 0;
+                            return kSysSceneSwitch;
+                        } else if (menuComp.lastSelected == 3) {
+                            ///exit
+                            engine->mVarStorage["pause"] = "false";
+                            engine->mVarStorage["kSwitchTarget"] = "SongSelect";
+                            engine->GetSoundManager()
+                                .GetSound(engine->GetSongManager().GetSelectedSong().title)
+                                .stop();
+                            menuComp.lastSelected = 0;
+                            return kSysSceneSwitch;
+                        }
+                        
                     }
                 }
 

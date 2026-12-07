@@ -77,10 +77,6 @@ int main(int argc, char* argv[]) {
     //Engine engine(1024, 768, "Test Engine");
     std::shared_ptr<Engine> engine = std::make_shared<Engine>(1024, 576, "Test Engine");
     
-    //startMenu(engine);
-    //pauseScreen(engine);
-    //chartScene(*engine, gResourcePath + "charts/test/chart.txt");
-    
     auto pauseScene = engine->MakeScene("Pause");
     pauseScreen(*pauseScene);
     engine->AddScene(pauseScene);
@@ -92,16 +88,11 @@ int main(int argc, char* argv[]) {
     auto songSelectScene = engine->MakeScene("SongSelect");
     songSelect(*songSelectScene);
     engine->AddScene(songSelectScene);
-
-    //auto gameplayScene = engine->MakeScene("Gameplay");
-    //chartScene(*gameplayScene);
-    //engine->AddScene(gameplayScene);
     
     auto menuScene = engine->MakeScene("Menu");
     startMenu(*menuScene);
     engine->AddScene(menuScene);
     
-    //difficultySelect(*scene);
 
     engine->Run();
     return 0;

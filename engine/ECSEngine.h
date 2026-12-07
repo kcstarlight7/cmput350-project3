@@ -29,7 +29,7 @@ public:
     std::shared_ptr<SceneView<Components...>> GetScene() override { return mScenes.back(); }
 
     std::shared_ptr<SceneView<Components...>> MakeScene(const std::string& name) override {
-        auto ptr = new ECSScene<Components...>(mWindowManager, mSongManager);
+        auto ptr = new ECSScene<Components...>(mWindowManager, mSongManager, mSoundManager);
         ptr->mName = name;
         return std::shared_ptr<ECSScene<Components...>>(ptr);
     }
@@ -71,13 +71,21 @@ public:
     }
 
     void RemoveScene(std::string sceneName) {
-        auto it = std::find_if(
+        auto inStorage = std::find_if(
             mSceneStorage.begin(), mSceneStorage.end(),
             [&sceneName](const std::shared_ptr<SceneView<Components...>>& scene) {
                 return scene->GetName() == sceneName;
             });
-        if (it != mSceneStorage.end()) {
-            mSceneStorage.erase(it);
+        if (inStorage != mSceneStorage.end()) {
+            mSceneStorage.erase(inStorage);
+        }
+        auto inScenes = std::find_if(
+            mScenes.begin(), mScenes.end(),
+            [&sceneName](const std::shared_ptr<SceneView<Components...>>& scene) {
+                return scene->GetName() == sceneName;
+            });
+        if (inScenes != mScenes.end()) {
+            mScenes.erase(inScenes);
         }
     }
     
@@ -89,6 +97,7 @@ private:
     std::vector<std::shared_ptr<SceneView<Components...>>> mSceneStorage;
     WindowManager mWindowManager;
     SongManager mSongManager;
+    SoundManager mSoundManager;
 
     std::unordered_map<std::string, std::string> mVarStorage;
 };
@@ -149,6 +158,7 @@ void ECSEngine<Components...>::Run() {
                         std::cout << "pt2" << "\n";
                         mScenes.clear();  // clear all scenes from mScenes
                         mScenes.push_back(*it);
+                        ClearInputs(*mScenes.back());
                     }
                 }
 
@@ -166,6 +176,7 @@ void ECSEngine<Components...>::Run() {
                         });
                     if (it != mSceneStorage.end()) {
                         mScenes.push_back(*it);
+                        ClearInputs(*mScenes.back());
                     }
                 }
 

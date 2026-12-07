@@ -29,10 +29,11 @@ public:
             tSystemReturn ret = system->Run(scene);
             if (ret != kContinue)  // system wants to exit
             {
-                if (ret == kSysSceneSwitch && (scene->mVarStorage["kSwitchTarget"] == "Gameplay")) {
+                if ((ret == kSysSceneSwitch) &&
+                    (scene->mVarStorage["kSwitchTarget"] == "Gameplay")) {
                     engine->BuildGameplayScene();
                 }
-                if (ret == kSysSceneSwitch &&
+                if ((ret == kSysSceneSwitch) &&
                     (scene->mVarStorage["kSwitchTarget"] == "ResultScene")) {
                     engine->BuildResultScene();
                 }

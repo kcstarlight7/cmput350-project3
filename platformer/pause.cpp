@@ -84,6 +84,7 @@ void pauseScreen(ECSEngine::SceneView<COMPONENTS>& scene) {
     menuComp.buttons[1] = selectedButtonid;
     menuComp.startTopLeft = {776.f, 388.f};
     menuComp.spacingPx = 209;
+    menuComp.adjustment = windowSize.y * 0.026;
     // MENU COMP SETUP END
 
     ECSEngine::SpriteComponent spriteCompButton1;
