@@ -74,10 +74,17 @@ public:
             engine->GetSpriteManager()
                 .GetSprite(scoreComponent.comboSprite)
                 .setColor(sf::Color(128, 182, 179, 255));
+            TextComponent& textComp = engine->GetEntityManager().GetComponent<TextComponent>(
+                scoreComponent.comboDisplayEntity);
+            textComp.content = std::to_string(scoreComponent.combo);
+            textComp.textColor = sf::Color(155, 220, 216, 255);
         } else {
             engine->GetSpriteManager()
                 .GetSprite(scoreComponent.comboSprite)
                 .setColor(sf::Color(128, 182, 179, 0));
+            TextComponent& textComp = engine->GetEntityManager().GetComponent<TextComponent>(
+                scoreComponent.comboDisplayEntity);
+            textComp.textColor = sf::Color(155, 220, 216, 0);
         }
 
 

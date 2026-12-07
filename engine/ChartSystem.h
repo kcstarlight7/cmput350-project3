@@ -19,10 +19,11 @@ public:
         .
         */
 
-        auto& entityManager = engine->GetEntityManager();
+        EntityManager<Components...>& entityManager = engine->GetEntityManager();
         WindowManager& windowManager = engine->GetWindowManager();
         SpriteManager& spriteManager = engine->GetSpriteManager();
         SoundManager& soundManager = engine->GetSoundManager();
+        float factor = windowManager.GetWindowBounds().width / 1920;
         for (auto iterator = entityManager.cbegin(); iterator != entityManager.cend(); ++iterator) {
             // loops through all entities
             auto currentID = iterator->GetID();
@@ -92,9 +93,14 @@ public:
                 
                 for (int i = 0; i < 4; i++) {
                     if (nextNote.lane[i]) {
+                        JudgeComponent& judgeComp =
+                            entityManager.template GetComponent<JudgeComponent>(
+                                chartComp.laneEntity[i]);
                         LocationComponent noteLoc;
                         SpriteComponent noteSprite;
                         MovementComponent noteMovement;
+
+                        noteLoc.loc = tlNoteSpawnLoc[i];
 
                         float judgeYCoord =
                             entityManager
@@ -108,19 +114,82 @@ public:
                         nextNote.key = i;
 
                         if (nextNote.hold[i]) {
-                            noteSprite.textureID =
-                                spriteManager.RegisterSolidColorTexture(sf::Color::Magenta);
+                            //noteSprite.textureID =
+                            //    spriteManager.RegisterSolidColorTexture(sf::Color::Magenta);
+                            EntityID dummyStart = entityManager.CreateEntity("HoldDummyStart");
+                            EntityID dummyEnd = entityManager.CreateEntity("HoldDummyEnd");
+
+                            LocationComponent dummyLocComp1;
+                            dummyLocComp1.loc = {noteLoc.loc.x, noteLoc.loc.y};
+                            LocationComponent dummyLocComp2;
+                            dummyLocComp2.loc = {noteLoc.loc.x, noteLoc.loc.y};
+
+                            SpriteComponent dummySprComp1;
+                            dummySprComp1.bounds = {{0, 0}, 0, 0};
+                            dummySprComp1.layer = 6;
+                            dummySprComp1.worldSpace = false;
+                            SpriteComponent dummySprComp2;
+                            dummySprComp2.bounds = {{0, 0}, 0, 0};
+                            dummySprComp2.layer = 6;
+                            dummySprComp2.worldSpace = false;
+
+                            SpriteID dummyStartEndSprite;
+
+                            if (i == 1 || i == 2) {
+                                noteSprite.textureID = spriteManager.RegisterTexture(
+                                    gResourcePath + "gameplay-ui.png", Rect({1, 210}, 123, 25));
+
+                                dummyStartEndSprite = spriteManager.RegisterTexture(
+                                    gResourcePath + "gameplay-ui.png", Rect({156, 186}, 153, 23));
+                            } else {
+                                noteSprite.textureID = spriteManager.RegisterTexture(
+                                    gResourcePath + "gameplay-ui.png", Rect({126, 210}, 123, 25));
+
+                                dummyStartEndSprite = spriteManager.RegisterTexture(
+                                    gResourcePath + "gameplay-ui.png", Rect({1, 186}, 153, 23));
+                            }
+
+                            spriteManager.GetSprite(dummyStartEndSprite).setScale({factor, factor});
+                            dummySprComp1.textureID = dummyStartEndSprite;
+                            dummySprComp2.textureID = dummyStartEndSprite;
 
                             float noteLength = (60.f / (nextNote.bpm * nextNote.holdSubdivision[i]) * 4) * (noteMovement.velocity.y * 60.f) * nextNote.holdLength[i];
                             nextNote.holdDuration =
                                 (60.f / (nextNote.bpm * nextNote.holdSubdivision[i]) * 4) *
                                 60.f * nextNote.holdLength[i];
+                            
 
                             noteSprite.bounds =
                                 Rect(Point2D(0, 0), spriteComp.bounds.width / 4, noteLength);
+
+                            spriteManager.GetSprite(noteSprite.textureID).setScale({factor, noteLength / 25});
+
+                            noteLoc.loc.x += (15 * factor);
+
+                            dummyLocComp2.loc.y -= noteLength;
+
+                            entityManager.AddComponent(dummyStart, dummySprComp1);
+                            entityManager.AddComponent(dummyStart, dummyLocComp1);
+                            entityManager.AddComponent(dummyEnd, dummySprComp2);
+                            entityManager.AddComponent(dummyEnd, dummyLocComp2);
+                            entityManager.AddComponent(dummyStart, noteMovement);
+                            entityManager.AddComponent(dummyEnd, noteMovement);
+
+                            judgeComp.holdTargetDummies[0] = dummyStart;
+                            judgeComp.holdTargetDummies[1] = dummyEnd;
+
                         } else {
-                            noteSprite.textureID =
-                                spriteManager.RegisterSolidColorTexture(sf::Color::Cyan);
+                            //noteSprite.textureID =
+                            //    spriteManager.RegisterSolidColorTexture(sf::Color::Cyan);
+                            if (i == 1 || i == 2) {
+                                noteSprite.textureID = spriteManager.RegisterTexture(
+                                    gResourcePath + "gameplay-ui.png", Rect({156, 186}, 153, 23));
+                            } else {
+                                noteSprite.textureID = spriteManager.RegisterTexture(
+                                    gResourcePath + "gameplay-ui.png", Rect({1, 186}, 153, 23));
+                            }
+                            spriteManager.GetSprite(noteSprite.textureID)
+                                .setScale({factor, factor});
                             noteSprite.bounds =
                                 Rect(Point2D(0, 0), spriteComp.bounds.width / 4, 10.0f);
                             nextNote.holdDuration = 0;
@@ -128,10 +197,10 @@ public:
 
                         nextNote.totalDuration = nextNote.duration + nextNote.holdDuration;
 
-                        noteSprite.worldSpace = true;
-
-                        noteLoc.loc = tlNoteSpawnLoc[i];
                         noteLoc.loc.y = -noteSprite.bounds.height;
+                        
+                        noteSprite.layer = 5;
+                        noteSprite.worldSpace = false;
 
                         EntityID note = entityManager.CreateEntity("note" + i + '_' + chartComp.cur);
                         entityManager.template AddComponent<LocationComponent>(note, noteLoc);
@@ -139,11 +208,10 @@ public:
                         entityManager.template AddComponent<MovementComponent>(note, noteMovement);
                         entityManager.template AddComponent<ChartNote>(note, nextNote);
 
-                        engine->GetSpriteManager().ResizeAndGetColorSprite(
-                            noteSprite.textureID, Point2D(noteSprite.bounds.width, noteSprite.bounds.height));
+                        //engine->GetSpriteManager().ResizeAndGetColorSprite(
+                        //    noteSprite.textureID, Point2D(noteSprite.bounds.width, noteSprite.bounds.height));
 
-                        entityManager.template GetComponent<JudgeComponent>(chartComp.laneEntity[i])
-                            .notes.push_back(note);
+                        judgeComp.notes.push_back(note);
                     }
                 }
 

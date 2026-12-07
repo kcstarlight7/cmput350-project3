@@ -71,6 +71,8 @@ public:
                             judgeComp.hold = false;
                             judgeComp.notes.pop_front();
                             entityManager.RemoveEntity(judgeComp.holdTarget);
+                            entityManager.RemoveEntity(judgeComp.holdTargetDummies[0]);
+                            entityManager.RemoveEntity(judgeComp.holdTargetDummies[1]);
                             judgeComp.holdTarget = -1;
                         }
                         if (judgeComp.holdJudgeSleep) {
@@ -85,6 +87,8 @@ public:
                     judgeComp.hold = false;
                     judgeComp.notes.pop_front();
                     entityManager.RemoveEntity(judgeComp.holdTarget);
+                    entityManager.RemoveEntity(judgeComp.holdTargetDummies[0]);
+                    entityManager.RemoveEntity(judgeComp.holdTargetDummies[1]);
                     judgeComp.holdTarget = -1;
 
                     judgeComp.judgeMiss++;

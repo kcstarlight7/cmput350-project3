@@ -70,7 +70,7 @@ void songSelect(ECSEngine::SceneView<COMPONENTS>& scene) {
     ECSEngine::SpriteComponent centerSpriteComp;
     centerSpriteComp.textureID = displaying.coverFile;
     centerSpriteComp.bounds = {{0, 0}, 0, 0};
-    centerSpriteComp.layer = 10;
+    centerSpriteComp.layer = 1;
     centerSpriteComp.worldSpace = 0;
     scene.GetEntityManager().AddComponent<ECSEngine::LocationComponent>(centersongID,
                                                                          centerLocComp);
@@ -90,16 +90,22 @@ void songSelect(ECSEngine::SceneView<COMPONENTS>& scene) {
     ECSEngine::SpriteID transparentID = scene.GetSpriteManager().RegisterSolidColorTexture(sf::Color::Transparent);
     ECSEngine::SpriteComponent rightFrameSpriteComp;
     ECSEngine::SpriteComponent leftFrameSpriteComp;
+    scene.GetShaderManager().RegisterShader("song.frag", "UnselectedSong");
     
     rightFrameSpriteComp.textureID = transparentID;
     rightFrameSpriteComp.bounds = {{0, 0}, 0, 0};
-    rightFrameSpriteComp.layer = 10;
+    rightFrameSpriteComp.layer = 1;
     rightFrameSpriteComp.worldSpace = 0;
+    rightFrameSpriteComp.shaderExist = 1;
+    rightFrameSpriteComp.shaderName = "UnselectedSong";
 
     leftFrameSpriteComp.textureID = transparentID;
     leftFrameSpriteComp.bounds = {{0, 0}, 0, 0};
-    leftFrameSpriteComp.layer = 10;
+    leftFrameSpriteComp.layer = 1;
     leftFrameSpriteComp.worldSpace = 0;
+    leftFrameSpriteComp.shaderExist = 1;
+    leftFrameSpriteComp.shaderName = "UnselectedSong";
+
     ECSEngine::LocationComponent rightLocComp;
     rightLocComp.loc = {1357 * factor, 75 * factor};
     ECSEngine::LocationComponent leftLocComp;
@@ -119,7 +125,7 @@ void songSelect(ECSEngine::SceneView<COMPONENTS>& scene) {
     ECSEngine::SpriteComponent rightSpriteComp;
     rightSpriteComp.textureID = rightArrow;
     rightSpriteComp.bounds = {{0, 0}, 0, 0};
-    rightSpriteComp.layer = 15;
+    rightSpriteComp.layer = 1;
     rightSpriteComp.worldSpace = false;
     ECSEngine::LocationComponent rightArrowLocComp;
     rightArrowLocComp.loc = {windowSize.x - (120 * factor), windowSize.y / 2 - (39 * factor)};
@@ -130,7 +136,7 @@ void songSelect(ECSEngine::SceneView<COMPONENTS>& scene) {
     ECSEngine::SpriteComponent leftSpriteComp;
     leftSpriteComp.textureID = leftArrow;
     leftSpriteComp.bounds = {{0, 0}, 0, 0};
-    leftSpriteComp.layer = 15;
+    leftSpriteComp.layer = 1;
     leftSpriteComp.worldSpace = false;
     ECSEngine::LocationComponent leftArrowLocComp;
     leftArrowLocComp.loc = {0 + (40 * factor), windowSize.y / 2 - (39 * factor)};
@@ -160,7 +166,7 @@ void songSelect(ECSEngine::SceneView<COMPONENTS>& scene) {
     fadeSprComp.textureID = fadeSprite;
     fadeSprComp.bounds = {{0, 0}, 0, 0};
     fadeSprComp.worldSpace = false;
-    fadeSprComp.layer = 11;
+    fadeSprComp.layer = 2;
     ECSEngine::LocationComponent fadeLocComp;
     fadeLocComp.loc = {589 * factor, 551 * factor};
     scene.GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(centerFade, fadeSprComp);

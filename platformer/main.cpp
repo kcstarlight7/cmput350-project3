@@ -61,6 +61,7 @@ std::string gResourcePath = "../../assets/";
 #include "pause.cpp"
 #include "difficulty-select.cpp"
 #include "song-select.cpp"
+#include "result.cpp"
 
 #include "ECSEngine.h"
 using Engine = ECSEngine::ECSEngine<COMPONENTS>;

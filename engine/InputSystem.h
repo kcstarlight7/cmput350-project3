@@ -130,6 +130,25 @@ public:
                             }
                         }
                     }
+                    if (engine->GetName() == "ResultScreen") {
+                        //exit back to song select uwu
+                    }
+                }
+
+                if (inputComp.keydown[Key::Escape]) {
+                    std::string sceneName = engine->GetName();
+                    if (sceneName == "SongSelect") {
+                        //exit back to main menu
+                    }
+                    if (sceneName == "Settings") {
+                        //exit back to main menu
+                    }
+                    if (sceneName == "Gameplay") {
+                        //pauses game
+                    }
+                    if (engine->GetName() == "ResultScreen") {
+                        //exit back to song select
+                    }
                 }
 
                 if (entityManager.template HasComponent<JudgeComponent>(currentID)) {

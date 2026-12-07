@@ -13,7 +13,7 @@ void resultScreen(ECSEngine::SceneView<COMPONENTS>& scene) {
     ECSEngine::SpriteComponent resultTextSpriteComp;
     resultTextSpriteComp.textureID = resultSprite;
     resultTextSpriteComp.bounds = {{0, 0}, 0, 0};
-    resultTextSpriteComp.layer = 5;
+    resultTextSpriteComp.layer = 1;
     resultTextSpriteComp.worldSpace = false;
     ECSEngine::LocationComponent resTextLocComp;
     resTextLocComp.loc = {103 * factor, 81 * factor};
@@ -32,7 +32,7 @@ void resultScreen(ECSEngine::SceneView<COMPONENTS>& scene) {
     ECSEngine::SpriteComponent songJkSprComp;
     songJkSprComp.textureID = songJkSprite;
     songJkSprComp.bounds = {{0, 0}, 0, 0};
-    songJkSprComp.layer = 6;
+    songJkSprComp.layer = 1;
     songJkSprComp.worldSpace = false;
     ECSEngine::LocationComponent songJkLocComp;
     songJkLocComp.loc = {206 * factor, 258 * factor};
@@ -48,7 +48,7 @@ void resultScreen(ECSEngine::SceneView<COMPONENTS>& scene) {
     ECSEngine::SpriteComponent frameSprComp;
     frameSprComp.textureID = frameSprite;
     frameSprComp.bounds = {{0, 0}, 0, 0};
-    frameSprComp.layer = 6;
+    frameSprComp.layer = 1;
     frameSprComp.worldSpace = false;
     ECSEngine::LocationComponent frameLocComp;
     frameLocComp.loc = {998 * factor, 126 * factor};
@@ -58,13 +58,13 @@ void resultScreen(ECSEngine::SceneView<COMPONENTS>& scene) {
     //Clear grade
     ECSEngine::EntityID clearGrade = scene.GetEntityManager().CreateEntity("ClearGradeText");
     ECSEngine::LocationComponent clearGradeLoc;
-    if (playerResult.score == 101) {
+    if (playerResult.score == 100) {
         //paafekuto
         ECSEngine::SpriteID perfectSprite = scene.GetSpriteManager().RegisterTexture(
             gResourcePath + "result.png", {{0, 269}, 521, 95});
         ECSEngine::SpriteComponent gradeSprComp;
         gradeSprComp.bounds = {{0, 0}, 0, 0};
-        gradeSprComp.layer = 7;
+        gradeSprComp.layer = 2;
         gradeSprComp.textureID = perfectSprite;
         gradeSprComp.worldSpace = false;
         clearGradeLoc.loc = {1093 * factor, 161 * factor};
@@ -248,9 +248,13 @@ void resultScreen(ECSEngine::SceneView<COMPONENTS>& scene) {
     continueLocComp.loc = {windowSize.x / 2, 1018 * factor};
     scene.GetEntityManager().AddComponent(continuePrompt, continueText);
     scene.GetEntityManager().AddComponent(continuePrompt, continueLocComp);
+    ECSEngine::InputComponent inputComp(continuePrompt);
+    inputComp.sleepFrame = 15;
+    inputComp.delay = 15;
+    scene.GetEntityManager().AddComponent(continuePrompt, inputComp);
 
 
-
+    scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::InputSystem<COMPONENTS>>());
     scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
     scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::MovementSystem<COMPONENTS>>());
     scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::BackgroundMovementSystem<COMPONENTS>>());

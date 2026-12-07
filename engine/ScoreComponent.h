@@ -12,8 +12,8 @@ namespace ECSEngine {
 // This is only defined if an entity also has a LocationComponent.
 class ScoreComponent {
 public:
-    float score;
-    int combo;
+    float score = 0;
+    int combo = 0;
     SpriteID digitTextureID[10];
     EntityID digitID[7];
     EntityID dotEntity;
@@ -23,6 +23,7 @@ public:
     SpriteID percentTexture;
     EntityID comboEntity;
     SpriteID comboSprite;
+    EntityID comboDisplayEntity;
     int cools = 0;
     int goods = 0;
     int misses = 0;

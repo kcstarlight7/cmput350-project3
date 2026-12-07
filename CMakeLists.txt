@@ -17,6 +17,8 @@ function(enable_warnings target)
 endfunction()
 
 configure_file(${CMAKE_SOURCE_DIR}/platformer/menu.frag ${CMAKE_BINARY_DIR}/platformer/menu.frag COPYONLY)
+configure_file(${CMAKE_SOURCE_DIR}/platformer/song.frag ${CMAKE_BINARY_DIR}/platformer/song.frag COPYONLY)
+
 
 add_subdirectory(engine)
 add_subdirectory(platformer)
