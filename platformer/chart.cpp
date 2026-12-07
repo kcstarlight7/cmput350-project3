@@ -1,10 +1,26 @@
 #include <fstream>
 
 void chartScene(ECSEngine::SceneView<COMPONENTS>& scene) {
+    float factor = scene.GetWindowManager().GetWindowBounds().width / 1920;
     //std::shared_ptr<ECSEngine::SceneView<COMPONENTS>> scene = engine.MakeScene();
     AddGameplayBackground(scene);
     ECSEngine::EntityID scoreEntity = RenderGameUI(scene);
     ECSEngine::ChartComponent chartComp;
+
+    //registering notes
+    ECSEngine::SpriteID note1 = scene.GetSpriteManager().RegisterTexture(
+        gResourcePath + "gameplay-ui.png", ECSEngine::Rect({1, 186}, 153, 23));
+    chartComp.noteSprites.push_back(note1);
+    scene.GetSpriteManager().GetSprite(note1).setScale({factor, factor});
+    ECSEngine::SpriteID note2 = scene.GetSpriteManager().RegisterTexture(
+        gResourcePath + "gameplay-ui.png", ECSEngine::Rect({156, 186}, 153, 23));
+    chartComp.noteSprites.push_back(note2);
+    scene.GetSpriteManager().GetSprite(note2).setScale({factor, factor});
+    
+    chartComp.noteSprites.push_back(scene.GetSpriteManager().RegisterTexture(
+        gResourcePath + "gameplay-ui.png", ECSEngine::Rect({126, 210}, 123, 25)));
+    chartComp.noteSprites.push_back(scene.GetSpriteManager().RegisterTexture(
+        gResourcePath + "gameplay-ui.png", ECSEngine::Rect({1, 210}, 123, 25)));
     
     std::vector<std::filesystem::path> chartFolders;
     std::string token;

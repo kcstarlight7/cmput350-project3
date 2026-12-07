@@ -25,6 +25,7 @@ struct ChartNote {
 struct ChartComponent {
     std::vector<ChartNote> data;
     std::vector<EntityID> laneEntity;
+    std::vector<SpriteID> noteSprites; //normalblue-normalpink-holdblue-holdpink
     std::string songID;
     SpriteID noteTexID;
     int cur = 0;

@@ -141,17 +141,13 @@ public:
                             SpriteID dummyStartEndSprite;
 
                             if (i == 1 || i == 2) {
-                                noteSprite.textureID = spriteManager.RegisterTexture(
-                                    gResourcePath + "gameplay-ui.png", Rect({1, 210}, 123, 25));
+                                noteSprite.textureID = chartComp.noteSprites[3];
 
-                                dummyStartEndSprite = spriteManager.RegisterTexture(
-                                    gResourcePath + "gameplay-ui.png", Rect({156, 186}, 153, 23));
+                                dummyStartEndSprite = chartComp.noteSprites[1];
                             } else {
-                                noteSprite.textureID = spriteManager.RegisterTexture(
-                                    gResourcePath + "gameplay-ui.png", Rect({126, 210}, 123, 25));
+                                noteSprite.textureID = chartComp.noteSprites[2];
 
-                                dummyStartEndSprite = spriteManager.RegisterTexture(
-                                    gResourcePath + "gameplay-ui.png", Rect({1, 186}, 153, 23));
+                                dummyStartEndSprite = chartComp.noteSprites[0];
                             }
 
                             spriteManager.GetSprite(dummyStartEndSprite).setScale({factor, factor});
@@ -187,14 +183,10 @@ public:
                             //noteSprite.textureID =
                             //    spriteManager.RegisterSolidColorTexture(sf::Color::Cyan);
                             if (i == 1 || i == 2) {
-                                noteSprite.textureID = spriteManager.RegisterTexture(
-                                    gResourcePath + "gameplay-ui.png", Rect({156, 186}, 153, 23));
+                                noteSprite.textureID = chartComp.noteSprites[1];
                             } else {
-                                noteSprite.textureID = spriteManager.RegisterTexture(
-                                    gResourcePath + "gameplay-ui.png", Rect({1, 186}, 153, 23));
+                                noteSprite.textureID = chartComp.noteSprites[0];
                             }
-                            spriteManager.GetSprite(noteSprite.textureID)
-                                .setScale({factor, factor});
                             noteSprite.bounds =
                                 Rect(Point2D(0, 0), spriteComp.bounds.width / 4, 10.0f);
                             nextNote.holdDuration = 0;
