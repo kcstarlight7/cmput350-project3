@@ -88,6 +88,7 @@ void ECSEngine<Components...>::Run() {
             if (!ProcessEvents(*scene)) {
                 return;
             }
+            scene->mVarStorage = mVarStorage;  // sync var storage before running the scene
             tSceneReturn status = scene->DoOneFrame(this);
             SyncVarStorage(scene);
             if (status == kSceneContinue) {
@@ -106,8 +107,8 @@ void ECSEngine<Components...>::Run() {
                             return scene->GetName() == targetSceneName;
                         });
                     if (it != mSceneStorage.end()) {
+                        mScenes.clear();  // clear all scenes from mScenes
                         mScenes.push_back(*it);
-                        mScenes.erase(mScenes.begin() + i);
                     }
                 }
 
@@ -179,7 +180,7 @@ bool ECSEngine<Components...>::ProcessEvents(SceneView<Components...>& scene) {
                 entityManager.template GetComponent<InputComponent>(currentID);
 
             inpComp.lastKeydown = inpComp.keydown;
-            inpComp.keydown |= keydowns;
+            inpComp.keydown = keydowns;
             for (unsigned int i = 0; i < sf::Keyboard::ScancodeCount; i++) {
                 if (inpComp.keydown.test(i) == keyups.test(i)) {
                     inpComp.keydown.reset(i);
