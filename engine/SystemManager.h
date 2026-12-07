@@ -29,6 +29,9 @@ public:
             tSystemReturn ret = system->Run(scene);
             if (ret != kContinue)  // system wants to exit
             {
+                if (ret == kSysSceneSwitch && (scene->mVarStorage["kSwitchTarget"] == "Gameplay")) {
+                    engine->BuildGameplayScene();
+                }
                 //std::cout << system->GetName() << " requested exit from system manager\n";
                 return ret;
             }

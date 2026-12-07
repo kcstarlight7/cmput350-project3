@@ -108,17 +108,20 @@ public:
                     if (entityManager.template HasComponent<SongSelectComponent>(currentID)) {
                         SongSelectComponent& songSelect =
                             entityManager.template GetComponent<SongSelectComponent>(currentID);
-                        engine->GetSongManager().SelectSong(songSelect.selected);
+                        SongID songID = songSelect.selected;
+                        engine->GetSongManager().SelectSong(songID);
                         engine->mVarStorage["kAddTarget"] = "DifficultySelect";
                         return kSysSceneAdd;
                     }
                     if (entityManager.template HasComponent<DifficultyComponent>(currentID)) {
                         DifficultyComponent& diffSelect =
                             entityManager.template GetComponent<DifficultyComponent>(currentID);
-                        engine->GetSongManager().SelectSong(diffSelect.selected);
-                        engine->mVarStorage["kSwitchTarget"] = "Gameplay";
-                        engine->mVarStorage["diff"] = std::to_string(diffSelect.selected);
-                        return kSysSceneSwitch;
+                        if (diffSelect.selected != 0) {
+                            engine->GetSongManager().SelectSong(diffSelect.selected);
+                            engine->mVarStorage["kSwitchTarget"] = "Gameplay";
+                            engine->mVarStorage["diff"] = std::to_string(diffSelect.selected);
+                            return kSysSceneSwitch;
+                        }
                     }
                     if (entityManager.template HasComponent<MenuComponent>(currentID)) {
                         MenuComponent& menuComp =

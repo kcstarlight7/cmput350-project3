@@ -13,6 +13,8 @@ public:
     virtual void AddScene(std::shared_ptr<SceneView<Components...>> scene) = 0;
     virtual void PopScene() = 0;
     virtual void SyncVarStorage(std::shared_ptr<SceneView<Components...>> scene) = 0;
+    virtual void BuildGameplayScene() = 0;
+    virtual void BuildResultScene() = 0;
 };
 
 template <typename... Components>
@@ -52,6 +54,18 @@ public:
 
         // update the scene's varStorage with the updated mVarStorage
         scene->mVarStorage = mVarStorage;
+    }
+
+    void BuildGameplayScene() override { 
+        auto gameplayScene = MakeScene("Gameplay");
+        chartScene(*gameplayScene);
+        AddScene(gameplayScene);
+    }
+
+    void BuildResultScene() override { 
+        auto resultScene = MakeScene("ResultScreen");
+        resultScreen(*resultScene);
+        AddScene(resultScene);
     }
     
 

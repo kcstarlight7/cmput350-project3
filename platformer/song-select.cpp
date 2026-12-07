@@ -24,6 +24,7 @@ void songSelect(ECSEngine::SceneView<COMPONENTS>& scene) {
         newSong.previewStart = data["audio"]["preview-start"];
         newSong.length = data["audio"]["length"];
         newSong.hasCover = data["art"]["has-cover"];
+        newSong.songFile = folder / (data["audio"]["song-file"].get<std::string>());
         if (newSong.hasCover) {
             std::string coverString =
                 folder.string() + "/" + data["art"]["cover-file"].get<std::string>();

@@ -21,7 +21,7 @@ public:
     uint8_t hasCover = 0;
     SpriteID coverFile;
     std::filesystem::path songFile;
-    std::unordered_map<int, std::filesystem::path> chartFiles;
+    std::unordered_map<uint8_t, std::filesystem::path> chartFiles;
 };
 
 class SongManager {
@@ -34,7 +34,8 @@ public:
     int GetListSize() { return mSongs.size(); };
     void SelectSong(SongID song) { selectedSong = song; }
     void SelectSong(uint8_t diff) { selectedDiff = diff; }
-    SongID& GetSelectedSong() { return selectedSong; }
+    Song& GetSelectedSong() { return GetSong(selectedSong); }
+    uint8_t GetSelectedDifficulty() { return selectedDiff; }
     void RegisterResult(ScoreComponent score) { playerResult = score; }
     ScoreComponent& GetResult() { return playerResult; }
 

@@ -1,6 +1,6 @@
 #include <fstream>
 
-void chartScene(ECSEngine::SceneView<COMPONENTS>& scene, std::string chartPath) {
+void chartScene(ECSEngine::SceneView<COMPONENTS>& scene) {
     //std::shared_ptr<ECSEngine::SceneView<COMPONENTS>> scene = engine.MakeScene();
     AddGameplayBackground(scene);
     ECSEngine::EntityID scoreEntity = RenderGameUI(scene);
@@ -16,11 +16,16 @@ void chartScene(ECSEngine::SceneView<COMPONENTS>& scene, std::string chartPath) 
 
     // load track
     
-    scene.GetSoundManager().RegisterSound(chartPath + "track.mp3", chartPath);
+    //scene.GetSoundManager().RegisterSound(chartPath + "track.mp3", chartPath);
+    ECSEngine::Song selected = scene.GetSongManager().GetSelectedSong();
+    scene.GetSoundManager().RegisterSound(selected.songFile.string(), selected.title);
 
-    chartComp.songID = chartPath;
+    chartComp.songID = selected.title;
 
-    std::ifstream chartFile(chartPath + "chart.txt");
+    uint8_t selectedDiff = scene.GetSongManager().GetSelectedDifficulty();
+
+    //std::ifstream chartFile(chartPath + "chart.txt");
+    std::ifstream chartFile(selected.chartFiles.find(selectedDiff)->second);
     float bpm = 0;
     float bpmDivision = 0;
     while (getline(chartFile, token, ',')) {
