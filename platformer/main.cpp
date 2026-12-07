@@ -238,9 +238,27 @@ int main(int argc, char* argv[]) {
     //startMenu(engine);
     //pauseScreen(engine);
     //chartScene(*engine, gResourcePath + "charts/test/chart.txt");
-    auto scene = engine->MakeScene();
-    songSelect(*scene);
-    engine->AddScene(scene);
+    
+    auto pauseScene = engine->MakeScene("Pause");
+    pauseScreen(*pauseScene);
+    engine->AddScene(pauseScene);
+    
+    auto gameplayScene = engine->MakeScene("Gameplay");
+    chartScene(*gameplayScene, gResourcePath + "charts/everything/");
+    engine->AddScene(gameplayScene);
+
+    auto diffSelectScene = engine->MakeScene("DifficultySelect");
+    difficultySelect(*diffSelectScene);
+    engine->AddScene(diffSelectScene);
+    
+    auto songSelectScene = engine->MakeScene("SongSelect");
+    songSelect(*songSelectScene);
+    engine->AddScene(songSelectScene);
+    
+    auto menuScene = engine->MakeScene("Menu");
+    startMenu(*menuScene);
+    engine->AddScene(menuScene);
+    
     //difficultySelect(*scene);
 
     engine->Run();

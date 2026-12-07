@@ -109,11 +109,26 @@ public:
                         SongSelectComponent& songSelect =
                             entityManager.template GetComponent<SongSelectComponent>(currentID);
                         engine->GetSongManager().SelectSong(songSelect.selected);
+                        engine->mVarStorage["kAddTarget"] = "DifficultySelect";
+                        return kSysSceneAdd;
                     }
                     if (entityManager.template HasComponent<DifficultyComponent>(currentID)) {
                         DifficultyComponent& diffSelect =
                             entityManager.template GetComponent<DifficultyComponent>(currentID);
                         engine->GetSongManager().SelectSong(diffSelect.selected);
+                        engine->mVarStorage["kSwitchTarget"] = "Gameplay";
+                        engine->mVarStorage["diff"] = std::to_string(diffSelect.selected);
+                        return kSysSceneSwitch;
+                    }
+                    if (entityManager.template HasComponent<MenuComponent>(currentID)) {
+                        MenuComponent& menuComp =
+                            entityManager.template GetComponent<MenuComponent>(currentID);
+                        if (engine->GetName() == "Menu") {
+                            if (menuComp.lastSelected == 1) {
+                                engine->mVarStorage["kSwitchTarget"] = "SongSelect";
+                                return kSysSceneSwitch;
+                            }
+                        }
                     }
                 }
 
@@ -125,6 +140,19 @@ public:
                         judgeComp.keydown = true;
                     } else {
                         judgeComp.keydown = false;
+                    }
+
+                    if (inputComp.keydown[Key::Escape]) {
+                        engine->mVarStorage["kAddTarget"] = "Pause";
+                        engine->mVarStorage["pause"] = "true";
+                        return kSysSceneAdd;
+                    }
+                }
+
+                if (engine->GetName() == "Pause") {
+                    if (inputComp.keydown[Key::Enter]) {
+                        engine->mVarStorage["pause"] = "false";
+                        return kExit;
                     }
                 }
 

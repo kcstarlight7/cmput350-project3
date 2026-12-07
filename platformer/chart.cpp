@@ -16,7 +16,9 @@ void chartScene(ECSEngine::SceneView<COMPONENTS>& scene, std::string chartPath) 
 
     // load track
     
-    scene.GetSoundManager().RegisterSound(chartPath + "track.mp3", "chartMusic");
+    scene.GetSoundManager().RegisterSound(chartPath + "track.mp3", chartPath);
+
+    chartComp.songID = chartPath;
 
     std::ifstream chartFile(chartPath + "chart.txt");
     float bpm = 0;
@@ -32,6 +34,20 @@ void chartScene(ECSEngine::SceneView<COMPONENTS>& scene, std::string chartPath) 
         std::vector<bool> hold(4, false);
         std::vector<float> holdDivision(4, 0);
         std::vector<float> holdLength(4, 0);
+
+        if (token[tokenPos] == 'd') {
+            tokenPos++;
+            tokenPos++;
+            std::string sNum = "";
+            for (int pos = tokenPos; token[pos] != '|'; pos++) {
+                sNum += token[pos];
+                tokenPos++;
+            }
+
+            chartComp.sleepFrame = std::stof(sNum) * 60.0f;
+
+            tokenPos++;
+        }
 
         if (token[tokenPos] == '(') {
             tokenPos++;
