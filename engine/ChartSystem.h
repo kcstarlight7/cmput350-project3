@@ -27,7 +27,8 @@ public:
         for (auto iterator = entityManager.cbegin(); iterator != entityManager.cend(); ++iterator) {
             // loops through all entities
             auto currentID = iterator->GetID();
-            if (entityManager.template HasComponent<ChartComponent>(currentID)) {
+
+            if (entityManager.GetEntityType(currentID) == "noteSpawner") {
                 std::vector<Point2D> tlNoteSpawnLoc;
                 // reading is done in chart.cpp
                 ChartComponent& chartComp =
@@ -87,7 +88,8 @@ public:
                 // set sleep frame
                 // 60 fps, bpm, division
                 float xComp = chartComp.curFrame - chartComp.sleepFrame;
-                chartComp.sleepFrame += (float) ((60.f * ((60.f / (nextNote.bpm * nextNote.subdivision)) * 4)));
+                chartComp.sleepFrame +=
+                    (float)((60.f * ((60.f / (nextNote.bpm * nextNote.subdivision) * 3.2f))));
                 //std::cout << chartComp.sleepFrame << std::endl;
 
                 // set note expiry timer
