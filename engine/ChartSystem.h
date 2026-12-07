@@ -150,7 +150,7 @@ public:
                                 dummyStartEndSprite = chartComp.noteSprites[0];
                             }
 
-                            spriteManager.GetSprite(dummyStartEndSprite).setScale({factor, factor});
+                            //spriteManager.GetSprite(dummyStartEndSprite).setScale({factor, factor});
                             dummySprComp1.textureID = dummyStartEndSprite;
                             dummySprComp2.textureID = dummyStartEndSprite;
 
