@@ -30,7 +30,9 @@ public:
                 if (entityManager.template HasComponent<CharacterComponent>(currentID)) {
                     CharacterComponent& charaComp =
                         entityManager.template GetComponent<CharacterComponent>(currentID);
-                    charaComp.curveProgress += 0.1;
+                    int bpm = engine->GetSongManager().GetSelectedSong().bpm;
+                    float speed = std::pow(2.f, (bpm - 320.f) / 60.f);
+                    charaComp.curveProgress += speed;
                     float scale = 2 / (3 - cos(2 * charaComp.curveProgress));
                     currentLoc.x = charaComp.initialLoc.x + 30 * (scale * cos(charaComp.curveProgress));
                     currentLoc.y = charaComp.initialLoc.y + 30 * (scale * sin(2*charaComp.curveProgress) / 2);
