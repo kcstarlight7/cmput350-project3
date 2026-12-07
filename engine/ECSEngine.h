@@ -71,6 +71,7 @@ public:
 
 private: 
     bool ProcessEvents(SceneView<Components...>& scene);
+    void ClearInputs(SceneView<Components...>& scene);
     std::vector<std::shared_ptr<SceneView<Components...>>> mScenes;
     std::vector<std::shared_ptr<SceneView<Components...>>> mSceneStorage;
     WindowManager mWindowManager;
@@ -97,9 +98,10 @@ void ECSEngine<Components...>::Run() {
         }
         mWindowManager.GetWindow()->clear();
 
-        for (int i = mScenes.size() - 1; i >= 0; i--) {
+        for (int i = 0; i < mScenes.size(); i++) {
             auto scene = mScenes[i];
-            if (!ProcessEvents(*scene)) {
+            ClearInputs(*scene);  // clear inputs before processing events
+            if (i == mScenes.size() - 1 && !ProcessEvents(*scene)) {
                 return;
             }
             scene->mVarStorage = mVarStorage;  // sync var storage before running the scene
@@ -160,6 +162,21 @@ void ECSEngine<Components...>::Run() {
         */
         //SyncVarStorage(&scene->mVarStorage);
         mWindowManager.GetWindow()->display();
+    }
+}
+
+template <typename... Components>
+void ECSEngine<Components...>::ClearInputs(SceneView<Components...>& scene) {
+    auto& entityManager = scene.GetEntityManager();
+    for (auto iterator = entityManager.cbegin(); iterator != entityManager.cend(); ++iterator) {
+        // loops through all entities
+        auto currentID = iterator->GetID();
+        if (entityManager.template HasComponent<InputComponent>(currentID)) {
+            InputComponent& inpComp =
+                entityManager.template GetComponent<InputComponent>(currentID);
+            inpComp.lastKeydown.reset();
+            inpComp.keydown.reset();
+        }
     }
 }
 

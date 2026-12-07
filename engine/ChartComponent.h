@@ -17,8 +17,8 @@ struct ChartNote {
     int key = 0;
 
     int holdDuration = 0;
-    int duration = 0;
-    int totalDuration = -1;
+    float duration = 0;
+    float totalDuration = -1;
     bool collide = false;
 };
 
@@ -31,7 +31,9 @@ struct ChartComponent {
     float noteDuration = 60;  // frames
     float judgeFrames = 16;
 
-    int sleepFrame = 0;
+    float sleepFrame = 0;
+    float curFrame = 0;
+
     int musicDelay = -1;
 };
 
