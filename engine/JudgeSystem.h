@@ -11,6 +11,13 @@ public:
     }
 
     tSystemReturn Run(SceneView<Components...>* engine) override {
+
+        if (engine->mVarStorage.contains("pause")) {
+            if (engine->mVarStorage["pause"] == "true") {
+                return kContinue;
+            }
+        }
+
         int judgeCool = 0;
         int judgeGood = 0;
         int judgeMiss = 0;
