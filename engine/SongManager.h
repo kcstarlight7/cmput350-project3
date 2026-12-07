@@ -16,10 +16,11 @@ struct Song {
 public:
     std::string title;
     std::string artist;
+    int bpm;
     int length;
     int previewStart = 0;
     uint8_t hasCover = 0;
-    SpriteID coverFile;
+    std::filesystem::path coverFile;
     std::filesystem::path songFile;
     std::unordered_map<uint8_t, std::filesystem::path> chartFiles;
 };

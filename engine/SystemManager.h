@@ -32,6 +32,10 @@ public:
                 if (ret == kSysSceneSwitch && (scene->mVarStorage["kSwitchTarget"] == "Gameplay")) {
                     engine->BuildGameplayScene();
                 }
+                if (ret == kSysSceneSwitch &&
+                    (scene->mVarStorage["kSwitchTarget"] == "ResultScene")) {
+                    engine->BuildResultScene();
+                }
                 //std::cout << system->GetName() << " requested exit from system manager\n";
                 return ret;
             }

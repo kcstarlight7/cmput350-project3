@@ -23,7 +23,8 @@ public:
                 return kContinue;
             }
             // render center
-            SpriteID centerSpriteID = songManager.GetSong(songSelectComp.selected).coverFile;
+            //SpriteID centerSpriteID = songManager.GetSong(songSelectComp.selected).coverFile;
+            SpriteID centerSpriteID = songSelectComp.coverSprites[songSelectComp.selected];
             entityManager.GetComponent<SpriteComponent>(songSelectComp.songSelectFrames[1])
                 .textureID = centerSpriteID;
             sf::IntRect currentRect = spriteManager.GetSpriteOriginalSize(centerSpriteID);
@@ -37,8 +38,10 @@ public:
 
             if (songSelectComp.previousSelected == (songSelectComp.selected - 1)) {
                 //previousSelected is to left of selected
+                //SpriteID prevSpriteID =
+                    //songManager.GetSong(songSelectComp.previousSelected).coverFile;
                 SpriteID prevSpriteID =
-                    songManager.GetSong(songSelectComp.previousSelected).coverFile;
+                    songSelectComp.coverSprites[songSelectComp.previousSelected];
                 sf::IntRect prevRect = spriteManager.GetSpriteOriginalSize(prevSpriteID);
                 int prevMargin = static_cast<int>(prevRect.size.x * 0.35f);
                 spriteManager.GetSprite(prevSpriteID)
@@ -49,7 +52,7 @@ public:
             if (songSelectComp.previousSelected == (songSelectComp.selected + 1)) {
                 // previousSelected is to right of selected
                 SpriteID prevSpriteID =
-                    songManager.GetSong(songSelectComp.previousSelected).coverFile;
+                    songSelectComp.coverSprites[songSelectComp.previousSelected];
                 sf::IntRect prevRect = spriteManager.GetSpriteOriginalSize(prevSpriteID);
                 int prevMargin = static_cast<int>(prevRect.size.x * 0.35f);
                 spriteManager.GetSprite(prevSpriteID)
@@ -60,7 +63,9 @@ public:
 
             // if left exists
             if (songSelectComp.selected > 0) {
-                SpriteID leftSpriteID = songManager.GetSong(songSelectComp.selected - 1).coverFile;
+                //SpriteID leftSpriteID = songManager.GetSong(songSelectComp.selected - 1).coverFile;
+                SpriteID leftSpriteID =
+                    songSelectComp.coverSprites[songSelectComp.selected - 1];
                 entityManager.GetComponent<SpriteComponent>(songSelectComp.songSelectFrames[0])
                     .textureID = leftSpriteID;
 
@@ -77,7 +82,8 @@ public:
             }
             //if right exists
             if (!((songSelectComp.selected + 1) > (songManager.GetListSize() - 1))) {
-                SpriteID rightSpriteID = songManager.GetSong(songSelectComp.selected + 1).coverFile;
+                //SpriteID rightSpriteID = songManager.GetSong(songSelectComp.selected + 1).coverFile;
+                SpriteID rightSpriteID = songSelectComp.coverSprites[songSelectComp.selected + 1];
                 entityManager.GetComponent<SpriteComponent>(songSelectComp.songSelectFrames[2])
                     .textureID = rightSpriteID;
                 sf::IntRect rightRect = spriteManager.GetSpriteOriginalSize(rightSpriteID);

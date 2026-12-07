@@ -14,6 +14,8 @@ void songSelect(ECSEngine::SceneView<COMPONENTS>& scene) {
 		}
 	}
 
+    ECSEngine::SongSelectComponent songSelectComp;
+
 	for (const auto& folder : allCharts) {
         std::ifstream dataFile(folder / "data.json");
         nlohmann::json data = nlohmann::json::parse(dataFile);
@@ -21,6 +23,7 @@ void songSelect(ECSEngine::SceneView<COMPONENTS>& scene) {
 		ECSEngine::Song newSong;
         newSong.title = data["song"]["title"];
         newSong.artist = data["song"]["artist"];
+        newSong.bpm = data["song"]["bpm"];
         newSong.previewStart = data["audio"]["preview-start"];
         newSong.length = data["audio"]["length"];
         newSong.hasCover = data["art"]["has-cover"];
@@ -28,15 +31,18 @@ void songSelect(ECSEngine::SceneView<COMPONENTS>& scene) {
         if (newSong.hasCover) {
             std::string coverString =
                 folder.string() + "/" + data["art"]["cover-file"].get<std::string>();
-            newSong.coverFile = scene.GetSpriteManager().RegisterTexture(coverString);
+            newSong.coverFile = coverString;
         } else {
-            newSong.coverFile = scene.GetSpriteManager().RegisterTexture(gResourcePath + "default-cover.png");
+            newSong.coverFile = gResourcePath + "default-cover.png";
         }
+        ECSEngine::SpriteID currentSprite =
+            scene.GetSpriteManager().RegisterTexture(newSong.coverFile.string());
         sf::Vector2f size =
-            scene.GetSpriteManager().GetSprite(newSong.coverFile).getGlobalBounds().size;
+            scene.GetSpriteManager().GetSprite(currentSprite).getGlobalBounds().size;
+        float scale = 923.f / size.y * factor;
         scene.GetSpriteManager()
-            .GetSprite(newSong.coverFile)
-            .setScale({923.f / size.y * factor, 923.f / size.y * factor});
+            .GetSprite(currentSprite).setScale({scale, scale});
+        songSelectComp.coverSprites.push_back(currentSprite);
         
         
         for (const auto& file : std::filesystem::directory_iterator(folder)) {
@@ -69,7 +75,8 @@ void songSelect(ECSEngine::SceneView<COMPONENTS>& scene) {
     ECSEngine::LocationComponent centerLocComp;
     centerLocComp.loc = {588 * factor, 75 * factor};
     ECSEngine::SpriteComponent centerSpriteComp;
-    centerSpriteComp.textureID = displaying.coverFile;
+    //centerSpriteComp.textureID = displaying.coverFile;
+    centerSpriteComp.textureID = scene.GetSpriteManager().RegisterTexture(displaying.coverFile.string());
     centerSpriteComp.bounds = {{0, 0}, 0, 0};
     centerSpriteComp.layer = 1;
     centerSpriteComp.worldSpace = 0;
@@ -79,12 +86,12 @@ void songSelect(ECSEngine::SceneView<COMPONENTS>& scene) {
                                                                        centerSpriteComp);
     
     sf::IntRect currentRect =
-        scene.GetSpriteManager().GetSprite(displaying.coverFile).getTextureRect();
+        scene.GetSpriteManager().GetSprite(centerSpriteComp.textureID).getTextureRect();
 
     int centerMargin = static_cast<int>(currentRect.size.x * 0.10f);
 
     scene.GetSpriteManager()
-        .GetSprite(displaying.coverFile)
+        .GetSprite(centerSpriteComp.textureID)
         .setTextureRect(sf::IntRect({currentRect.position.x + centerMargin, currentRect.position.y},
                                     {currentRect.size.x - (centerMargin * 2), currentRect.size.y}));
 
@@ -146,7 +153,7 @@ void songSelect(ECSEngine::SceneView<COMPONENTS>& scene) {
     scene.GetEntityManager().AddComponent<ECSEngine::LocationComponent>(leftArrowEntity,
                                                                          leftArrowLocComp);
 
-    ECSEngine::SongSelectComponent songSelectComp;
+    
     songSelectComp.selected = 0;
     songSelectComp.songSelectFrames[0] = leftSongID;
     songSelectComp.songSelectFrames[1] = centersongID;

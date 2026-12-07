@@ -53,6 +53,7 @@ public:
                     entityManager.RemoveEntity(judgeComp.notes.at(i));
                     judgeComp.notes.erase(judgeComp.notes.begin() + i);
                     judgeComp.judgeMiss++;
+                    scoreComp.maxCombo = std::max(scoreComp.maxCombo, scoreComp.combo);
                     scoreComp.combo = 0;
                 }
 
@@ -92,6 +93,7 @@ public:
                     judgeComp.holdTarget = -1;
 
                     judgeComp.judgeMiss++;
+                    scoreComp.maxCombo = std::max(scoreComp.maxCombo, scoreComp.combo);
                     scoreComp.combo = 0;
                 }
                 // do judge keydown
@@ -139,6 +141,13 @@ public:
 
         scoreComp.score = (float)(judgeCool * 100 + judgeGood * 50 + judgeMiss * 0) /
                           (float)(judgeCool + judgeGood + judgeMiss);
+
+        scoreComp.cools = judgeCool;
+        scoreComp.goods = judgeGood;
+        scoreComp.misses = judgeMiss;
+        scoreComp.maxCombo = std::max(scoreComp.maxCombo, scoreComp.combo);
+
+        engine->GetSongManager().RegisterResult(scoreComp);
 
         
         return kContinue;

@@ -21,9 +21,10 @@ void resultScreen(ECSEngine::SceneView<COMPONENTS>& scene) {
     scene.GetEntityManager().AddComponent(resultText, resultTextSpriteComp);
     scene.GetEntityManager().AddComponent(resultText, resTextLocComp);
 
+    ECSEngine::Song selectedSong = scene.GetSongManager().GetSelectedSong();
     //Song jacket
     ECSEngine::EntityID songJacket = scene.GetEntityManager().CreateEntity("SongJacket");
-    ECSEngine::SpriteID songJkSprite = scene.GetSongManager().GetSelectedSong().coverFile;
+    ECSEngine::SpriteID songJkSprite = scene.GetSpriteManager().RegisterTexture(scene.GetSongManager().GetSelectedSong().coverFile.string());
     //ECSEngine::SpriteID songJkSprite = scene.GetSpriteManager().RegisterTexture(
         //gResourcePath + "/charts/worlds-eclipse/cover.png");
     sf::Vector2f size = scene.GetSpriteManager().GetSprite(songJkSprite).getGlobalBounds().size;
@@ -217,7 +218,7 @@ void resultScreen(ECSEngine::SceneView<COMPONENTS>& scene) {
     scene.GetEntityManager().AddComponent(comboEntity, comboLocComp);
     ECSEngine::EntityID comboCount = scene.GetEntityManager().CreateEntity("ComboCount");
     ECSEngine::TextComponent comboCountsText;
-    comboCountsText.content = std::to_string(playerResult.combo);
+    comboCountsText.content = std::to_string(playerResult.maxCombo);
     comboCountsText.align[2] = 1;
     comboCountsText.fontSize = 65 * factor;
     comboCountsText.textColor = sf::Color::White;

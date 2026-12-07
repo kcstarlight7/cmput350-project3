@@ -8,6 +8,7 @@ namespace ECSEngine {
         EntityID songSelectFrames[3];
         uint8_t previousSelected;
         EntityID songInfos[2]; // entity ids of title and artist display entities
+        std::vector<SpriteID> coverSprites;
 	};
 
 }

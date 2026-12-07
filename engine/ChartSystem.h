@@ -64,7 +64,10 @@ public:
                 }
 
                 if (chartComp.cur == chartComp.data.size()) {
-                    return kExit;
+                    engine->mVarStorage["kSwitchTarget"] = "ResultScene";
+                    soundManager.GetSound(chartComp.songID).stop();
+                    return kSysSceneSwitch;
+                    //return kExit;
                 }
                 
                 LocationComponent& locComp =
@@ -85,7 +88,7 @@ public:
                 // 60 fps, bpm, division
                 float xComp = chartComp.curFrame - chartComp.sleepFrame;
                 chartComp.sleepFrame += (float) ((60.f * ((60.f / (nextNote.bpm * nextNote.subdivision)) * 4)));
-                std::cout << chartComp.sleepFrame << std::endl;
+                //std::cout << chartComp.sleepFrame << std::endl;
 
                 // set note expiry timer
                 float windowHeight = windowManager.GetWindow()->getSize().y;

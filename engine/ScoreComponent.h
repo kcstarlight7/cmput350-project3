@@ -27,6 +27,7 @@ public:
     int cools = 0;
     int goods = 0;
     int misses = 0;
+    int maxCombo = 0;
 
 private:
 };
