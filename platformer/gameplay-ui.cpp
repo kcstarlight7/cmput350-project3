@@ -18,7 +18,7 @@ ECSEngine::EntityID RenderGameUI(ECSEngine::SceneView<COMPONENTS>& scene) {
     frameSpriteComp.textureID = accuracyFrameSprite;
     frameSpriteComp.bounds = ECSEngine::Rect(ECSEngine::Point2D(0, 0), 530, 142);
     frameSpriteComp.worldSpace = false;
-    frameSpriteComp.layer = 14;
+    frameSpriteComp.layer = 11;
     ECSEngine::LocationComponent frameLocComp;
     frameLocComp.loc = {25 * factor, 30 * factor};
 
@@ -121,42 +121,42 @@ ECSEngine::EntityID RenderGameUI(ECSEngine::SceneView<COMPONENTS>& scene) {
     score1SpriteComp.textureID = transparentID;
     score1SpriteComp.bounds = {{0, 0}, 32, 40};
     score1SpriteComp.worldSpace = 0;
-    score1SpriteComp.layer = 15;
+    score1SpriteComp.layer = 12;
     ECSEngine::SpriteComponent score2SpriteComp;
     score2SpriteComp.textureID = transparentID;
     score2SpriteComp.bounds = {{0, 0}, 32, 40};
     score2SpriteComp.worldSpace = 0;
-    score2SpriteComp.layer = 15;
+    score2SpriteComp.layer = 12;
     ECSEngine::SpriteComponent score3SpriteComp;
     score3SpriteComp.textureID = accuracyComp.digitTextureID[0];
     score3SpriteComp.bounds = {{0, 0}, 32, 40};
     score3SpriteComp.worldSpace = 0;
-    score3SpriteComp.layer = 15;
+    score3SpriteComp.layer = 12;
     ECSEngine::SpriteComponent score4SpriteComp;
     score4SpriteComp.textureID = accuracyComp.digitTextureID[0];
     score4SpriteComp.bounds = {{0, 0}, 32, 40};
     score4SpriteComp.worldSpace = 0;
-    score4SpriteComp.layer = 15;
+    score4SpriteComp.layer = 12;
     ECSEngine::SpriteComponent score5SpriteComp;
     score5SpriteComp.textureID = accuracyComp.digitTextureID[0];
     score5SpriteComp.bounds = {{0, 0}, 32, 40};
     score5SpriteComp.worldSpace = 0;
-    score5SpriteComp.layer = 15;
+    score5SpriteComp.layer = 12;
     ECSEngine::SpriteComponent score6SpriteComp;
     score6SpriteComp.textureID = accuracyComp.digitTextureID[0];
     score6SpriteComp.bounds = {{0, 0}, 32, 40};
     score6SpriteComp.worldSpace = 0;
-    score6SpriteComp.layer = 15;
+    score6SpriteComp.layer = 12;
     ECSEngine::SpriteComponent score7SpriteComp;
     score7SpriteComp.textureID = accuracyComp.digitTextureID[0];
     score7SpriteComp.bounds = {{0, 0}, 32, 40};
     score7SpriteComp.worldSpace = 0;
-    score7SpriteComp.layer = 15;
+    score7SpriteComp.layer = 12;
     ECSEngine::SpriteComponent decimalSpriteComp;
     decimalSpriteComp.textureID = accuracyComp.dotTexture;
     decimalSpriteComp.bounds = {{0, 0}, 12, 40};
     decimalSpriteComp.worldSpace = 0;
-    decimalSpriteComp.layer = 15;
+    decimalSpriteComp.layer = 12;
     scene.GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(score1, score1SpriteComp);
     scene.GetEntityManager().AddComponent<ECSEngine::LocationComponent>(score1, score1LocComp);
     scene.GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(score2, score2SpriteComp);
@@ -183,7 +183,7 @@ ECSEngine::EntityID RenderGameUI(ECSEngine::SceneView<COMPONENTS>& scene) {
     percentSpriteComp.bounds = {{0, 0}, 41, 42};
     percentSpriteComp.textureID = percentSprite;
     percentSpriteComp.worldSpace = false;
-    percentSpriteComp.layer = 15;
+    percentSpriteComp.layer = 12;
     scene.GetSpriteManager()
         .GetSprite(percentSprite)
         .setScale({accuracyScale, accuracyScale});
@@ -207,7 +207,7 @@ ECSEngine::EntityID RenderGameUI(ECSEngine::SceneView<COMPONENTS>& scene) {
     accTextSpriComp.bounds = {{0, 0}, 253, 47};
     accTextSpriComp.textureID = accTextSprite;
     accTextSpriComp.worldSpace = false;
-    accTextSpriComp.layer = 15;
+    accTextSpriComp.layer = 12;
     ECSEngine::LocationComponent accTextLocComp;
     accTextLocComp.loc = {44 * factor, 43 * factor};
 
@@ -226,7 +226,7 @@ ECSEngine::EntityID RenderGameUI(ECSEngine::SceneView<COMPONENTS>& scene) {
     comboSprComp.textureID = comboSprite;
     comboSprComp.bounds = {{0, 0}, 183, 34};
     comboSprComp.worldSpace = false;
-    comboSprComp.layer = 15;
+    comboSprComp.layer = 12;
     ECSEngine::LocationComponent comboLoc;
     comboLoc.loc = {864 * factor, 564 * factor};
     scene.GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(comboEntity, comboSprComp);

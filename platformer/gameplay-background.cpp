@@ -16,7 +16,7 @@ void AddGameplayBackground(ECSEngine::SceneView<COMPONENTS>& scene) {
     leftSpriteComp.textureID = charaLeftSprite;
     leftSpriteComp.bounds = ECSEngine::Rect(ECSEngine::Point2D(0, 0), 142, 329);
     leftSpriteComp.worldSpace = false;
-    leftSpriteComp.layer = 7;
+    leftSpriteComp.layer = 2;
     ECSEngine::LocationComponent leftLocComp;
     leftLocComp.loc =
         ECSEngine::Point2D(0.325 * windowSize.x / 2, (windowSize.y / 2) + (72 * factor));
@@ -46,7 +46,7 @@ void AddGameplayBackground(ECSEngine::SceneView<COMPONENTS>& scene) {
     rightSpriteComp.textureID = charaRightSprite;
     rightSpriteComp.bounds = ECSEngine::Rect(ECSEngine::Point2D(0, 0), 142, 337);
     rightSpriteComp.worldSpace = false;
-    rightSpriteComp.layer = 7;
+    rightSpriteComp.layer = 2;
     ECSEngine::LocationComponent rightLocComp;
     rightLocComp.loc = ECSEngine::Point2D(windowSize.x - (0.325 * windowSize.x / 2) - (142*factor),
                                           (windowSize.y / 2) + (72 * factor) - 8);
@@ -78,7 +78,7 @@ void AddGameplayBackground(ECSEngine::SceneView<COMPONENTS>& scene) {
     overlaySpriteComp.textureID = overlaySprite;
     overlaySpriteComp.bounds = ECSEngine::Rect(ECSEngine::Point2D(0, 0), 1, 1);
     overlaySpriteComp.worldSpace = false;
-    overlaySpriteComp.layer = 8;
+    overlaySpriteComp.layer = 3;
     ECSEngine::LocationComponent overlayLocComp;
     overlayLocComp.loc = {0, 0};
     scene.GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(overlayEntity,

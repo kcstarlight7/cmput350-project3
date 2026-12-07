@@ -111,11 +111,11 @@ public:
 
                             SpriteComponent dummySprComp1;
                             dummySprComp1.bounds = {{0, 0}, 0, 0};
-                            dummySprComp1.layer = 15;
+                            dummySprComp1.layer = 6;
                             dummySprComp1.worldSpace = false;
                             SpriteComponent dummySprComp2;
                             dummySprComp2.bounds = {{0, 0}, 0, 0};
-                            dummySprComp2.layer = 15;
+                            dummySprComp2.layer = 6;
                             dummySprComp2.worldSpace = false;
 
                             SpriteID dummyStartEndSprite;
@@ -184,7 +184,7 @@ public:
 
                         noteLoc.loc.y = -noteSprite.bounds.height;
                         
-                        noteSprite.layer = 14;
+                        noteSprite.layer = 5;
                         noteSprite.worldSpace = false;
 
                         EntityID note = entityManager.CreateEntity("note" + i + '_' + chartComp.cur);

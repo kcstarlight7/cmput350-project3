@@ -13,7 +13,7 @@ void resultScreen(ECSEngine::SceneView<COMPONENTS>& scene) {
     ECSEngine::SpriteComponent resultTextSpriteComp;
     resultTextSpriteComp.textureID = resultSprite;
     resultTextSpriteComp.bounds = {{0, 0}, 0, 0};
-    resultTextSpriteComp.layer = 5;
+    resultTextSpriteComp.layer = 1;
     resultTextSpriteComp.worldSpace = false;
     ECSEngine::LocationComponent resTextLocComp;
     resTextLocComp.loc = {103 * factor, 81 * factor};
@@ -32,7 +32,7 @@ void resultScreen(ECSEngine::SceneView<COMPONENTS>& scene) {
     ECSEngine::SpriteComponent songJkSprComp;
     songJkSprComp.textureID = songJkSprite;
     songJkSprComp.bounds = {{0, 0}, 0, 0};
-    songJkSprComp.layer = 6;
+    songJkSprComp.layer = 1;
     songJkSprComp.worldSpace = false;
     ECSEngine::LocationComponent songJkLocComp;
     songJkLocComp.loc = {206 * factor, 258 * factor};
@@ -48,7 +48,7 @@ void resultScreen(ECSEngine::SceneView<COMPONENTS>& scene) {
     ECSEngine::SpriteComponent frameSprComp;
     frameSprComp.textureID = frameSprite;
     frameSprComp.bounds = {{0, 0}, 0, 0};
-    frameSprComp.layer = 6;
+    frameSprComp.layer = 1;
     frameSprComp.worldSpace = false;
     ECSEngine::LocationComponent frameLocComp;
     frameLocComp.loc = {998 * factor, 126 * factor};
@@ -64,7 +64,7 @@ void resultScreen(ECSEngine::SceneView<COMPONENTS>& scene) {
             gResourcePath + "result.png", {{0, 269}, 521, 95});
         ECSEngine::SpriteComponent gradeSprComp;
         gradeSprComp.bounds = {{0, 0}, 0, 0};
-        gradeSprComp.layer = 7;
+        gradeSprComp.layer = 2;
         gradeSprComp.textureID = perfectSprite;
         gradeSprComp.worldSpace = false;
         clearGradeLoc.loc = {1093 * factor, 161 * factor};

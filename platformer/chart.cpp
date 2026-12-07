@@ -118,7 +118,7 @@ void chartScene(ECSEngine::SceneView<COMPONENTS>& scene, std::string chartPath) 
         .setScale({windowSize.x / 1920, windowSize.x / 1920});
     ECSEngine::SpriteComponent playfieldSprComp;
     playfieldSprComp.bounds = {{0, 0}, 0, 0};
-    playfieldSprComp.layer = 9;
+    playfieldSprComp.layer = 4;
     playfieldSprComp.textureID = playfieldSprite;
     playfieldSprComp.worldSpace = false;
     ECSEngine::LocationComponent fieldLocComp;
@@ -140,7 +140,7 @@ void chartScene(ECSEngine::SceneView<COMPONENTS>& scene, std::string chartPath) 
     noteSpawnerSprite.worldSpace = true;
     noteSpawnerSprite.bounds = ECSEngine::Rect(ECSEngine::Point2D(0, 0), judgeLineWidth, 20.f);
     noteSpawnerSprite.textureID =
-        scene.GetSpriteManager().RegisterSolidColorTexture(sf::Color::Blue);
+        scene.GetSpriteManager().RegisterSolidColorTexture(sf::Color::Transparent);
     scene.GetSpriteManager().ResizeAndGetColorSprite(noteSpawnerSprite.textureID,
                                                       ECSEngine::Point2D(judgeLineWidth, 20.f));
 
