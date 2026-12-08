@@ -2,6 +2,12 @@
 
 namespace ECSEngine {
 
+/*
+    SongSelectSystem:
+    @brief A system that handles the song selection process in a rhythm game. It makes a menu of
+   songs available for the player to choose from, and updates the display based on the selected
+   song. It also manages the cover art and song information display.
+*/
 template <typename... Components>
 class SongSelectSystem : public System<Components...> {
 public:

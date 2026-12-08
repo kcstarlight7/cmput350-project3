@@ -1,7 +1,11 @@
 #pragma once
 
 namespace ECSEngine {
-
+/*
+    PlanetSystem: 
+    @brief Handles the spawning of planets in the background. It randomly generates planets at
+   intervals and adds them to the scene.
+*/
 template <typename... Components>
 class PlanetSystem : public System<Components...> {
 public:

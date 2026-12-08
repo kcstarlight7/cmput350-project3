@@ -4,6 +4,11 @@
 
 namespace ECSEngine {
 
+/*
+    JudgeComponent:
+    @brief A component that handles the judgment of notes in a rhythm game. It keeps track of the
+   notes, key presses, scoring information, and particle emitter for visual effects.
+*/
 struct JudgeComponent {
     std::deque<EntityID> notes;
     bool keydown = false;

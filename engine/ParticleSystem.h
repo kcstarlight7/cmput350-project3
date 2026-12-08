@@ -3,7 +3,12 @@
 #include <numbers>
 
 namespace ECSEngine {
-
+/*
+    ParticleSystem:
+    @brief A system that manages particle emitters and their spawned particles. It handles the
+   spawning and lifetime of particles based on the properties defined in the ParticleComponent. It
+   also manages the deletion of expired particles and updates the state of emitters.
+*/
 template <typename... Components>
 class ParticleSystem : public System<Components...> {
 public:

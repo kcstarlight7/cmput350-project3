@@ -1,3 +1,6 @@
+/*
+    Add background for gameplay scene, including stars, planets, and characters.
+*/
 void AddGameplayBackground(ECSEngine::SceneView<COMPONENTS>& scene) { 
 	generateStars(scene, ECSEngine::Rect(ECSEngine::Point2D(-1, -1), 0, 0));
 

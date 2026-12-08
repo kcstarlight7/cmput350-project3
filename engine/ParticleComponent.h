@@ -4,11 +4,18 @@
 
 namespace ECSEngine {
 
+// given to every spawned particle to keep track of lifetime and owner
 struct ParticleData {
     int lifetime; // frames
     EntityID owner;  // the entity that spawned this particle
 };
 
+/*
+    ParticleComponent:
+    @brief A component that defines the properties of a particle emitter. It specifies the behavior
+   of the particles, such as their lifetime, velocity, color, and emission angle. It also keeps
+   track of the number of particles spawned by the emitter.
+*/
 struct ParticleComponent {
     ParticleComponent(float radius, int lifetime, int limit, float angle, float variation, float vMin, float vMax, float interval, sf::Color color)
         : radius(radius),

@@ -1,6 +1,11 @@
 #pragma once
 namespace ECSEngine {
 
+/*
+    DifficultySystem:
+    @brief A system that handles the difficulty selection logic and updates the appearance of the
+   difficulty buttons based on the selected difficulty.
+*/
 template <typename... Components>
 class DifficultySystem : public System<Components...> {
 public:

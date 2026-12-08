@@ -1,5 +1,9 @@
 #include <fstream>
 
+/*
+    Reads chart from file and generate chart data in the scene. Also registers note textures and
+   song.
+*/
 void chartScene(ECSEngine::SceneView<COMPONENTS>& scene) {
     float factor = scene.GetWindowManager().GetWindowBounds().width / 1920;
     //std::shared_ptr<ECSEngine::SceneView<COMPONENTS>> scene = engine.MakeScene();

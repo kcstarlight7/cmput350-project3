@@ -1,3 +1,7 @@
+/*
+    Creates the difficulty selection screen with three buttons for Easy, Normal, and Hard
+   difficulties.
+*/
 void difficultySelect(ECSEngine::SceneView<COMPONENTS>& scene) {
     //std::shared_ptr<ECSEngine::SceneView<COMPONENTS>> scene = engine.MakeScene();
     float factor = scene.GetWindowManager().GetWindowBounds().width / 1920;

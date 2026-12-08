@@ -1,7 +1,10 @@
 #pragma once
 
 namespace ECSEngine {
-
+/*
+    Represents the song select screen, which keeps track of the selected song and its associated
+   entities.
+*/
 	struct SongSelectComponent {
 	public: 
 		uint8_t selected = 0;

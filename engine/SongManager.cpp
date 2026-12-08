@@ -1,6 +1,6 @@
 #include "SongManager.h"
 #include <fstream>
-
+// Holds shared song metadata across scenes.
 namespace ECSEngine {
 
 	void SongManager::RegisterSong(const Song song) { 

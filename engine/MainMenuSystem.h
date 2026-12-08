@@ -1,6 +1,10 @@
 #pragma once
 
 namespace ECSEngine {
+/*
+    MainMenuSystem:
+    @brief A system that handles the menus of the game. It manages the display and interaction of the menu items.
+*/
 
 	template <typename... Components>
 	class MainMenuSystem : public System<Components...> {

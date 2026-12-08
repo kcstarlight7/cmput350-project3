@@ -2,6 +2,10 @@
 
 namespace ECSEngine {
 
+/*
+    JudgeSystem:
+    @brief A system that handles the judgment of notes in a rhythm game. It processes the input from the player and updates the game state accordingly.
+*/
 template <typename... Components>
 class JudgeSystem : public System<Components...> {
 public:

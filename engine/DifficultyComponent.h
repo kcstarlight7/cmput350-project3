@@ -1,5 +1,10 @@
 #pragma once
 
+/*
+    DifficultyComponent:
+    @brief Represents the difficulty settings for the chart.
+*/
+
 namespace ECSEngine {
 
 	struct DifficultyComponent {
