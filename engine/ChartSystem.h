@@ -88,8 +88,10 @@ public:
                 // set sleep frame
                 // 60 fps, bpm, division
                 float xComp = chartComp.curFrame - chartComp.sleepFrame;
+                chartComp.curFrame += xComp * 2;
+
                 chartComp.sleepFrame +=
-                    (float)((60.f * ((60.f / (nextNote.bpm * nextNote.subdivision) * 3.2f))));
+                    (float)((60.f * ((60.f / (nextNote.bpm * nextNote.subdivision) * 4.f))));
                 //std::cout << chartComp.sleepFrame << std::endl;
 
                 // set note expiry timer
@@ -117,7 +119,7 @@ public:
                         noteMovement.velocity =
                             Point2D(0.f, (judgeYCoord - noteLoc.loc.y) / chartComp.noteDuration);
 
-                        nextNote.duration = chartComp.noteDuration + chartComp.judgeFrames / 2 - xComp;
+                        nextNote.duration = chartComp.noteDuration + chartComp.judgeFrames / 2;
                         nextNote.key = i;
 
                         if (nextNote.hold[i]) {
@@ -197,7 +199,7 @@ public:
                         nextNote.totalDuration = nextNote.duration + nextNote.holdDuration;
 
                         noteLoc.loc.y = -noteSprite.bounds.height;
-                        noteLoc.loc.y += xComp * noteMovement.velocity.y;
+                        //noteLoc.loc.y += xComp * noteMovement.velocity.y;
                         
                         noteSprite.layer = 5;
                         noteSprite.worldSpace = false;
