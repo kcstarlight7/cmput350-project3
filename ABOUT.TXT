@@ -1,0 +1,55 @@
+Resource managers usage:
+SongManager, WindowManager are shared across scenes and will be guaranteed to stay valid until the engine returns.
+All other managers are scoped within a Scene context, and will be discarded on scene destruction.
+
+Implementation notes:
+Rhythm games are framerate sensitive, if experiencing weird alignment behaviors, the ECSEngine can't really handles half-frames (best thing that can be done is frame compensation)
+The scene system utilizes a global scene variable system, where the ECSEngine will keep track of an unordered_map and syncs them with scenes before they start.  
+
+Other resources:
+cppreference.com
+SFML Documentations
+
+== Credits for assets that will be sent via email ==
+Song 1: Everything - Avans
+From another rhythm game: In Falsus
+
+Song 2: World's Eclipse - D-D-Dice
+Original album
+
+Team contributions:
+Restia Tran
+ - Gameplay system designer: Handles most of the gameplay systems (minus visual assets, that's my teammates' passion)
+ - Implementations of:
+	+ Gameplay system
+		+ Reading and loading charts
+		+ Note rendering
+		+ Note timings
+		+ Time-sensitive inputs
+		+ Judgements and scoring
+	+ Scene global variable storage
+	+ Scene switching, adding, and removing (handles concurrent scenes)
+	+ Particle system
+	+ Pause menu
+	+ Scene naming
+	+ Input handling
+
+
+Kasey Chuang
+ - Lead Graphics Designer: Creates all assets (minus for external assets such as song jackets and the music itself)
+ - Implementations of:
+	+ Menu system
+	+ Background system
+	+ Sprite layering and animation
+	+ SongManager
+	+ Score system
+	+ Text rendering system
+	+ Shader system
+	+ Parallax
+	+ Dynamic scene building
+ - Designed and implemented:
+	+ Title screen
+	+ Song and difficulty select
+	+ Visuals
+	+ Results screen
+	+ Game loop
