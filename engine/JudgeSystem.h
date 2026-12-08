@@ -65,15 +65,15 @@ public:
 
                 if (judgeComp.tapped && judgeComp.keydown) {
                     if (judgeComp.hold) {
-                        entityManager.template GetComponent<ChartNote>(judgeComp.holdTarget)
-                            .holdDuration--;
-                        if (entityManager.template GetComponent<ChartNote>(judgeComp.holdTarget)
-                                .holdDuration < 0) {
+                        ChartNote& holdingNote =
+                            entityManager.template GetComponent<ChartNote>(judgeComp.holdTarget);
+                        holdingNote.holdDuration--;
+                        if (holdingNote.holdDuration < 0) {
                             judgeComp.hold = false;
                             judgeComp.notes.pop_front();
                             entityManager.RemoveEntity(judgeComp.holdTarget);
-                            entityManager.RemoveEntity(judgeComp.holdTargetDummies[0]);
-                            entityManager.RemoveEntity(judgeComp.holdTargetDummies[1]);
+                            entityManager.RemoveEntity(holdingNote.holdTargetDummies[0]);
+                            entityManager.RemoveEntity(holdingNote.holdTargetDummies[1]);
                             judgeComp.holdTarget = -1;
                         }
                         if (judgeComp.holdJudgeSleep) {
@@ -85,11 +85,13 @@ public:
                         }
                     }
                 } else if (judgeComp.tapped == false && judgeComp.hold) {
+                    ChartNote& holdingNote =
+                        entityManager.template GetComponent<ChartNote>(judgeComp.holdTarget);
                     judgeComp.hold = false;
                     judgeComp.notes.pop_front();
                     entityManager.RemoveEntity(judgeComp.holdTarget);
-                    entityManager.RemoveEntity(judgeComp.holdTargetDummies[0]);
-                    entityManager.RemoveEntity(judgeComp.holdTargetDummies[1]);
+                    entityManager.RemoveEntity(holdingNote.holdTargetDummies[0]);
+                    entityManager.RemoveEntity(holdingNote.holdTargetDummies[1]);
                     judgeComp.holdTarget = -1;
 
                     judgeComp.judgeMiss++;

@@ -14,6 +14,7 @@ struct ChartNote {
     std::vector<bool> hold;
     std::vector<float> holdSubdivision;
     std::vector<float> holdLength;
+    EntityID holdTargetDummies[2];
     int key = 0;
 
     int holdDuration = 0;
