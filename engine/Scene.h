@@ -55,7 +55,7 @@ public:
         mVarStorage;  // updated by ecsengine to sync variables between scenes
 
 private:
-    template <typename... Components>
+    template <typename... ECSComponents>
     friend class ECSEngine;
     ECSScene(WindowManager& windowManager, SongManager& songManager, SoundManager& soundManager)
         : mWindowManager(windowManager), mSongManager(songManager), mSoundManager(soundManager) {}
