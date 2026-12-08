@@ -46,7 +46,7 @@ public:
         std::string selectedPlanetPath =
             gResourcePath + "planets/" + types[typeRandom(gen)] + "-128x128.png";
         //std::cout << selectedPlanetPath << std::endl;
-        EntityID planet = entityManager.template CreateEntity("Planet");
+        EntityID planet = entityManager.CreateEntity("Planet");
         SpriteID sprite = engine->GetSpriteManager().RegisterTexture(selectedPlanetPath, 
                 Rect(Point2D(sideRandom(gen) * 128, 0), 128, 128));
         engine->GetSpriteManager().GetSprite(sprite).setScale({factor, factor});
