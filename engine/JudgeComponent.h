@@ -20,6 +20,8 @@ struct JudgeComponent {
     int judgeMiss = 0;
     
     unsigned int key;
+
+    EntityID particleEmitter = -1;
 };
 
 }  // namespace ECSEngine

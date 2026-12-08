@@ -30,6 +30,7 @@ struct ParticleComponent {
     float vMax = 5; // max velocity
     float interval = 0; // frames of interval
     sf::Color color = sf::Color::White;  // color of the particle
+    float emitterDuration = 0;          // duration of the emitter, -1 = infinite
 
     // internals
     float curInterval = 0;  // current interval counter

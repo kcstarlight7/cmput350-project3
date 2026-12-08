@@ -24,6 +24,7 @@ std::string gResourcePath = "../../assets/";
 #include "SongSelectComponent.h"
 #include "TextComponent.h"
 #include "DifficultyComponent.h"
+#include "ParticleComponent.h"
 
 #include "CameraSystem.h"
 #include "CollisionLateSystem.h"
@@ -40,6 +41,7 @@ std::string gResourcePath = "../../assets/";
 #include "JudgeSystem.h"
 #include "TextSystem.h"
 #include "DifficultySystem.h"
+#include "ParticleSystem.h"
 
 #define COMPONENTS                                                                             \
     ECSEngine::LocationComponent, ECSEngine::MovementComponent, ECSEngine::CollisionComponent, \
@@ -48,7 +50,8 @@ std::string gResourcePath = "../../assets/";
         ECSEngine::CameraShake, ECSEngine::ScoreComponent, ECSEngine::CharacterComponent,      \
         ECSEngine::MenuComponent, ECSEngine::ChartComponent, ECSEngine::ChartNote,             \
         ECSEngine::JudgeComponent, ECSEngine::PlanetComponent, ECSEngine::SongSelectComponent,  \
-        ECSEngine::TextComponent, ECSEngine::DifficultyComponent
+        ECSEngine::TextComponent, ECSEngine::DifficultyComponent, ECSEngine::ParticleComponent, \
+        ECSEngine::ParticleData
 
 #include "SongSelectSystem.h"
 #include "gameplay-ui.cpp"

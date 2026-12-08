@@ -77,6 +77,11 @@ public:
             ParticleComponent& particleComp = entityManager.template GetComponent<ParticleComponent>(id);
             LocationComponent& locComp = entityManager.template GetComponent<LocationComponent>(id);
 
+            if (particleComp.emitterDuration == 0) {
+                continue;
+            }
+            particleComp.emitterDuration--;
+
             particleComp.parCount++;
 
             // spawn new particle

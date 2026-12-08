@@ -63,7 +63,16 @@ public:
                     //judgeComp.hold = false;
                 }
 
+                if (judgeComp.keydown) {
+                    entityManager
+                        .template GetComponent<ParticleComponent>(judgeComp.particleEmitter)
+                        .emitterDuration = 1;
+                }
+
                 if (judgeComp.tapped && judgeComp.keydown) {
+
+
+
                     if (judgeComp.hold) {
                         ChartNote& holdingNote =
                             entityManager.template GetComponent<ChartNote>(judgeComp.holdTarget);

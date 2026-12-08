@@ -205,6 +205,17 @@ void chartScene(ECSEngine::SceneView<COMPONENTS>& scene) {
 
     ECSEngine::InputComponent judgeLine1Input(judgeLine1);
 
+    ECSEngine::EntityID particleEmitter1 =
+        scene.GetEntityManager().CreateEntity("particleEmitter1");
+
+    ECSEngine::ParticleComponent particleComp1(3.f, 30, 15, -3.14f / 2, 0.5, 1, 2, 0, sf::Color::Cyan);
+    ECSEngine::LocationComponent particleEmitterLoc1;
+    particleEmitterLoc1.loc = judgeLine1Loc.loc + ECSEngine::Point2D(judgeLineWidth / 8.f, 0.f);
+
+    scene.GetEntityManager().AddComponent(particleEmitter1, particleComp1);
+    scene.GetEntityManager().AddComponent(particleEmitter1, particleEmitterLoc1);
+    judgeLine1Comp.particleEmitter = particleEmitter1;
+
     scene.GetEntityManager().AddComponent<ECSEngine::InputComponent>(judgeLine1, judgeLine1Input);
     scene.GetEntityManager().AddComponent<ECSEngine::LocationComponent>(judgeLine1,
                                                                          judgeLine1Loc);
@@ -224,6 +235,18 @@ void chartScene(ECSEngine::SceneView<COMPONENTS>& scene) {
     judgeLine2Comp.scoreEntityID = scoreEntity;
 
     ECSEngine::InputComponent judgeLine2Input(judgeLine2);
+
+    ECSEngine::EntityID particleEmitter2 =
+        scene.GetEntityManager().CreateEntity("particleEmitter2");
+
+    ECSEngine::ParticleComponent particleComp2(3.f, 30, 15, -3.14f / 2, 0.5, 1, 2, 0,
+                                               sf::Color::Cyan);
+    ECSEngine::LocationComponent particleEmitterLoc2;
+    particleEmitterLoc2.loc = judgeLine2Loc.loc + ECSEngine::Point2D(judgeLineWidth / 8.f, 0.f);
+
+    scene.GetEntityManager().AddComponent(particleEmitter2, particleComp2);
+    scene.GetEntityManager().AddComponent(particleEmitter2, particleEmitterLoc2);
+    judgeLine2Comp.particleEmitter = particleEmitter2;
 
     scene.GetEntityManager().AddComponent<ECSEngine::InputComponent>(judgeLine2, judgeLine2Input);
 
@@ -245,6 +268,18 @@ void chartScene(ECSEngine::SceneView<COMPONENTS>& scene) {
 
     ECSEngine::InputComponent judgeLine3Input(judgeLine3);
 
+    ECSEngine::EntityID particleEmitter3 =
+        scene.GetEntityManager().CreateEntity("particleEmitter3");
+
+    ECSEngine::ParticleComponent particleComp3(3.f, 30, 15, -3.14f / 2, 0.5, 1, 2, 0,
+                                               sf::Color::Cyan);
+    ECSEngine::LocationComponent particleEmitterLoc3;
+    particleEmitterLoc3.loc = judgeLine3Loc.loc + ECSEngine::Point2D(judgeLineWidth / 8.f, 0.f);
+
+    scene.GetEntityManager().AddComponent(particleEmitter3, particleComp3);
+    scene.GetEntityManager().AddComponent(particleEmitter3, particleEmitterLoc3);
+    judgeLine3Comp.particleEmitter = particleEmitter3;
+
     scene.GetEntityManager().AddComponent<ECSEngine::InputComponent>(judgeLine3, judgeLine3Input);
     
     scene.GetEntityManager().AddComponent<ECSEngine::LocationComponent>(judgeLine3, judgeLine3Loc);
@@ -264,6 +299,18 @@ void chartScene(ECSEngine::SceneView<COMPONENTS>& scene) {
     judgeLine4Comp.scoreEntityID = scoreEntity;
 
     ECSEngine::InputComponent judgeLine4Input(judgeLine4);
+
+    ECSEngine::EntityID particleEmitter4 =
+        scene.GetEntityManager().CreateEntity("particleEmitter4");
+
+    ECSEngine::ParticleComponent particleComp4(3.f, 30, 15, -3.14f / 2, 0.5, 1, 2, 0,
+                                               sf::Color::Cyan);
+    ECSEngine::LocationComponent particleEmitterLoc4;
+    particleEmitterLoc4.loc = judgeLine4Loc.loc + ECSEngine::Point2D(judgeLineWidth / 8.f, 0.f);
+
+    scene.GetEntityManager().AddComponent(particleEmitter4, particleComp4);
+    scene.GetEntityManager().AddComponent(particleEmitter4, particleEmitterLoc4);
+    judgeLine4Comp.particleEmitter = particleEmitter4;
 
     scene.GetEntityManager().AddComponent<ECSEngine::InputComponent>(judgeLine4, judgeLine4Input);
 
@@ -291,6 +338,7 @@ void chartScene(ECSEngine::SceneView<COMPONENTS>& scene) {
     scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
     scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::InputSystem<COMPONENTS>>());
     scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::JudgeSystem<COMPONENTS>>());
+    scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::ParticleSystem<COMPONENTS>>());
     scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::BackgroundMovementSystem<COMPONENTS>>());
     scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::PlanetSystem<COMPONENTS>>());
     scene.GetSystemManager().AddSystem(std::make_unique<ECSEngine::ScoreSystem<COMPONENTS>>());
