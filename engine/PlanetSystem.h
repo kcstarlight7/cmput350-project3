@@ -24,7 +24,7 @@ public:
         uint8_t checked = 0;
         EntityManager<Components...>& entityManager = engine->GetEntityManager();
         
-        for (PlanetComponent& planetComp : entityManager.GetComponentStorage<PlanetComponent>().mStorage) {
+        for (PlanetComponent& planetComp : entityManager.template GetComponentStorage<PlanetComponent>().mStorage) {
             checked = 1;
             planetComp.timeSinceSpawn++;
             //std::cout << planetComp.timeSinceSpawn << std::endl;
@@ -46,7 +46,7 @@ public:
         std::string selectedPlanetPath =
             gResourcePath + "planets/" + types[typeRandom(gen)] + "-128x128.png";
         //std::cout << selectedPlanetPath << std::endl;
-        EntityID planet = entityManager.CreateEntity("Planet");
+        EntityID planet = entityManager.template CreateEntity("Planet");
         SpriteID sprite = engine->GetSpriteManager().RegisterTexture(selectedPlanetPath, 
                 Rect(Point2D(sideRandom(gen) * 128, 0), 128, 128));
         engine->GetSpriteManager().GetSprite(sprite).setScale({factor, factor});
