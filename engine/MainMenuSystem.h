@@ -15,7 +15,7 @@ namespace ECSEngine {
             for (auto iterator = entityManager.cbegin(); iterator != entityManager.cend();
                  ++iterator) {
                 auto currentID = iterator->GetID();
-                if (entityManager.HasComponent<MenuComponent>(currentID)) {
+                if (entityManager.template HasComponent<MenuComponent>(currentID)) {
                     //SPRITE/APPEARANCE UPDATE
                     MenuComponent& menuComp = entityManager.template GetComponent<MenuComponent>(currentID);
                     float factor = engine->GetWindowManager().GetWindowBounds().width / 1920;

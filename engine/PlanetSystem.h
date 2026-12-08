@@ -64,10 +64,10 @@ public:
 
         PlanetComponent planetComp;
 
-        entityManager.AddComponent<SpriteComponent>(planet, spriteComp);
-        entityManager.AddComponent<LocationComponent>(planet, locComp);
-        entityManager.AddComponent<MovementComponent>(planet, moveComp);
-        entityManager.AddComponent<PlanetComponent>(planet, planetComp);
+        entityManager.template AddComponent<SpriteComponent>(planet, spriteComp);
+        entityManager.template AddComponent<LocationComponent>(planet, locComp);
+        entityManager.template AddComponent<MovementComponent>(planet, moveComp);
+        entityManager.template AddComponent<PlanetComponent>(planet, planetComp);
 
         return kContinue; 
     }
