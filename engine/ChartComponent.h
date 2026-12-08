@@ -6,20 +6,20 @@
 namespace ECSEngine {
 
 struct ChartNote {
-    float bpm;
-    float subdivision;
+    double bpm;
+    double subdivision;
 
     // parallel arrays
     std::vector<bool> lane;
     std::vector<bool> hold;
-    std::vector<float> holdSubdivision;
-    std::vector<float> holdLength;
+    std::vector<double> holdSubdivision;
+    std::vector<double> holdLength;
     EntityID holdTargetDummies[2];
     int key = 0;
 
     int holdDuration = 0;
-    float duration = 0;
-    float totalDuration = -1;
+    double duration = 0;
+    double totalDuration = -1;
     bool collide = false;
 };
 
@@ -30,13 +30,17 @@ struct ChartComponent {
     std::string songID;
     SpriteID noteTexID;
     int cur = 0;
-    float noteDuration = 60;  // frames
-    float judgeFrames = 16;
+    double noteDuration = 60;  // frames
+    double judgeFrames = 16;
 
-    float sleepFrame = 0;
-    float curFrame = 0;
+    double sleepFrame = 0;
+    double curFrame = 0;
 
-    int musicDelay = -1;
+    sf::Clock musicClock;
+    sf::Time nextNoteTime = sf::seconds(0);
+    sf::Time prevDeltaTime = sf::seconds(0);
+
+    sf::Time musicDelay = sf::seconds(0);
 };
 
 }  // namespace ECSEngine
