@@ -46,8 +46,8 @@ void chartScene(ECSEngine::SceneView<COMPONENTS>& scene) {
 
     //std::ifstream chartFile(chartPath + "chart.txt");
     std::ifstream chartFile(selected.chartFiles.find(selectedDiff)->second);
-    float bpm = 0;
-    float bpmDivision = 0;
+    double bpm = 0;
+    double bpmDivision = 0;
     while (getline(chartFile, token, ',')) {
         token.erase(remove_if(token.begin(), token.end(), isspace), token.end());
 
@@ -57,8 +57,8 @@ void chartScene(ECSEngine::SceneView<COMPONENTS>& scene) {
 
         std::vector<bool> lane(4, false);
         std::vector<bool> hold(4, false);
-        std::vector<float> holdDivision(4, 0);
-        std::vector<float> holdLength(4, 0);
+        std::vector<double> holdDivision(4, 0);
+        std::vector<double> holdLength(4, 0);
 
         if (token[tokenPos] == 'd') {
             tokenPos++;
@@ -83,7 +83,7 @@ void chartScene(ECSEngine::SceneView<COMPONENTS>& scene) {
             }
             tokenPos++;
 
-            bpm = std::stof(sNum);
+            bpm = std::stod(sNum);
         }
 
         if (token[tokenPos] == '{') {
@@ -95,7 +95,7 @@ void chartScene(ECSEngine::SceneView<COMPONENTS>& scene) {
             }
             tokenPos++;
 
-            bpmDivision = std::stof(sNum);
+            bpmDivision = std::stod(sNum);
         }
 
         // read lane
@@ -115,7 +115,7 @@ void chartScene(ECSEngine::SceneView<COMPONENTS>& scene) {
                 }
 
                 tokenPos++;
-                holdDivision[curLaneIndex] = std::stof(sNum);
+                holdDivision[curLaneIndex] = std::stod(sNum);
 
                 sNum = "";
                 for (int bracketPos = tokenPos; token[bracketPos] != ']'; bracketPos++) {
@@ -123,7 +123,7 @@ void chartScene(ECSEngine::SceneView<COMPONENTS>& scene) {
                     tokenPos++;
                 }
 
-                holdLength[curLaneIndex] = std::stof(sNum);
+                holdLength[curLaneIndex] = std::stod(sNum);
                 tokenPos++;
             }
 

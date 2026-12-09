@@ -130,6 +130,9 @@ public:
                                 engine->mVarStorage["kSwitchTarget"] = "SongSelect";
                                 return kSysSceneSwitch;
                             }
+                            if (menuComp.lastSelected == 2) {
+                                return kExit;
+                            }
                         }
                     }
                     if (engine->GetName() == "ResultScene") {

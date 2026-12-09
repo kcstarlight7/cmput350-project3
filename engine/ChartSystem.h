@@ -45,30 +45,36 @@ public:
                         if (soundManager.GetSound(chartComp.songID).getStatus() ==
                             sf::Sound::Status::Playing) {
                             soundManager.GetSound(chartComp.songID).pause();
+                            chartComp.musicClock.stop();
                         }
                         return kContinue;
                     } else if (engine->mVarStorage["pause"] == "false") {
                         if (soundManager.GetSound(chartComp.songID).getStatus() ==
                             sf::Sound::Status::Paused) {
                             soundManager.GetSound(chartComp.songID).play();
+                            chartComp.musicClock.start();
                         }
                     }
                 }
 
-                if (chartComp.musicDelay > 0) {
-                    chartComp.musicDelay--;
-                } else if (chartComp.musicDelay == 0 && soundManager.GetSound(chartComp.songID).getStatus() != sf::Sound::Status::Playing) {
+                if (soundManager.GetSound(chartComp.songID).getStatus() != sf::Sound::Status::Playing) {
                     soundManager.GetSound(chartComp.songID).play();
+                    chartComp.musicClock.restart();
                 }
 
-                if (chartComp.musicDelay == -1) {
-                    chartComp.musicDelay = chartComp.noteDuration - 1;
-                }
+                sf::Time now = chartComp.musicClock.getElapsedTime();
+                sf::Time deltaTime = now - chartComp.nextNoteTime;
 
-                if (chartComp.curFrame < chartComp.sleepFrame) {
-                    chartComp.curFrame++;
+                if (deltaTime < (chartComp.prevDeltaTime - now)) {
+                    chartComp.prevDeltaTime = now;
                     return kContinue;
                 }
+                double frameCompensation = deltaTime.asSeconds() * 60.0;
+                //std::cout << frameCompensation << std::endl;
+
+                chartComp.prevDeltaTime = now;
+
+                
 
                 if (chartComp.cur == chartComp.data.size()) {
                     engine->mVarStorage["kSwitchTarget"] = "ResultScene";
@@ -93,12 +99,10 @@ public:
                 Point2D velocity(0.f, 10.f);
                 // set sleep frame
                 // 60 fps, bpm, division
-                float xComp = chartComp.curFrame - chartComp.sleepFrame;
-                chartComp.curFrame += xComp * 2;
-
-                chartComp.sleepFrame +=
-                    (float)((60.f * ((60.f / (nextNote.bpm * nextNote.subdivision) * 4.f))));
-                //std::cout << chartComp.sleepFrame << std::endl;
+                //float xComp = chartComp.curFrame - chartComp.sleepFrame;
+                //chartComp.curFrame += xComp * 2;
+                chartComp.nextNoteTime = now + sf::seconds((60.0 / (nextNote.bpm * nextNote.subdivision) * 4.0));
+                
 
                 // set note expiry timer
                 float windowHeight = windowManager.GetWindow()->getSize().y;
@@ -108,6 +112,7 @@ public:
                 
                 for (int i = 0; i < 4; i++) {
                     if (nextNote.lane[i]) {
+                        std::cout << chartComp.curFrame << std::endl;
                         JudgeComponent& judgeComp =
                             entityManager.template GetComponent<JudgeComponent>(
                                 chartComp.laneEntity[i]);
@@ -123,9 +128,10 @@ public:
                                 .loc.y;
 
                         noteMovement.velocity =
-                            Point2D(0.f, (judgeYCoord - noteLoc.loc.y) / chartComp.noteDuration);
+                            Point2D(0.f, (judgeYCoord - noteLoc.loc.y) / (chartComp.noteDuration - frameCompensation));
 
-                        nextNote.duration = chartComp.noteDuration + chartComp.judgeFrames / 2;
+                        nextNote.duration = (chartComp.noteDuration - frameCompensation) +
+                                            chartComp.judgeFrames / 2;
                         nextNote.key = i;
 
                         if (nextNote.hold[i]) {
@@ -205,7 +211,7 @@ public:
                         nextNote.totalDuration = nextNote.duration + nextNote.holdDuration;
 
                         noteLoc.loc.y = -noteSprite.bounds.height;
-                        //noteLoc.loc.y += xComp * noteMovement.velocity.y;
+                        //noteLoc.loc.y += frameCompensation * noteMovement.velocity.y;
                         
                         noteSprite.layer = 5;
                         noteSprite.worldSpace = false;
