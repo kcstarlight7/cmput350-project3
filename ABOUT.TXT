@@ -6,6 +6,10 @@ Implementation notes:
 Rhythm games are framerate sensitive, if experiencing weird alignment behaviors, the ECSEngine can't really handles half-frames (best thing that can be done is frame compensation)
 The scene system utilizes a global scene variable system, where the ECSEngine will keep track of an unordered_map and syncs them with scenes before they start.  
 
+Due to time constraints, and the fact that we already passed the 5 minute playtime requirement, not all difficulties were implemented for all songs. 
+For "World's Eclipse", there are only two actual levels, with easy and normal leading to the same gameplay, and hard being the harder level.
+For "Everything", there is only one actual level, and all three difficulty buttons will lead to the same gameplay.
+
 Other resources:
 cppreference.com
 SFML Documentations
@@ -15,7 +19,7 @@ Song 1: Everything - Avans
 From another rhythm game: In Falsus
 
 Song 2: World's Eclipse - D-D-Dice
-Original album
+From album "World's Eclipse"
 
 Character sprites: 
 Created with https://picrew.me/ja/image_maker/2768716
