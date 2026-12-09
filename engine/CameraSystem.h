@@ -55,7 +55,7 @@ public:
                 if (camPos != nullptr) {
                     if (camShakeComp->frameLimit) {
                         camShakeComp->frameLimit -= 1;
-                        std::cout << camShakeComp->frameLimit << std::endl;
+                        //std::cout << camShakeComp->frameLimit << std::endl;
                         if (camShakeComp->frameLimit % 2 == 1) {
                             shakeOffset = camShakeComp->offset;
                         } else {
@@ -66,7 +66,7 @@ public:
                     Point2D entityPtWorld = *camPos + spriteComp.bounds.width / 2;  // world
                     Point2D entityPtWindow = windowManager.WorldToWindow(entityPtWorld);
 
-                    std::cout << "player: " << windowManager.WorldToWindow(entityPtWorld) << "\n";
+                    //std::cout << "player: " << windowManager.WorldToWindow(entityPtWorld) << "\n";
 
                     if (!(entityPtWindow.x > camComp.hardExclusion.topLeft.x &&
                           entityPtWindow.x <

@@ -34,7 +34,7 @@ public:
                     entityManager.template GetComponent<MovementComponent>(currentID);
 
                 if (entityManager.GetEntityType(currentID) == "player") {
-                    std::cout << (collisionComp.onLeftWall == 1) << "\n";
+                    //std::cout << (collisionComp.onLeftWall == 1) << "\n";
                 }
                 if (collisionComp.onGround) {  // does not fall if on ground
                     gravityComp.acceleration = {0.0f, 0.0f};
