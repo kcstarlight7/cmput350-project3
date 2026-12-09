@@ -36,14 +36,14 @@ void startMenu(ECSEngine::SceneView<COMPONENTS>& scene) {
         gResourcePath + "title.png",
         ECSEngine::Rect(ECSEngine::Point2D(0, 0), 598, 174));
     
-    scene.GetSpriteManager().GetSprite(titleSpriteid).setScale({factor, factor});
+    scene.GetSpriteManager().GetSprite(titleSpriteid).setScale({factor*2, factor*2});
     ECSEngine::SpriteComponent titleSpriteComponent;
     titleSpriteComponent.textureID = titleSpriteid;
     titleSpriteComponent.bounds = ECSEngine::Rect(ECSEngine::Point2D(0, 0), 598, 174);
     titleSpriteComponent.worldSpace = false;
     titleSpriteComponent.layer = 1;
     ECSEngine::LocationComponent titleLocComp;
-    titleLocComp.loc = {(windowSize.x - 598 * factor) / 2, windowSize.y*0.15f};
+    titleLocComp.loc = {(windowSize.x - 1150 * factor) / 2, windowSize.y*0.07f};
 
     scene.GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(titleEntityid,
                                                                        titleSpriteComponent);
@@ -64,7 +64,7 @@ void startMenu(ECSEngine::SceneView<COMPONENTS>& scene) {
     ECSEngine::SpriteID topText = scene.GetSpriteManager().RegisterTexture(
         gResourcePath + "menu-resource.png", ECSEngine::Rect(ECSEngine::Point2D(1, 155), 168, 65));
     ECSEngine::SpriteID bottomText = scene.GetSpriteManager().RegisterTexture(
-        gResourcePath + "menu-resource.png", ECSEngine::Rect(ECSEngine::Point2D(1, 228), 259, 73));
+        gResourcePath + "menu-resource.png", ECSEngine::Rect(ECSEngine::Point2D(1, 223), 259, 73));
     scene.GetSpriteManager().GetSprite(unselectedButtonid).setScale({factor, factor});
     scene.GetSpriteManager().GetSprite(selectedButtonid).setScale({factor, factor});
 
@@ -110,7 +110,7 @@ void startMenu(ECSEngine::SceneView<COMPONENTS>& scene) {
     spriteCompText2.worldSpace = false;
     spriteCompText2.layer = 2;
     ECSEngine::LocationComponent locCompText2;
-    locCompText2.loc = {(776.f + 180.f - 129.5f) * factor, (765.f + 75.f - 36.5f) * factor};
+    locCompText2.loc = {(776.f + 180.f - 64.5f) * factor, (765.f + 75.f - 36.5f) * factor};
     scene.GetSpriteManager().GetSprite(bottomText).setScale({factor, factor});
     scene.GetSpriteManager().GetSprite(bottomText).setOrigin({129.5f, 36.5f});
     scene.GetEntityManager().AddComponent<ECSEngine::SpriteComponent>(bottomTextEntityid,
