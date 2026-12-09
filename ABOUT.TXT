@@ -10,6 +10,8 @@ Due to time constraints, and the fact that we already passed the 5 minute playti
 For "World's Eclipse", there are only two actual levels, with easy and normal leading to the same gameplay, and hard being the harder level.
 For "Everything", there is only one actual level, and all three difficulty buttons will lead to the same gameplay.
 
+No AI was used in the process of creating this project.
+
 Other resources:
 cppreference.com
 SFML Documentations
