@@ -17,6 +17,15 @@ From another rhythm game: In Falsus
 Song 2: World's Eclipse - D-D-Dice
 Original album
 
+Character sprites: 
+Created with https://picrew.me/ja/image_maker/2768716
+
+Ship: 
+Taken from https://foozlecc.itch.io/void-main-ship
+
+Planets: 
+Taken from https://screamingbrainstudios.itch.io/tiny-planet-pack
+
 Team contributions:
 Restia Tran
  - Gameplay system designer: Handles most of the gameplay systems (minus visual assets, that's my teammates' passion)
