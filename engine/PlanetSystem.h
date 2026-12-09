@@ -1,7 +1,11 @@
 #pragma once
 
 namespace ECSEngine {
-
+/*
+    PlanetSystem: 
+    @brief Handles the spawning of planets in the background. It randomly generates planets at
+   intervals and adds them to the scene.
+*/
 template <typename... Components>
 class PlanetSystem : public System<Components...> {
 public:
@@ -24,7 +28,7 @@ public:
         uint8_t checked = 0;
         EntityManager<Components...>& entityManager = engine->GetEntityManager();
         
-        for (PlanetComponent& planetComp : entityManager.GetComponentStorage<PlanetComponent>().mStorage) {
+        for (PlanetComponent& planetComp : entityManager.template GetComponentStorage<PlanetComponent>().mStorage) {
             checked = 1;
             planetComp.timeSinceSpawn++;
             //std::cout << planetComp.timeSinceSpawn << std::endl;
@@ -64,10 +68,10 @@ public:
 
         PlanetComponent planetComp;
 
-        entityManager.AddComponent<SpriteComponent>(planet, spriteComp);
-        entityManager.AddComponent<LocationComponent>(planet, locComp);
-        entityManager.AddComponent<MovementComponent>(planet, moveComp);
-        entityManager.AddComponent<PlanetComponent>(planet, planetComp);
+        entityManager.template AddComponent<SpriteComponent>(planet, spriteComp);
+        entityManager.template AddComponent<LocationComponent>(planet, locComp);
+        entityManager.template AddComponent<MovementComponent>(planet, moveComp);
+        entityManager.template AddComponent<PlanetComponent>(planet, planetComp);
 
         return kContinue; 
     }

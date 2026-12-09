@@ -1,6 +1,11 @@
 #pragma once
 namespace ECSEngine {
 
+/*
+    DifficultySystem:
+    @brief A system that handles the difficulty selection logic and updates the appearance of the
+   difficulty buttons based on the selected difficulty.
+*/
 template <typename... Components>
 class DifficultySystem : public System<Components...> {
 public:
@@ -13,10 +18,10 @@ public:
         EntityManager<Components...>& entityManager = engine->GetEntityManager();
         for (auto iterator = entityManager.cbegin(); iterator != entityManager.cend(); ++iterator) {
             auto currentID = iterator->GetID();
-            if (entityManager.HasComponent<DifficultyComponent>(currentID)) {
+            if (entityManager.template HasComponent<DifficultyComponent>(currentID)) {
                 // SPRITE/APPEARANCE UPDATE
                 DifficultyComponent& diffComp =
-                    entityManager.GetComponent<DifficultyComponent>(currentID);
+                    entityManager.template GetComponent<DifficultyComponent>(currentID);
                 float factor = engine->GetWindowManager().GetWindowBounds().width / 1920;
 
                 // approach requires sprite origin to be set in center when added
@@ -25,9 +30,9 @@ public:
 
                 for (int i = 0; i < diffComp.buttonEntities.size(); i++) {
                     SpriteComponent& spriteComp =
-                        entityManager.GetComponent<SpriteComponent>(diffComp.buttonEntities[i]);
+                        entityManager.template GetComponent<SpriteComponent>(diffComp.buttonEntities[i]);
                     LocationComponent& locComp =
-                        entityManager.GetComponent<LocationComponent>(diffComp.buttonEntities[i]);
+                        entityManager.template GetComponent<LocationComponent>(diffComp.buttonEntities[i]);
                     if ((diffComp.selected - 1) == i) {
                         if (diffComp.selected != diffComp.lastSelected) {
                             engine->GetSpriteManager()
@@ -45,7 +50,7 @@ public:
                             locComp.loc.y = diffComp.topLefts[i].y - (60 * factor);
 
                             LocationComponent& textLoc =
-                                entityManager.GetComponent<LocationComponent>(
+                                entityManager.template GetComponent<LocationComponent>(
                                     diffComp.textEntities[i]);
                             // textLoc.loc.y -= (diffComp.adjustment * factor);
                             textLoc.loc.y = diffComp.textTLs[i].y - (diffComp.adjustment * factor);
@@ -53,16 +58,16 @@ public:
                             //reset
                             if (diffComp.lastSelected != 0) {
                                 SpriteComponent& lastSprite =
-                                    entityManager.GetComponent<SpriteComponent>(
+                                    entityManager.template GetComponent<SpriteComponent>(
                                         diffComp.buttonEntities[diffComp.lastSelected - 1]);
                                 LocationComponent& lastLoc =
-                                    entityManager.GetComponent<LocationComponent>(
+                                    entityManager.template GetComponent<LocationComponent>(
                                         diffComp.buttonEntities[diffComp.lastSelected - 1]);
                                 lastSprite.textureID =
                                     diffComp.buttonSprites[diffComp.lastSelected - 1];
                                 lastLoc.loc = diffComp.topLefts[diffComp.lastSelected - 1];
                                 LocationComponent& lastTextLoc =
-                                    entityManager.GetComponent<LocationComponent>(
+                                    entityManager.template GetComponent<LocationComponent>(
                                         diffComp.textEntities[diffComp.lastSelected - 1]);
                                 lastTextLoc.loc.y = diffComp.textTLs[diffComp.lastSelected - 1].y;
                             }

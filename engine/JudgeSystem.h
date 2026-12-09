@@ -2,6 +2,10 @@
 
 namespace ECSEngine {
 
+/*
+    JudgeSystem:
+    @brief A system that handles the judgment of notes in a rhythm game. It processes the input from the player and updates the game state accordingly.
+*/
 template <typename... Components>
 class JudgeSystem : public System<Components...> {
 public:
@@ -63,7 +67,16 @@ public:
                     //judgeComp.hold = false;
                 }
 
+                if (judgeComp.keydown) {
+                    entityManager
+                        .template GetComponent<ParticleComponent>(judgeComp.particleEmitter)
+                        .emitterDuration = 1;
+                }
+
                 if (judgeComp.tapped && judgeComp.keydown) {
+
+
+
                     if (judgeComp.hold) {
                         ChartNote& holdingNote =
                             entityManager.template GetComponent<ChartNote>(judgeComp.holdTarget);

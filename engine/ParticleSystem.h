@@ -3,7 +3,12 @@
 #include <numbers>
 
 namespace ECSEngine {
-
+/*
+    ParticleSystem:
+    @brief A system that manages particle emitters and their spawned particles. It handles the
+   spawning and lifetime of particles based on the properties defined in the ParticleComponent. It
+   also manages the deletion of expired particles and updates the state of emitters.
+*/
 template <typename... Components>
 class ParticleSystem : public System<Components...> {
 public:
@@ -76,6 +81,11 @@ public:
         for (EntityID id : emitters) {
             ParticleComponent& particleComp = entityManager.template GetComponent<ParticleComponent>(id);
             LocationComponent& locComp = entityManager.template GetComponent<LocationComponent>(id);
+
+            if (particleComp.emitterDuration == 0) {
+                continue;
+            }
+            particleComp.emitterDuration--;
 
             particleComp.parCount++;
 

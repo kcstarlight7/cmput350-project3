@@ -4,6 +4,12 @@
 
 namespace ECSEngine {
 
+/*
+    ChartSystem:
+    @brief A system that spawns notes based on the ChartComponent data of a noteSpawner entity. It
+   handles the timing of note spawning, music playback, and transitions to the result scene when the
+   chart is complete.
+*/
 template <typename... Components>
 class ChartSystem : public System<Components...> {
 public:

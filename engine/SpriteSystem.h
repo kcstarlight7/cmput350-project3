@@ -41,7 +41,7 @@ public:
             if (entityManager.template HasComponent<SpriteComponent>(currentID) &&
                 entityManager.template HasComponent<LocationComponent>(currentID)) {
 
-                SpriteComponent& spriteComp = entityManager.GetComponent<SpriteComponent>(currentID);
+                SpriteComponent& spriteComp = entityManager.template GetComponent<SpriteComponent>(currentID);
                 //iterate through all sprites and sort into layers
                 // iterate through layers and draw sprites
                 spriteInLayers[spriteComp.layer].push_back(currentID);
@@ -56,12 +56,12 @@ public:
                 // DRAWING
                
                 SpriteComponent& drawingSpriteComp =
-                    entityManager.GetComponent<SpriteComponent>(drawingID);
+                    entityManager.template GetComponent<SpriteComponent>(drawingID);
                 sf::Sprite& drawingSprite = spriteManager.GetSprite(drawingSpriteComp.textureID);
                 sf::Color spriteColor = drawingSprite.getColor();
                 if (drawingSpriteComp.shaderExist) {
                     LocationComponent& locComp =
-                        entityManager.GetComponent<LocationComponent>(drawingID);
+                        entityManager.template GetComponent<LocationComponent>(drawingID);
                     drawingSprite.setPosition({locComp.loc.x, locComp.loc.y});
                     std::chrono::duration<float> duration(std::chrono::steady_clock::now() - drawingSpriteComp.timerStart);
                     float timeElapsed =
@@ -80,8 +80,8 @@ public:
                 // append to vertex array
                 sf::Vertex topLeft;
                 sf::Vector2f location(
-                    entityManager.GetComponent<LocationComponent>(drawingID).loc.x,
-                    entityManager.GetComponent<LocationComponent>(drawingID).loc.y);
+                    entityManager.template GetComponent<LocationComponent>(drawingID).loc.x,
+                    entityManager.template GetComponent<LocationComponent>(drawingID).loc.y);
                 //std::cout << "id: " << drawingID << "\n"
                 //          << "tl: " << location.x << " " << location.y << std::endl;
                 // texcoords

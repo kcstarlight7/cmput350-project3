@@ -15,7 +15,7 @@ public:
     tSystemReturn Run(SceneView<Components...>* engine) override {
         auto& entityManager = engine->GetEntityManager();
         int score;
-        auto& scoreComponent = entityManager.GetComponentStorage<ScoreComponent>().mStorage[0];
+        auto& scoreComponent = entityManager.template GetComponentStorage<ScoreComponent>().mStorage[0];
 
         score = std::round(scoreComponent.score * 10000.0);
         int digitCount = 0;
@@ -74,7 +74,7 @@ public:
             engine->GetSpriteManager()
                 .GetSprite(scoreComponent.comboSprite)
                 .setColor(sf::Color(128, 182, 179, 255));
-            TextComponent& textComp = engine->GetEntityManager().GetComponent<TextComponent>(
+            TextComponent& textComp = engine->GetEntityManager().template GetComponent<TextComponent>(
                 scoreComponent.comboDisplayEntity);
             textComp.content = std::to_string(scoreComponent.combo);
             textComp.textColor = sf::Color(155, 220, 216, 255);
@@ -82,7 +82,7 @@ public:
             engine->GetSpriteManager()
                 .GetSprite(scoreComponent.comboSprite)
                 .setColor(sf::Color(128, 182, 179, 0));
-            TextComponent& textComp = engine->GetEntityManager().GetComponent<TextComponent>(
+            TextComponent& textComp = engine->GetEntityManager().template GetComponent<TextComponent>(
                 scoreComponent.comboDisplayEntity);
             textComp.textColor = sf::Color(155, 220, 216, 0);
         }

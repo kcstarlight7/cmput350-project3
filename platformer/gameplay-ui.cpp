@@ -1,3 +1,5 @@
+
+
 ECSEngine::EntityID RenderGameUI(ECSEngine::SceneView<COMPONENTS>& scene) {
     //sf::Font defaultFont;
     //if (!defaultFont.openFromFile(gResourcePath + "Cutepunch.ttf")) {

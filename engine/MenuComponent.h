@@ -4,7 +4,9 @@
 #include "Entity.h"
 
 namespace ECSEngine {
-
+	/**
+	 * @brief A component that represents a menu in the game. It contains information about the menu's appearance, behavior, and state.
+	 */
 	struct MenuComponent {
 	public:
         std::string key;

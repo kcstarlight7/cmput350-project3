@@ -17,7 +17,7 @@ class SpriteManager {
 public:
     SpriteManager() = default;
     ~SpriteManager() = default;
-    [[nodiscard]] SpriteID RegisterTexture(const std::string& texturePath, const Rect& sourceRect);
+    SpriteID RegisterTexture(const std::string& texturePath, const Rect& sourceRect);
     SpriteID RegisterTexture(const std::string& texturePath);
     sf::Sprite& GetSprite(SpriteID id);
     sf::Texture& GetTexture() { return mTexture; };

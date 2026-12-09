@@ -5,6 +5,10 @@
 
 namespace ECSEngine {
 
+
+/*
+    Represents a single note in a chart.
+*/
 struct ChartNote {
     double bpm;
     double subdivision;
@@ -23,6 +27,9 @@ struct ChartNote {
     bool collide = false;
 };
 
+/*
+    Represents the chart.
+*/
 struct ChartComponent {
     std::vector<ChartNote> data;
     std::vector<EntityID> laneEntity;

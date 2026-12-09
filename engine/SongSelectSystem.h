@@ -2,6 +2,12 @@
 
 namespace ECSEngine {
 
+/*
+    SongSelectSystem:
+    @brief A system that handles the song selection process in a rhythm game. It makes a menu of
+   songs available for the player to choose from, and updates the display based on the selected
+   song. It also manages the cover art and song information display.
+*/
 template <typename... Components>
 class SongSelectSystem : public System<Components...> {
 public:
@@ -16,7 +22,7 @@ public:
         SongManager& songManager = engine->GetSongManager();
 
         for (SongSelectComponent& songSelectComp :
-             entityManager.GetComponentStorage<SongSelectComponent>().mStorage) {
+             entityManager.template GetComponentStorage<SongSelectComponent>().mStorage) {
             //std::cout << +songSelectComp.selected << std::endl;
             if ((songSelectComp.selected) > (songManager.GetListSize() - 1)) {
                 songSelectComp.selected--;
@@ -25,7 +31,7 @@ public:
             // render center
             //SpriteID centerSpriteID = songManager.GetSong(songSelectComp.selected).coverFile;
             SpriteID centerSpriteID = songSelectComp.coverSprites[songSelectComp.selected];
-            entityManager.GetComponent<SpriteComponent>(songSelectComp.songSelectFrames[1])
+            entityManager.template GetComponent<SpriteComponent>(songSelectComp.songSelectFrames[1])
                 .textureID = centerSpriteID;
             sf::IntRect currentRect = spriteManager.GetSpriteOriginalSize(centerSpriteID);
 
@@ -66,7 +72,7 @@ public:
                 //SpriteID leftSpriteID = songManager.GetSong(songSelectComp.selected - 1).coverFile;
                 SpriteID leftSpriteID =
                     songSelectComp.coverSprites[songSelectComp.selected - 1];
-                entityManager.GetComponent<SpriteComponent>(songSelectComp.songSelectFrames[0])
+                entityManager.template GetComponent<SpriteComponent>(songSelectComp.songSelectFrames[0])
                     .textureID = leftSpriteID;
 
                 sf::IntRect leftRect = spriteManager.GetSpriteOriginalSize(leftSpriteID);
@@ -77,14 +83,14 @@ public:
                         sf::IntRect({leftRect.position.x + leftMargin, leftRect.position.y},
                                     {leftRect.size.x - (leftMargin * 2), leftRect.size.y}));
             } else {
-                entityManager.GetComponent<SpriteComponent>(songSelectComp.songSelectFrames[0])
+                entityManager.template GetComponent<SpriteComponent>(songSelectComp.songSelectFrames[0])
                     .textureID = spriteManager.RegisterSolidColorTexture(sf::Color::Transparent);
             }
             //if right exists
             if (!((songSelectComp.selected + 1) > (songManager.GetListSize() - 1))) {
                 //SpriteID rightSpriteID = songManager.GetSong(songSelectComp.selected + 1).coverFile;
                 SpriteID rightSpriteID = songSelectComp.coverSprites[songSelectComp.selected + 1];
-                entityManager.GetComponent<SpriteComponent>(songSelectComp.songSelectFrames[2])
+                entityManager.template GetComponent<SpriteComponent>(songSelectComp.songSelectFrames[2])
                     .textureID = rightSpriteID;
                 sf::IntRect rightRect = spriteManager.GetSpriteOriginalSize(rightSpriteID);
                 int rightMargin = static_cast<int>(rightRect.size.x * 0.35f);
@@ -93,16 +99,16 @@ public:
                         sf::IntRect({rightRect.position.x + rightMargin, rightRect.position.y},
                                     {rightRect.size.x - (rightMargin * 2), rightRect.size.y}));
             } else {
-                entityManager.GetComponent<SpriteComponent>(songSelectComp.songSelectFrames[2])
+                entityManager.template GetComponent<SpriteComponent>(songSelectComp.songSelectFrames[2])
                     .textureID = spriteManager.RegisterSolidColorTexture(sf::Color::Transparent);
             }
 
             //update song infos
             TextComponent& titleTextComp =
-                entityManager.GetComponent<TextComponent>(songSelectComp.songInfos[0]);
+                entityManager.template GetComponent<TextComponent>(songSelectComp.songInfos[0]);
             titleTextComp.content = songManager.GetSong(songSelectComp.selected).title;
             TextComponent& artistTextComp =
-                entityManager.GetComponent<TextComponent>(songSelectComp.songInfos[1]);
+                entityManager.template GetComponent<TextComponent>(songSelectComp.songInfos[1]);
             artistTextComp.content = songManager.GetSong(songSelectComp.selected).artist;
 
         }

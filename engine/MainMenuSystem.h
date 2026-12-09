@@ -1,6 +1,10 @@
 #pragma once
 
 namespace ECSEngine {
+/*
+    MainMenuSystem:
+    @brief A system that handles the menus of the game. It manages the display and interaction of the menu items.
+*/
 
 	template <typename... Components>
 	class MainMenuSystem : public System<Components...> {
@@ -15,9 +19,9 @@ namespace ECSEngine {
             for (auto iterator = entityManager.cbegin(); iterator != entityManager.cend();
                  ++iterator) {
                 auto currentID = iterator->GetID();
-                if (entityManager.HasComponent<MenuComponent>(currentID)) {
+                if (entityManager.template HasComponent<MenuComponent>(currentID)) {
                     //SPRITE/APPEARANCE UPDATE
-                    MenuComponent& menuComp = entityManager.GetComponent<MenuComponent>(currentID);
+                    MenuComponent& menuComp = entityManager.template GetComponent<MenuComponent>(currentID);
                     float factor = engine->GetWindowManager().GetWindowBounds().width / 1920;
 
                     //approach requires sprite origin to be set in center when added
@@ -26,9 +30,9 @@ namespace ECSEngine {
                     
                     for (int i = 0; i < menuComp.menuLength; i++) {
                         SpriteComponent& spriteComp =
-                            entityManager.GetComponent<SpriteComponent>(menuComp.buttonEntities[i]);
+                            entityManager.template GetComponent<SpriteComponent>(menuComp.buttonEntities[i]);
                         LocationComponent& locComp =
-                            entityManager.GetComponent<LocationComponent>(menuComp.buttonEntities[i]);
+                            entityManager.template GetComponent<LocationComponent>(menuComp.buttonEntities[i]);
                         if ((menuComp.lastSelected - 1) == i) {
                             // currently selected button
                             spriteComp.textureID = menuComp.buttons[1];

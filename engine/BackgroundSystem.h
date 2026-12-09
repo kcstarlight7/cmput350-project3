@@ -3,7 +3,12 @@
 #include "EntityManager.h"
 
 namespace ECSEngine {
-	
+
+
+/*
+    @brief A system that moves background entities (stars and planets) down the screen and removes
+   them when they go off-screen.    
+*/
 template<typename... Components>
 class BackgroundMovementSystem : public System<Components...> {
 public: 

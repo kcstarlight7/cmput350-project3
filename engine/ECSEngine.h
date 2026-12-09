@@ -12,9 +12,13 @@ public:
     virtual std::shared_ptr<SceneView<Components...>> MakeScene(const std::string& name) = 0;
     virtual void AddScene(std::shared_ptr<SceneView<Components...>> scene) = 0;
     virtual void PopScene() = 0;
-    virtual void SyncVarStorage(std::shared_ptr<SceneView<Components...>> scene) = 0;
-    virtual void BuildGameplayScene() = 0;
-    virtual void BuildResultScene() = 0;
+    virtual void SyncVarStorage(
+        std::shared_ptr<SceneView<Components...>>
+            scene) = 0;  // Syncs the global variable storage between the engine and the scene.
+    virtual void BuildGameplayScene() = 0;  // Dynamically builds the gameplay scene based on the
+                                            // current song and chart.
+    virtual void BuildResultScene() = 0;    // Dynamically builds the result scene based on the
+                                            // player's performance in the gameplay scene.
 };
 
 template <typename... Components>
