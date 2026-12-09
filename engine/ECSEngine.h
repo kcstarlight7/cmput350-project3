@@ -149,9 +149,9 @@ void ECSEngine<Components...>::Run() {
             } else if (status == kSceneSwitch) {
                 // Switch to a different scene
                 if (mVarStorage.contains("kSwitchTarget")) {
-                    std::cout << "pt1" << "\n";
+                    //std::cout << "pt1" << "\n";
                     std::string targetSceneName = mVarStorage["kSwitchTarget"];
-                    std::cout << targetSceneName << "\n";
+                    //std::cout << targetSceneName << "\n";
                     // add scene with name targetSceneName to mScenes from mSceneStorage
                     auto it = std::find_if(
                         mSceneStorage.begin(), mSceneStorage.end(),
@@ -159,7 +159,7 @@ void ECSEngine<Components...>::Run() {
                             return scene->GetName() == targetSceneName;
                         });
                     if (it != mSceneStorage.end()) {
-                        std::cout << "pt2" << "\n";
+                        //std::cout << "pt2" << "\n";
                         mScenes.clear();  // clear all scenes from mScenes
                         mScenes.push_back(*it);
                         ClearInputs(*mScenes.back());

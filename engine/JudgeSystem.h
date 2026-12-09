@@ -138,7 +138,7 @@ public:
                             judgeComp.notes.pop_front();
                             entityManager.RemoveEntity(targetNote); 
                         }
-                        std::cout << targetNote << "\n";
+                        //std::cout << targetNote << "\n";
                     }
                     
                     
