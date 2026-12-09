@@ -35,7 +35,7 @@ public:
             time = std::max(time, planetComp.timeSinceSpawn);
         }
 
-        if ((time % 45 != 0) && checked) {
+        if ((time % 150 != 0) && checked) {
             //std::cout << time << std::endl;
             return kContinue;
         }
